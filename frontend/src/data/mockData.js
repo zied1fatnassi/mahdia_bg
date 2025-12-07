@@ -67,12 +67,19 @@ export const testimonials = [
     { id: 4, name: 'Nadia Ben Amor', role: 'Consultante', organization: 'Green Consult', quote: "Je recommande vivement les ressources et événements proposés.", avatar: 'https://i.pravatar.cc/150?img=20' }
 ];
 
+// Import partner logos
+import oitLogo from '../assets/images/partners/oit.jpeg';
+import pnudLogo from '../assets/images/partners/pnud.jpeg';
+import gizLogo from '../assets/images/partners/giz.jpeg';
+import ueLogo from '../assets/images/partners/ue.jpeg';
+import tunisieLogo from '../assets/images/partners/tunisie.jpeg';
+
 export const partners = [
-    { id: 1, name: 'OIT', logo: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="50" viewBox="0 0 120 50"><rect fill="#1a5a9c" width="120" height="50" rx="4"/><text x="60" y="32" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="20" font-weight="bold">OIT</text></svg>') },
-    { id: 2, name: 'PNUD', logo: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="50" viewBox="0 0 120 50"><rect fill="#0468b1" width="120" height="50" rx="4"/><text x="60" y="32" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="18" font-weight="bold">PNUD</text></svg>') },
-    { id: 3, name: 'GIZ', logo: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="50" viewBox="0 0 120 50"><rect fill="#e30613" width="120" height="50" rx="4"/><text x="60" y="32" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="20" font-weight="bold">GIZ</text></svg>') },
-    { id: 4, name: 'Union Européenne', logo: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="50" viewBox="0 0 120 50"><rect fill="#003399" width="120" height="50" rx="4"/><text x="60" y="32" text-anchor="middle" fill="#ffcc00" font-family="Arial,sans-serif" font-size="18" font-weight="bold">UE</text></svg>') },
-    { id: 5, name: 'Tunisie', logo: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="50" viewBox="0 0 120 50"><rect fill="#e70013" width="120" height="50" rx="4"/><text x="60" y="32" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="14" font-weight="bold">TUNISIE</text></svg>') }
+    { id: 1, name: 'OIT', logo: oitLogo },
+    { id: 2, name: 'PNUD', logo: pnudLogo },
+    { id: 3, name: 'GIZ', logo: gizLogo },
+    { id: 4, name: 'Union Européenne', logo: ueLogo },
+    { id: 5, name: 'Tunisie', logo: tunisieLogo }
 ];
 
 export const questionnaires = [
