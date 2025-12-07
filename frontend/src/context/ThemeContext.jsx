@@ -11,10 +11,10 @@ export const THEMES = {
 export function ThemeProvider({ children }) {
     const [theme, setTheme] = useState(() => {
         const stored = localStorage.getItem('mbg_theme');
-        return stored || THEMES.SYSTEM;
+        return stored || THEMES.LIGHT;
     });
 
-    const [resolvedTheme, setResolvedTheme] = useState('dark');
+    const [resolvedTheme, setResolvedTheme] = useState('light');
 
     // Get system preference
     const getSystemTheme = () => {
