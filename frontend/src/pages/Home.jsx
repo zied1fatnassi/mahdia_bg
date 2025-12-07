@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { posts, events, testimonials, partners } from '../data/mockData';
+import { posts, events, partners } from '../data/mockData';
 import { PostCard, EventCard, Toast } from '../components/UI';
 import { useTheme } from '../context/ThemeContext';
 import logoDark from '../assets/logo.png';
@@ -8,7 +8,6 @@ import logoLight from '../assets/logo_blanc.png';
 import logo_oit from '../assets/logo_oit.png';
 
 export default function Home() {
-    const [currentTestimonial, setCurrentTestimonial] = useState(0);
     const [toast, setToast] = useState({ show: false, message: '' });
     const countersRef = useRef(null);
     const [countersAnimated, setCountersAnimated] = useState(false);
@@ -16,14 +15,6 @@ export default function Home() {
 
     const featuredPosts = posts.filter(p => p.type === 'article').slice(0, 4);
     const upcomingEvents = events.slice(0, 3);
-
-    // Testimonial auto-rotate
-    useEffect(() => {
-        const timer = setInterval(() => {
-            setCurrentTestimonial(prev => (prev + 1) % testimonials.length);
-        }, 5000);
-        return () => clearInterval(timer);
-    }, []);
 
     // Counter animation
     useEffect(() => {
@@ -147,42 +138,6 @@ export default function Home() {
                         <div className="counter">
                             <div className="counter__number" data-target="1200">0</div>
                             <div className="counter__label">Membres de la communauté</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Testimonials */}
-            <section className="section">
-                <div className="container">
-                    <div className="section__header">
-                        <h2 className="section__title">Témoignages</h2>
-                        <p className="section__subtitle">Ce que disent nos partenaires</p>
-                    </div>
-                    <div className="testimonials">
-                        <div className="testimonials__track" style={{ transform: `translateX(-${currentTestimonial * 100}%)` }}>
-                            {testimonials.map(t => (
-                                <div key={t.id} className="testimonial">
-                                    <p className="testimonial__quote">{t.quote}</p>
-                                    <div className="testimonial__author">
-                                        <img src={t.avatar} alt="" className="testimonial__avatar" />
-                                        <div className="testimonial__info">
-                                            <div className="testimonial__name">{t.name}</div>
-                                            <div className="testimonial__role">{t.role}, {t.organization}</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                        <div className="testimonials__dots">
-                            {testimonials.map((_, i) => (
-                                <button
-                                    key={i}
-                                    className={`testimonials__dot ${i === currentTestimonial ? 'testimonials__dot--active' : ''}`}
-                                    onClick={() => setCurrentTestimonial(i)}
-                                    aria-label={`Témoignage ${i + 1}`}
-                                />
-                            ))}
                         </div>
                     </div>
                 </div>

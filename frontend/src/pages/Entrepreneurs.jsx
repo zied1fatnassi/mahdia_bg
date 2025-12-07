@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { testimonials } from '../data/mockData';
 
 export default function Entrepreneurs() {
@@ -6,8 +7,8 @@ export default function Entrepreneurs() {
             {/* Hero */}
             <section className="hero" style={{ minHeight: '40vh' }}>
                 <div className="container text-center" style={{ padding: '4rem 0' }}>
-                    <h1 style={{ color: '#fff' }}>Entrepreneurs</h1>
-                    <p style={{ color: 'rgba(255,255,255,0.9)', maxWidth: '600px', margin: '1.5rem auto' }}>
+                    <h1 style={{ color: 'var(--text-primary)' }}>Entrepreneurs</h1>
+                    <p style={{ color: 'var(--text-secondary)', maxWidth: '600px', margin: '1.5rem auto' }}>
                         Découvrez les success stories de notre communauté d'entrepreneurs engagés dans l'économie durable.
                     </p>
                 </div>
@@ -69,10 +70,7 @@ export default function Entrepreneurs() {
                     <p style={{ marginBottom: '2rem', color: 'var(--text-secondary)', maxWidth: '600px', margin: '1rem auto 2rem' }}>
                         Rejoignez notre communauté et bénéficiez d'un accompagnement personnalisé pour développer votre projet durable.
                     </p>
-                    <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-                        <a href="#/contact" className="btn btn--primary btn--lg">Nous contacter</a>
-                        <a href="#/questionnaire" className="btn btn--outline btn--lg">Remplir le questionnaire</a>
-                    </div>
+                    <Link to="/contact" className="btn btn--primary btn--lg">Remplir le questionnaire</Link>
                 </div>
             </section>
         </>
