@@ -830,33 +830,61 @@ img {
 .nav__link {
     display: flex;
     align-items: center;
-    padding: 0.5rem 0.875rem;
+    padding: 0.5rem 1rem;
     font-weight: 500;
     color: var(--text-secondary);
-    border-radius: var(--radius-md);
-    transition: all var(--transition-fast);
+    border-radius: var(--radius-full);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     background: transparent;
-    border: none;
+    border: 1px solid transparent;
     cursor: pointer;
     font-size: 0.875rem;
     text-decoration: none;
+    position: relative;
+    backdrop-filter: none;
 }
 
 .nav__link:hover {
     color: var(--text-primary);
-    background: var(--glass-bg-elevated);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
 }
 
 .nav__link--active {
     color: var(--color-primary);
-    background: var(--color-accent-muted);
+    background: rgba(0, 125, 144, 0.15);
+    backdrop-filter: blur(16px) saturate(200%);
+    -webkit-backdrop-filter: blur(16px) saturate(200%);
+    border-color: rgba(0, 125, 144, 0.25);
+    box-shadow: 
+        0 4px 20px rgba(0, 125, 144, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Light theme nav links */
+[data-theme="light"] .nav__link:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 /* Light theme active nav link */
 [data-theme="light"] .nav__link--active {
     color: var(--color-primary);
-    background: rgba(0, 125, 144, 0.1);
-    border-color: rgba(0, 125, 144, 0.15);
+    background: rgba(0, 125, 144, 0.12);
+    border-color: rgba(0, 125, 144, 0.2);
+    box-shadow: 
+        0 4px 20px rgba(0, 125, 144, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 
