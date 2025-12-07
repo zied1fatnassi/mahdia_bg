@@ -19,8 +19,20 @@ export default function Economy() {
         circular: { primary: '#e7fe25', secondary: '#c5d400' }
     };
 
+    // Background images for each economy type
+    const backgroundImages = {
+        blue: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=1920&q=80',
+        green: 'https://images.unsplash.com/photo-1448375240586-882707db888b?w=1920&q=80',
+        circular: null
+    };
+
     const heroStyle = {
-        background: `linear-gradient(135deg, ${colors[key].primary}, ${colors[key].secondary})`,
+        background: backgroundImages[key]
+            ? `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)), url('${backgroundImages[key]}')`
+            : `linear-gradient(135deg, ${colors[key].primary}, ${colors[key].secondary})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
         minHeight: '50vh',
         display: 'flex',
         alignItems: 'center',
@@ -68,6 +80,9 @@ export default function Economy() {
         circular: "L'économie circulaire minimise le gaspillage : recyclage, réemploi, éco-conception et valorisation des déchets en ressources."
     };
 
+    // Check if background image is used (blue or green)
+    const hasBackgroundImage = key === 'blue' || key === 'green';
+
     return (
         <>
             {/* Hero */}
@@ -75,18 +90,19 @@ export default function Economy() {
                 {circularPattern}
                 <div className="container text-center" style={{ padding: '6rem 0', position: 'relative', zIndex: 1 }}>
                     <span style={{ fontSize: '4rem' }}>{cat?.icon}</span>
-                    <h1 style={{ 
-                        color: key === 'blue' ? '#fff' : '#1a3a1a', 
+                    <h1 style={{
+                        color: hasBackgroundImage ? '#fff' : '#1a3a1a',
                         marginTop: '1.5rem',
-                        textShadow: key === 'blue' ? 'none' : '0 1px 2px rgba(255,255,255,0.3)'
+                        textShadow: hasBackgroundImage ? '0 2px 4px rgba(0,0,0,0.3)' : '0 1px 2px rgba(255,255,255,0.3)'
                     }}>
                         {cat?.label}
                     </h1>
                     <p style={{
-                        color: key === 'blue' ? 'rgba(255,255,255,0.9)' : '#2d4a2d',
+                        color: hasBackgroundImage ? 'rgba(255,255,255,0.95)' : '#2d4a2d',
                         maxWidth: '600px',
                         margin: '1.5rem auto 0',
-                        fontWeight: key === 'blue' ? 400 : 500
+                        fontWeight: 500,
+                        textShadow: hasBackgroundImage ? '0 1px 3px rgba(0,0,0,0.3)' : 'none'
                     }}>
                         {cat?.description}
                     </p>
