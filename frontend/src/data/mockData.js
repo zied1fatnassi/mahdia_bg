@@ -10,6 +10,8 @@ import ranyaImage from '../assets/ranya_hammami.jpeg';
 import IsraImage from '../assets/isra_ayadi.png';
 import molkaImage from '../assets/molka_tlili.png';
 
+
+import lealaImage from '../assets/leala_khelifi.jpeg';
 export const categories = [
     { id: 1, key: 'blue', label: 'Économie Bleue', description: 'Exploitation durable des ressources océaniques', color: '#007d90', iconType: 'wave' },
     { id: 2, key: 'green', label: 'Économie Verte', description: 'Transition vers une économie sobre en carbone', color: '#b9fe1b', iconType: 'leaf' },
@@ -24,11 +26,13 @@ export const users = [
     { id: 5, name: 'Mokhtar Rourou', role: 'author', email: 'sonia@mahdia-bg.tn', avatar: mokhtarImage, bio: 'Experte en économie circulaire.', fullBio: 'Ingénieure environnement spécialisée dans la gestion des déchets et l\'économie circulaire. Consultante pour plusieurs municipalités.', organization: 'EcoCircular TN', expertise: ['Économie circulaire', 'Gestion déchets', 'Recyclage'], linkedin: '#', facebook: '#' },
     { id: 6, name: 'Mohamed  Harbi', role: 'editor', email: 'youssef@mahdia-bg.tn', avatar: 'https://i.pravatar.cc/150?img=11', bio: 'Chargé de formation.', fullBio: 'Responsable du développement des programmes de formation. Formateur certifié en entrepreneuriat vert et économie sociale.', organization: 'OIT Mahdia', expertise: ['Formation', 'Entrepreneuriat', 'Coaching'], linkedin: '#', instagram: '#' },
     { id: 7, name: 'Oussama Chandoul', role: 'author', email: 'rim@mahdia-bg.tn', avatar: 'https://i.pravatar.cc/150?img=10', bio: 'Spécialiste tourisme durable.', fullBio: 'Experte en écotourisme et développement touristique responsable. Collabore avec les acteurs locaux pour un tourisme bleu.', organization: 'Visit Mahdia', expertise: ['Tourisme durable', 'Écotourisme', 'Patrimoine'], linkedin: '#', twitter: '#', instagram: '#', facebook: '#' },
-    { id: 8, name: 'Mohamed Ali ', role: 'editor', email: 'youssef@mahdia-bg.tn', avatar: 'https://i.pravatar.cc/150?img=11', bio: 'Chargé de formation.', fullBio: 'Responsable du développement des programmes de formation. Formateur certifié en entrepreneuriat vert et économie sociale.', organization: 'OIT Mahdia', expertise: ['Formation', 'Entrepreneuriat', 'Coaching'], linkedin: '#', instagram: '#' },
+    { id: 8, name: 'Mohamed Ali Hani  ', role: 'editor', email: 'youssef@mahdia-bg.tn', avatar: 'https://i.pravatar.cc/150?img=11', bio: 'Chargé de formation.', fullBio: 'Responsable du développement des programmes de formation. Formateur certifié en entrepreneuriat vert et économie sociale.', organization: 'OIT Mahdia', expertise: ['Formation', 'Entrepreneuriat', 'Coaching'], linkedin: '#', instagram: '#' },
     { id: 9, name: 'Ranya Hammami', role: 'author', email: 'nabil@mahdia-bg.tn', avatar: ranyaImage, bio: 'Ingénieur énergies renouvelables.', fullBio: 'Ingénieur spécialisé en énergie solaire et éolienne. Accompagne les entreprises dans leur transition énergétique.', organization: 'SolarTech Tunisia', expertise: ['Énergie solaire', 'Éolien', 'Transition énergétique'], linkedin: '#', github: '#' },
     { id: 10, name: 'Isra Ayadi', role: 'editor', email: 'ines@mahdia-bg.tn', avatar: IsraImage, bio: 'Coordinatrice projets.', fullBio: 'Coordinatrice des projets terrain avec 8 ans d\'expérience en gestion de projets de développement local et accompagnement des bénéficiaires.', organization: 'OIT Mahdia', expertise: ['Gestion de projet', 'Coordination', 'Suivi-évaluation'], linkedin: '#', instagram: '#', facebook: '#' },
     { id: 11, name: 'Molka Tlili', role: 'author', email: 'hatem@mahdia-bg.tn', avatar: molkaImage, bio: 'Expert pêche durable.', fullBio: 'Ancien pêcheur reconverti en consultant, il accompagne les coopératives de pêche vers des pratiques plus durables et rentables.', organization: 'Coop Pêche Mahdia', expertise: ['Pêche artisanale', 'Coopératives', 'Durabilité'], linkedin: '#', facebook: '#' },
-    { id: 12, name: '', role: 'author', email: 'salma@mahdia-bg.tn', avatar: 'https://i.pravatar.cc/150?img=45', bio: 'Chargée de partenariats.', fullBio: 'Responsable des relations avec les partenaires institutionnels et privés. Développe le réseau d\'acteurs de l\'économie durable.', organization: 'OIT Mahdia', expertise: ['Partenariats', 'Networking', 'Fundraising'], linkedin: '#', twitter: '#', instagram: '#', facebook: '#' }
+    
+ { id: 12, name: 'Ehsen Ben Brahim', role: 'author', email: 'hatem@mahdia-bg.tn', avatar: molkaImage, bio: 'Expert pêche durable.', fullBio: 'Ancien pêcheur reconverti en consultant, il accompagne les coopératives de pêche vers des pratiques plus durables et rentables.', organization: 'Coop Pêche Mahdia', expertise: ['Pêche artisanale', 'Coopératives', 'Durabilité'], linkedin: '#', facebook: '#' },
+    
 ];
 
 export const posts = [
@@ -62,7 +66,7 @@ export const resources = [
 
 export const testimonials = [
     { id: 1, name: 'Hedi Mansour', role: 'Fondateur', organization: 'Pêche Durable Mahdia', quote: "Grâce au programme Mahdia Blue & Green, j'ai pu transformer mon activité de pêche en entreprise durable.", avatar: 'https://i.pravatar.cc/150?img=12' },
-    { id: 2, name: 'Leila Khelifi', role: 'Directrice', organization: 'EcoRecycle TN', quote: "Le réseau d'entrepreneurs nous a permis de trouver des partenaires précieux.", avatar: 'https://i.pravatar.cc/150?img=16' },
+    { id: 2, name: 'Leila Khelifi', role: 'Directrice', organization: 'EcoRecycle TN', quote: "Le réseau d'entrepreneurs nous a permis de trouver des partenaires précieux.", avatar: lealaImage },
     { id: 3, name: 'Ahmed Jerbi', role: 'Agriculteur', organization: 'Ferme Bio Sahel', quote: "Les formations en agriculture régénérative m'ont ouvert les yeux. Production +30%!", avatar: 'https://i.pravatar.cc/150?img=15' },
     { id: 4, name: 'Nadia Ben Amor', role: 'Consultante', organization: 'Green Consult', quote: "Je recommande vivement les ressources et événements proposés.", avatar: 'https://i.pravatar.cc/150?img=20' }
 ];
