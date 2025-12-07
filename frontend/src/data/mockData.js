@@ -10,14 +10,17 @@ import ranyaImage from '../assets/ranya_hammami.jpeg';
 import IsraImage from '../assets/isra_ayadi.png';
 import molkaImage from '../assets/molka_tlili.png';
 import lealaImage from '../assets/leala_khelifi.jpeg';
+import profileAvatar from '../assets/profile_avatar.png';
 
 // Partner logos
-import isimaLogo from '../assets/images/partners/isima.jpg';
-import issatLogo from '../assets/images/partners/issat.jpg';
 import apiLogo from '../assets/images/partners/api.jpg';
-import enseignaLogo from '../assets/images/partners/ensp.jpg';
+import enspLogo from '../assets/images/partners/ensp.jpg';
 import fsegLogo from '../assets/images/partners/fseg.jpg';
 import isetLogo from '../assets/images/partners/iset.jpg';
+import isimaLogo from '../assets/images/partners/isima.jpg';
+import issatLogo from '../assets/images/partners/issat.jpg';
+import logoCircle from '../assets/images/partners/logo_circle.png';
+import logoDelfinLogo from '../assets/images/partners/logo_delfin.png';
 
 export const categories = [
     { id: 1, key: 'blue', label: 'Économie Bleue', description: 'Exploitation durable des ressources océaniques', color: '#007d90', iconType: 'wave' },
@@ -37,9 +40,9 @@ export const users = [
     { id: 9, name: 'Ranya Hammami', role: 'author', email: 'nabil@mahdia-bg.tn', avatar: ranyaImage, bio: 'Ingénieur énergies renouvelables.', fullBio: 'Ingénieur spécialisé en énergie solaire et éolienne. Accompagne les entreprises dans leur transition énergétique.', organization: 'SolarTech Tunisia', expertise: ['Énergie solaire', 'Éolien', 'Transition énergétique'], linkedin: 'https://www.linkedin.com/in/ranya-hammami-7b94472a8/' },
     { id: 10, name: 'Isra Ayadi', role: 'editor', email: 'ines@mahdia-bg.tn', avatar: IsraImage, bio: 'Coordinatrice projets.', fullBio: 'Coordinatrice des projets terrain avec 8 ans d\'expérience en gestion de projets de développement local et accompagnement des bénéficiaires.', organization: 'OIT Mahdia', expertise: ['Gestion de projet', 'Coordination', 'Suivi-évaluation'], linkedin: 'https://www.linkedin.com/in/ayadi-israa-822794299/' },
     { id: 11, name: 'Molka Tlili', role: 'author', email: 'hatem@mahdia-bg.tn', avatar: molkaImage, bio: 'Expert pêche durable.', fullBio: 'Ancien pêcheur reconverti en consultant, il accompagne les coopératives de pêche vers des pratiques plus durables et rentables.', organization: 'Coop Pêche Mahdia', expertise: ['Pêche artisanale', 'Coopératives', 'Durabilité'], linkedin: 'https://www.linkedin.com/in/molka-tlili-553195298/' },
-    
- { id: 12, name: 'Ehsen Ben Brahim', role: 'author', email: 'hatem@mahdia-bg.tn', avatar: molkaImage, bio: 'Expert pêche durable.', fullBio: 'Ancien pêcheur reconverti en consultant, il accompagne les coopératives de pêche vers des pratiques plus durables et rentables.', organization: 'Coop Pêche Mahdia', expertise: ['Pêche artisanale', 'Coopératives', 'Durabilité'], linkedin: '#' },
-    
+
+    { id: 12, name: 'Ehsen Ben Brahim', role: 'author', email: 'hatem@mahdia-bg.tn', avatar: molkaImage, bio: 'Expert pêche durable.', fullBio: 'Ancien pêcheur reconverti en consultant, il accompagne les coopératives de pêche vers des pratiques plus durables et rentables.', organization: 'Coop Pêche Mahdia', expertise: ['Pêche artisanale', 'Coopératives', 'Durabilité'], linkedin: '#' },
+
 ];
 
 export const posts = [
@@ -80,19 +83,23 @@ export const resources = [
 ];
 
 export const testimonials = [
-    { id: 1, name: 'Hedi Mansour', role: 'Fondateur', organization: 'Pêche Durable Mahdia', quote: "Grâce au programme Mahdia Blue & Green, j'ai pu transformer mon activité de pêche en entreprise durable.", avatar: 'https://i.pravatar.cc/150?img=12' },
-    { id: 2, name: 'Leila Khelifi', role: 'Directrice', organization: 'EcoRecycle TN', quote: "Le réseau d'entrepreneurs nous a permis de trouver des partenaires précieux.", avatar: lealaImage },
-    { id: 3, name: 'Ahmed Jerbi', role: 'Agriculteur', organization: 'Ferme Bio Sahel', quote: "Les formations en agriculture régénérative m'ont ouvert les yeux. Production +30%!", avatar: 'https://i.pravatar.cc/150?img=15' },
-    { id: 4, name: 'Nadia Ben Amor', role: 'Consultante', organization: 'Green Consult', quote: "Je recommande vivement les ressources et événements proposés.", avatar: 'https://i.pravatar.cc/150?img=20' }
+    { id: 1, name: 'Habib Ataoui', role: 'Entrepreneur', organization: 'Mahdia Blue & Green', quote: "Un programme qui a transformé ma vision de l'entrepreneuriat durable.", avatar: profileAvatar },
+    { id: 2, name: 'Imed Alaya', role: 'Entrepreneur', organization: 'Mahdia Blue & Green', quote: "Grâce à ce programme, j'ai pu développer mon projet avec un accompagnement de qualité.", avatar: profileAvatar },
+    { id: 3, name: 'Rahma Essid', role: 'Entrepreneure', organization: 'Mahdia Blue & Green', quote: "Une expérience enrichissante qui m'a ouvert de nouvelles perspectives.", avatar: profileAvatar },
+    { id: 4, name: 'Ramy Yahya', role: 'Entrepreneur', organization: 'Mahdia Blue & Green', quote: "Le réseau d'entrepreneurs m'a permis de trouver des partenaires précieux.", avatar: profileAvatar },
+    { id: 5, name: 'Samahni Hafsa', role: 'Entrepreneure', organization: 'Mahdia Blue & Green', quote: "Les formations proposées sont d'une grande qualité et très pratiques.", avatar: profileAvatar },
+    { id: 6, name: 'Hafedh Boukthir', role: 'Entrepreneur', organization: 'Mahdia Blue & Green', quote: "Je recommande vivement ce programme à tous les entrepreneurs de la région.", avatar: profileAvatar }
 ];
 
 export const partners = [
-    { id: 1, name: 'ISIMA', logo: isimaLogo },
-    { id: 2, name: 'ISSAT', logo: issatLogo },
-    { id: 3, name: 'API', logo: apiLogo },
-    { id: 4, name: 'ENSEIGNA PRO', logo: enseignaLogo },
-    { id: 5, name: 'FSEG Mahdia', logo: fsegLogo },
-    { id: 6, name: 'ISET Mahdia', logo: isetLogo }
+    { id: 1, name: 'API', logo: apiLogo },
+    { id: 2, name: 'ENSP', logo: enspLogo },
+    { id: 3, name: 'FSEG', logo: fsegLogo },
+    { id: 4, name: 'ISET', logo: isetLogo },
+    { id: 5, name: 'ISIMA', logo: isimaLogo },
+    { id: 6, name: 'ISSAT', logo: issatLogo },
+    { id: 7, name: 'OIT', logo: logoCircle },
+    { id: 8, name: 'Delfin', logo: logoDelfinLogo }
 ];
 
 export const questionnaires = [
