@@ -1,0 +1,46 @@
+const express = require('express');
+const router = express.Router();
+const {
+  getAllPosts,
+  getPostById,
+  getMyPosts,
+  createArticlePost,
+  createEventPost,
+  updatePost,
+  deletePost,
+  addComment,
+  getPostComments,
+  registerForEvent,
+  unregisterFromEvent
+} = require('../controllers/postController');
+const { protect } = require('../middleware/auth');
+
+// ============================================
+// PUBLIC ROUTES - Visitor (unauthenticated) access
+// ============================================
+router.get('/', getAllPosts);                          // Visitor: GET all published posts
+router.get('/:idOrSlug', getPostById);                 // Visitor: GET single post by ID or slug
+router.get('/:id/comments', getPostComments);          // Visitor: GET post comments (read only)
+
+// ============================================
+// PRIVATE ROUTES - User (authenticated) access
+// Requires: Full token (questionnaireCompleted = true)
+// ============================================
+router.get('/user/my-posts', protect, getMyPosts);     // User: GET current user's posts
+
+// Create posts
+router.post('/article', protect, createArticlePost);   // User: CREATE article post
+router.post('/event', protect, createEventPost);       // User: CREATE event post
+
+// Update & Delete
+router.put('/:id', protect, updatePost);               // User: UPDATE post (owner only)
+router.delete('/:id', protect, deletePost);            // User: DELETE post (owner only)
+
+// Comments (User only - Visitor cannot comment)
+router.post('/:id/comments', protect, addComment);     // User: ADD comment to post
+
+// Event registration (User only)
+router.post('/:id/register', protect, registerForEvent);    // User: Register for event
+router.delete('/:id/register', protect, unregisterFromEvent); // User: Unregister from event
+
+module.exports = router;
