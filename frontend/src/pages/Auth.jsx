@@ -124,8 +124,9 @@ export default function Auth() {
         setLoading(true);
 
         // Convert answers object to array format expected by backend
+        // Backend expects { question: questionId, answer: value }
         const answers = Object.entries(questionnaireAnswers).map(([questionId, answer]) => ({
-            questionId,
+            question: questionId,
             answer
         }));
 
