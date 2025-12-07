@@ -15,8 +15,8 @@ import lealaImage from '../assets/leala_khelifi.jpeg';
 import pnudLogo from '../assets/images/partners/pnud.jpeg';
 import gizLogo from '../assets/images/partners/giz.jpeg';
 import ueLogo from '../assets/images/partners/ue.jpeg';
-import tunisieLogo from '../assets/images/partners/tunisie.jpeg';
-import extraLogo from '../assets/images/partners/extra.jpeg';
+import tunisieLogo from '../assets/images/partners/API.png';
+import extraLogo from '../assets/images/partners/extra.jpg';
 import enseignaLogo from '../assets/images/partners/Enseigna_pro.png';
 
 export const categories = [
