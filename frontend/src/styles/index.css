@@ -3539,6 +3539,42 @@ img {
   [data-theme="dark"] .nav--open .nav__theme-switcher {
     border-top-color: rgba(255, 255, 255, 0.1);
   }
+
+  /* Mobile Theme Menu Fix */
+  .nav--open .nav__theme-switcher {
+    flex-wrap: wrap; /* Ensure menu can wrap to next line if needed */
+  }
+
+  .nav--open .theme-menu {
+    position: static;
+    width: 100%;
+    min-width: auto;
+    box-shadow: none;
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin-top: 0.5rem;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    animation: none;
+    opacity: 1;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .nav--open .theme-menu__item {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+
+  [data-theme="dark"] .nav--open .theme-menu__item {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255,255,255,0.05);
+  }
   
   .nav--open .theme-toggle {
     width: 100%;
