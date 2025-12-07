@@ -10,6 +10,7 @@ import ranyaImage from '../assets/ranya_hammami.jpeg';
 import IsraImage from '../assets/isra_ayadi.png';
 import molkaImage from '../assets/molka_tlili.png';
 import lealaImage from '../assets/leala_khelifi.jpeg';
+import profileAvatar from '../assets/profile_avatar.png';
 
 // Partner logos
 import apiLogo from '../assets/images/partners/api.jpg';
@@ -74,10 +75,12 @@ export const resources = [
 ];
 
 export const testimonials = [
-    { id: 1, name: 'Hedi Mansour', role: 'Fondateur', organization: 'Pêche Durable Mahdia', quote: "Grâce au programme Mahdia Blue & Green, j'ai pu transformer mon activité de pêche en entreprise durable.", avatar: 'https://i.pravatar.cc/150?img=12' },
-    { id: 2, name: 'Leila Khelifi', role: 'Directrice', organization: 'EcoRecycle TN', quote: "Le réseau d'entrepreneurs nous a permis de trouver des partenaires précieux.", avatar: lealaImage },
-    { id: 3, name: 'Ahmed Jerbi', role: 'Agriculteur', organization: 'Ferme Bio Sahel', quote: "Les formations en agriculture régénérative m'ont ouvert les yeux. Production +30%!", avatar: 'https://i.pravatar.cc/150?img=15' },
-    { id: 4, name: 'Nadia Ben Amor', role: 'Consultante', organization: 'Green Consult', quote: "Je recommande vivement les ressources et événements proposés.", avatar: 'https://i.pravatar.cc/150?img=20' }
+    { id: 1, name: 'Habib Ataoui', role: 'Entrepreneur', organization: 'Mahdia Blue & Green', quote: "Un programme qui a transformé ma vision de l'entrepreneuriat durable.", avatar: profileAvatar },
+    { id: 2, name: 'Imed Alaya', role: 'Entrepreneur', organization: 'Mahdia Blue & Green', quote: "Grâce à ce programme, j'ai pu développer mon projet avec un accompagnement de qualité.", avatar: profileAvatar },
+    { id: 3, name: 'Rahma Essid', role: 'Entrepreneure', organization: 'Mahdia Blue & Green', quote: "Une expérience enrichissante qui m'a ouvert de nouvelles perspectives.", avatar: profileAvatar },
+    { id: 4, name: 'Ramy Yahya', role: 'Entrepreneur', organization: 'Mahdia Blue & Green', quote: "Le réseau d'entrepreneurs m'a permis de trouver des partenaires précieux.", avatar: profileAvatar },
+    { id: 5, name: 'Samahni Hafsa', role: 'Entrepreneure', organization: 'Mahdia Blue & Green', quote: "Les formations proposées sont d'une grande qualité et très pratiques.", avatar: profileAvatar },
+    { id: 6, name: 'Hafedh Boukthir', role: 'Entrepreneur', organization: 'Mahdia Blue & Green', quote: "Je recommande vivement ce programme à tous les entrepreneurs de la région.", avatar: profileAvatar }
 ];
 
 export const partners = [
