@@ -12,12 +12,12 @@ import molkaImage from '../assets/molka_tlili.png';
 import lealaImage from '../assets/leala_khelifi.jpeg';
 
 // Partner logos
-import oitLogo from '../assets/images/partners/oit.jpeg';
 import pnudLogo from '../assets/images/partners/pnud.jpeg';
 import gizLogo from '../assets/images/partners/giz.jpeg';
 import ueLogo from '../assets/images/partners/ue.jpeg';
 import tunisieLogo from '../assets/images/partners/tunisie.jpeg';
 import extraLogo from '../assets/images/partners/extra.jpeg';
+import enseignaLogo from '../assets/images/partners/Enseigna_pro.png';
 
 export const categories = [
     { id: 1, key: 'blue', label: 'Économie Bleue', description: 'Exploitation durable des ressources océaniques', color: '#007d90', iconType: 'wave' },
@@ -79,12 +79,12 @@ export const testimonials = [
 ];
 
 export const partners = [
-    { id: 1, name: 'OIT', logo: oitLogo },
-    { id: 2, name: 'PNUD', logo: pnudLogo },
-    { id: 3, name: 'GIZ', logo: gizLogo },
-    { id: 4, name: 'Union Européenne', logo: ueLogo },
-    { id: 5, name: 'Tunisie', logo: tunisieLogo },
-    { id: 6, name: 'Extra', logo: extraLogo }
+    { id: 1, name: 'PNUD', logo: pnudLogo },
+    { id: 2, name: 'GIZ', logo: gizLogo },
+    { id: 3, name: 'Union Européenne', logo: ueLogo },
+    { id: 4, name: 'Tunisie', logo: tunisieLogo },
+    { id: 5, name: 'Extra', logo: extraLogo },
+    { id: 6, name: 'Enseigna Pro', logo: enseignaLogo }
 ];
 
 export const questionnaires = [
