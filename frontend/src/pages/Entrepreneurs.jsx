@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { testimonials } from '../data/mockData';
 
 export default function Entrepreneurs() {
@@ -69,10 +70,7 @@ export default function Entrepreneurs() {
                     <p style={{ marginBottom: '2rem', color: 'var(--text-secondary)', maxWidth: '600px', margin: '1rem auto 2rem' }}>
                         Rejoignez notre communauté et bénéficiez d'un accompagnement personnalisé pour développer votre projet durable.
                     </p>
-                    <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-                        <a href="#/contact" className="btn btn--primary btn--lg">Nous contacter</a>
-                        <a href="#/questionnaire" className="btn btn--outline btn--lg">Remplir le questionnaire</a>
-                    </div>
+                    <Link to="/contact" className="btn btn--primary btn--lg">Remplir le questionnaire</Link>
                 </div>
             </section>
         </>
