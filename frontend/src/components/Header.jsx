@@ -36,6 +36,7 @@ const SystemIcon = () => (
 export default function Header() {
     const [isOpen, setIsOpen] = useState(false);
     const [themeMenuOpen, setThemeMenuOpen] = useState(false);
+    const [economiesOpen, setEconomiesOpen] = useState(false);
     const themeMenuRef = useRef(null);
     const { theme, setTheme, resolvedTheme } = useTheme();
     const [user] = useState(() => {
@@ -99,15 +100,25 @@ export default function Header() {
                                     À propos
                                 </NavLink>
                             </li>
-                            <li className="nav__dropdown">
-                                <button className="nav__link nav__dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+                            <li className={`nav__dropdown ${economiesOpen ? 'nav__dropdown--open' : ''}`}>
+                                <button 
+                                    className="nav__link nav__dropdown-toggle" 
+                                    aria-haspopup="true" 
+                                    aria-expanded={economiesOpen}
+                                    onClick={() => setEconomiesOpen(!economiesOpen)}
+                                >
                                     Économies
+                                    <svg className="nav__dropdown-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
                                 </button>
-                                <ul className="nav__dropdown-menu" role="menu">
-                                    <li><Link to="/economies/bleue" className="nav__dropdown-item" role="menuitem">Économie Bleue</Link></li>
-                                    <li><Link to="/economies/verte" className="nav__dropdown-item" role="menuitem">Économie Verte</Link></li>
-                                    <li><Link to="/economies/circulaire" className="nav__dropdown-item" role="menuitem">Économie Circulaire</Link></li>
-                                </ul>
+                                {economiesOpen && (
+                                    <ul className="nav__dropdown-menu" role="menu">
+                                        <li><Link to="/economies/bleue" className="nav__dropdown-item" role="menuitem" onClick={() => { setEconomiesOpen(false); setIsOpen(false); }}>Économie Bleue</Link></li>
+                                        <li><Link to="/economies/verte" className="nav__dropdown-item" role="menuitem" onClick={() => { setEconomiesOpen(false); setIsOpen(false); }}>Économie Verte</Link></li>
+                                        <li><Link to="/economies/circulaire" className="nav__dropdown-item" role="menuitem" onClick={() => { setEconomiesOpen(false); setIsOpen(false); }}>Économie Circulaire</Link></li>
+                                    </ul>
+                                )}
                             </li>
                             <li>
                                 <NavLink to="/blog" className={({ isActive }) => `nav__link ${isActive ? 'nav__link--active' : ''}`}>
