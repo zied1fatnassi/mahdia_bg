@@ -30,22 +30,64 @@ export default function Admin() {
     const [posts, setPosts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const [checkingAuth, setCheckingAuth] = useState(true);
     const navigate = useNavigate();
+
+    // Check authentication on mount
+    useEffect(() => {
+        const checkAuth = () => {
+            const user = localStorage.getItem('mbg_user');
+            console.log('Checking auth, user:', user ? 'found' : 'not found');
+            
+            if (!user) {
+                console.log('No user found, redirecting to login');
+                setTimeout(() => {
+                    navigate('/auth', { replace: true });
+                }, 100);
+            } else {
+                try {
+                    const userData = JSON.parse(user);
+                    console.log('User authenticated:', userData);
+                    setIsAuthenticated(true);
+                } catch (err) {
+                    console.error('Invalid user data:', err);
+                    localStorage.removeItem('mbg_user');
+                    navigate('/auth', { replace: true });
+                }
+            }
+            setCheckingAuth(false);
+        };
+        
+        checkAuth();
+    }, [navigate]);
 
     // Fetch dashboard data
     useEffect(() => {
+        if (!isAuthenticated) return;
+
         const fetchDashboardData = async () => {
             try {
+                console.log('Fetching dashboard data...');
                 setLoading(true);
-                const response = await adminService.getDashboard();
-                setDashboardData(response.data);
                 setError(null);
+                const response = await adminService.getDashboard();
+                console.log('Dashboard response:', response);
+                
+                if (response.success && response.data) {
+                    setDashboardData(response.data);
+                } else {
+                    throw new Error('Invalid response format');
+                }
             } catch (err) {
                 console.error('Error fetching dashboard:', err);
-                setError(err.response?.data?.message || 'Failed to load dashboard data');
-                // If unauthorized, redirect to login
-                if (err.response?.status === 401 || err.response?.status === 403) {
-                    navigate('/auth');
+                const errorMessage = err.message || 'Failed to load dashboard data';
+                setError(errorMessage);
+                
+                if (err.status === 401 || err.status === 403) {
+                    console.log('Unauthorized, redirecting to login');
+                    localStorage.removeItem('mbg_user');
+                    navigate('/auth', { replace: true });
                 }
             } finally {
                 setLoading(false);
@@ -53,30 +95,67 @@ export default function Admin() {
         };
 
         fetchDashboardData();
-    }, [navigate]);
+    }, [isAuthenticated, navigate]);
+
+    // Show loading while checking authentication
+    if (checkingAuth) {
+        return (
+            <div style={{ 
+                display: 'flex', 
+                flexDirection: 'column',
+                justifyContent: 'center', 
+                alignItems: 'center', 
+                height: '100vh',
+                gap: '1rem'
+            }}>
+                <p>Vérification de l'authentification...</p>
+                <div className="spinner"></div>
+            </div>
+        );
+    }
+
+    // Don't render if not authenticated (will redirect)
+    if (!isAuthenticated) {
+        return (
+            <div style={{ 
+                display: 'flex', 
+                flexDirection: 'column',
+                justifyContent: 'center', 
+                alignItems: 'center', 
+                height: '100vh',
+                gap: '1rem'
+            }}>
+                <p>Redirection vers la page de connexion...</p>
+            </div>
+        );
+    }
 
     // Fetch users when users section is active
     useEffect(() => {
-        if (activeSection === 'users') {
+        if (activeSection === 'users' && isAuthenticated) {
             const fetchUsers = async () => {
                 try {
                     const response = await adminService.getAllUsers();
-                    setUsers(response.data);
+                    if (response.success) {
+                        setUsers(response);
+                    }
                 } catch (err) {
                     console.error('Error fetching users:', err);
                 }
             };
             fetchUsers();
         }
-    }, [activeSection]);
+    }, [activeSection, isAuthenticated]);
 
     // Fetch posts when articles section is active
     useEffect(() => {
-        if (activeSection === 'articles') {
+        if (activeSection === 'articles' && isAuthenticated) {
             const fetchPosts = async () => {
                 try {
                     const response = await adminService.getAllPosts();
-                    setPosts(response.data);
+                    if (response.success) {
+                        setPosts(response);
+                    }
                 } catch (err) {
                     console.error('Error fetching posts:', err);
                 }
