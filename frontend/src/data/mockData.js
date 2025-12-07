@@ -12,14 +12,12 @@ import molkaImage from '../assets/molka_tlili.png';
 import lealaImage from '../assets/leala_khelifi.jpeg';
 
 // Partner logos
-import pnudLogo from '../assets/images/partners/pnud.jpeg';
-import gizLogo from '../assets/images/partners/giz.jpeg';
-import ueLogo from '../assets/images/partners/ue.jpeg';
-import extraLogo from '../assets/images/partners/extra.jpg';
-import enseignaLogo from '../assets/images/partners/Enseigna_pro.png';
-import agenceLogo from '../assets/images/partners/agence.png';
-import apiLogo from '../assets/images/partners/API.png';
-import isetLogo from '../assets/images/partners/iset_logo.png';
+import isimaLogo from '../assets/images/partners/isima.jpg';
+import issatLogo from '../assets/images/partners/issat.jpg';
+import apiLogo from '../assets/images/partners/api.jpg';
+import enseignaLogo from '../assets/images/partners/ensp.jpg';
+import fsegLogo from '../assets/images/partners/fseg.jpg';
+import isetLogo from '../assets/images/partners/iset.jpg';
 
 export const categories = [
     { id: 1, key: 'blue', label: 'Économie Bleue', description: 'Exploitation durable des ressources océaniques', color: '#007d90', iconType: 'wave' },
@@ -81,14 +79,12 @@ export const testimonials = [
 ];
 
 export const partners = [
-    { id: 1, name: 'PNUD', logo: pnudLogo },
-    { id: 2, name: 'GIZ', logo: gizLogo },
-    { id: 3, name: 'Union Européenne', logo: ueLogo },
-    { id: 4, name: 'Agence', logo: agenceLogo },
-    { id: 5, name: 'API', logo: apiLogo },
-    { id: 6, name: 'ISET', logo: isetLogo },
-    { id: 7, name: 'Enseigna Pro', logo: enseignaLogo }
-];
+    { id: 1, name: 'ISIMA', logo: isimaLogo },
+    { id: 2, name: 'ISSAT', logo: issatLogo },
+    { id: 3, name: 'API', logo: apiLogo },
+    { id: 4, name: 'ENSEIGNA PRO', logo: enseignaLogo },
+    { id: 5, name: 'FSEG Mahdia', logo: fsegLogo },
+    { id: 6, name: 'ISET Mahdia', logo: isetLogo }
 ];
 
 export const questionnaires = [
