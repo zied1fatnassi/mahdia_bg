@@ -1833,12 +1833,61 @@ img {
     }
 }
 
+/* ========================================
+   EVENTS PAGE LAYOUT
+   ======================================== */
+.events-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .events-layout {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 2.5rem;
+        align-items: start;
+    }
+}
+
+@media (min-width: 1024px) {
+    .events-layout {
+        grid-template-columns: 320px 1fr;
+        gap: 3rem;
+    }
+}
+
+.events-content {
+    min-width: 0;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .events-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 /* Calendar - Responsive Professional Style */
 .calendar {
-    background: var(--bg-light);
+    background: var(--bg-elevated);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
     overflow: hidden;
+    border: 1px solid var(--border-color);
+    height: fit-content;
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+}
+
+[data-theme="light"] .calendar {
+    background: var(--bg-elevated);
 }
 
 .calendar__header {
@@ -1891,7 +1940,7 @@ img {
 .calendar__weekdays {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    background: var(--bg-section);
+    background: var(--bg-surface);
     padding: 0.5rem 0;
 }
 
@@ -1931,6 +1980,7 @@ img {
     border-radius: var(--radius-sm);
     cursor: pointer;
     transition: all var(--transition-fast);
+    color: var(--text-primary);
 }
 
 @media (min-width: 480px) {
@@ -1940,7 +1990,7 @@ img {
 }
 
 .calendar__day:hover {
-    background: var(--bg-section);
+    background: var(--bg-surface);
 }
 
 .calendar__day--other {

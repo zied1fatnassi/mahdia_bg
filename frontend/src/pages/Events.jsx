@@ -38,9 +38,9 @@ export default function Events() {
     return (
         <section className="section">
             <div className="container">
-                <h1>Événements</h1>
+                <h1 style={{ marginBottom: '2rem' }}>Événements</h1>
 
-                <div className="grid" style={{ gridTemplateColumns: '1fr 2fr', gap: '3rem', marginTop: '2rem' }}>
+                <div className="events-layout">
                     {/* Calendar */}
                     <div className="calendar">
                         <div className="calendar__header">
@@ -80,18 +80,24 @@ export default function Events() {
                     </div>
 
                     {/* Events List */}
-                    <div>
+                    <div className="events-content">
                         <h2>À venir</h2>
-                        <div className="grid grid--2" style={{ marginBottom: '3rem', marginTop: '1rem' }}>
-                            {upcomingEvents.map(event => (
-                                <EventCard key={event.id} event={event} />
-                            ))}
-                        </div>
+                        {upcomingEvents.length > 0 ? (
+                            <div className="events-grid" style={{ marginBottom: '3rem', marginTop: '1rem' }}>
+                                {upcomingEvents.map(event => (
+                                    <EventCard key={event.id} event={event} />
+                                ))}
+                            </div>
+                        ) : (
+                            <p style={{ color: 'var(--text-secondary)', marginTop: '1rem', marginBottom: '3rem' }}>
+                                Aucun événement à venir pour le moment.
+                            </p>
+                        )}
 
                         {pastEvents.length > 0 && (
                             <>
                                 <h2>Archives</h2>
-                                <div className="grid grid--2" style={{ marginTop: '1rem' }}>
+                                <div className="events-grid" style={{ marginTop: '1rem' }}>
                                     {pastEvents.map(event => (
                                         <EventCard key={event.id} event={event} />
                                     ))}

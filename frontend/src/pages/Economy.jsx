@@ -23,8 +23,44 @@ export default function Economy() {
         background: `linear-gradient(135deg, ${colors[key].primary}, ${colors[key].secondary})`,
         minHeight: '50vh',
         display: 'flex',
-        alignItems: 'center'
+        alignItems: 'center',
+        position: 'relative',
+        overflow: 'hidden'
     };
+
+    // Circular economy emoji pattern
+    const circularPattern = key === 'circular' ? (
+        <div style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            overflow: 'hidden',
+            pointerEvents: 'none',
+            opacity: 0.7
+        }}>
+            {[...Array(4)].map((_, row) => (
+                <div key={row} style={{
+                    display: 'flex',
+                    justifyContent: 'space-around',
+                    transform: row % 2 === 0 ? 'translateX(-40px)' : 'translateX(40px)',
+                    marginBottom: '1.5rem'
+                }}>
+                    {[...Array(6)].map((_, col) => (
+                        <span key={col} style={{
+                            fontSize: '4.5rem',
+                            padding: '0.5rem 2rem',
+                            display: 'inline-block',
+                            transform: `rotate(${(row + col) * 25}deg)`,
+                            filter: 'brightness(0) invert(1)',
+                            opacity: 0.6
+                        }}>♻️</span>
+                    ))}
+                </div>
+            ))}
+        </div>
+    ) : null;
 
     const descriptions = {
         blue: "L'économie bleue à Mahdia exploite durablement les ressources marines : pêche responsable, aquaculture durable, tourisme bleu et énergies marines renouvelables.",
@@ -36,7 +72,8 @@ export default function Economy() {
         <>
             {/* Hero */}
             <section className="hero" style={heroStyle}>
-                <div className="container text-center" style={{ padding: '6rem 0' }}>
+                {circularPattern}
+                <div className="container text-center" style={{ padding: '6rem 0', position: 'relative', zIndex: 1 }}>
                     <span style={{ fontSize: '4rem' }}>{cat?.icon}</span>
                     <h1 style={{ 
                         color: key === 'blue' ? '#fff' : '#1a3a1a', 
