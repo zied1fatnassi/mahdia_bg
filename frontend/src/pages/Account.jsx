@@ -94,6 +94,14 @@ export default function Account() {
                                 Mes inscriptions
                             </button>
                         </li>
+                        <li>
+                            <button
+                                className={`tabs__tab ${activeTab === 'security' ? 'tabs__tab--active' : ''}`}
+                                onClick={() => setActiveTab('security')}
+                            >
+                                Sécurité
+                            </button>
+                        </li>
                     </ul>
                 </div>
 
@@ -192,6 +200,128 @@ export default function Account() {
                             <p style={{ color: 'var(--text-secondary)' }}>
                                 Vous n'êtes inscrit à aucun événement.
                             </p>
+                        )}
+                    </div>
+                )}
+
+                {/* Security Tab */}
+                {activeTab === 'security' && (
+                    <div>
+                        <h2 style={{ marginBottom: '1.5rem' }}>Sécurité du compte</h2>
+                        
+                        {/* 2FA Section */}
+                        <div style={{ 
+                            padding: '1.5rem', 
+                            backgroundColor: '#f8f9fa', 
+                            borderRadius: '8px',
+                            marginBottom: '2rem'
+                        }}>
+                            <div style={{ 
+                                display: 'flex', 
+                                justifyContent: 'space-between', 
+                                alignItems: 'center',
+                                flexWrap: 'wrap',
+                                gap: '1rem'
+                            }}>
+                                <div>
+                                    <h3 style={{ marginBottom: '0.5rem' }}>Authentification à deux facteurs (2FA)</h3>
+                                    <p style={{ color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>
+                                        Renforcez la sécurité de votre compte avec une deuxième couche de protection
+                                    </p>
+                                    {user?.user?.twoFactorEnabled && (
+                                        <span style={{ 
+                                            display: 'inline-block',
+                                            padding: '0.25rem 0.75rem',
+                                            backgroundColor: '#4caf50',
+                                            color: 'white',
+                                            borderRadius: '4px',
+                                            fontSize: '0.875rem',
+                                            fontWeight: '500'
+                                        }}>
+                                            ✓ Activé
+                                        </span>
+                                    )}
+                                    {!user?.user?.twoFactorEnabled && (
+                                        <span style={{ 
+                                            display: 'inline-block',
+                                            padding: '0.25rem 0.75rem',
+                                            backgroundColor: '#ff9800',
+                                            color: 'white',
+                                            borderRadius: '4px',
+                                            fontSize: '0.875rem',
+                                            fontWeight: '500'
+                                        }}>
+                                            Désactivé
+                                        </span>
+                                    )}
+                                </div>
+                                <button 
+                                    className="btn btn--primary"
+                                    onClick={() => navigate('/compte/2fa')}
+                                >
+                                    Gérer 2FA
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* OAuth Provider Info */}
+                        {user?.user?.authProvider && user.user.authProvider !== 'local' && (
+                            <div style={{ 
+                                padding: '1.5rem', 
+                                backgroundColor: '#e3f2fd', 
+                                borderRadius: '8px',
+                                marginBottom: '2rem'
+                            }}>
+                                <h3 style={{ marginBottom: '0.5rem' }}>Fournisseur d'authentification</h3>
+                                <p style={{ color: 'var(--text-secondary)' }}>
+                                    Vous vous connectez avec <strong style={{ textTransform: 'capitalize' }}>{user.user.authProvider}</strong>
+                                </p>
+                            </div>
+                        )}
+
+                        {/* Password Change (for local auth only) */}
+                        {(!user?.user?.authProvider || user.user.authProvider === 'local') && (
+                            <div>
+                                <h3 style={{ marginBottom: '1rem' }}>Modifier le mot de passe</h3>
+                                <form onSubmit={(e) => {
+                                    e.preventDefault();
+                                    setToast({ show: true, message: 'Fonctionnalité à venir', type: 'info' });
+                                    setTimeout(() => setToast({ show: false, message: '', type: 'success' }), 3000);
+                                }}>
+                                    <div className="form-group">
+                                        <label className="form-label">Mot de passe actuel</label>
+                                        <input
+                                            type="password"
+                                            className="form-input"
+                                            name="currentPassword"
+                                            required
+                                        />
+                                    </div>
+                                    <div className="form-group">
+                                        <label className="form-label">Nouveau mot de passe</label>
+                                        <input
+                                            type="password"
+                                            className="form-input"
+                                            name="newPassword"
+                                            required
+                                            minLength="8"
+                                        />
+                                    </div>
+                                    <div className="form-group">
+                                        <label className="form-label">Confirmer le nouveau mot de passe</label>
+                                        <input
+                                            type="password"
+                                            className="form-input"
+                                            name="confirmPassword"
+                                            required
+                                            minLength="8"
+                                        />
+                                    </div>
+                                    <button type="submit" className="btn btn--primary">
+                                        Modifier le mot de passe
+                                    </button>
+                                </form>
+                            </div>
                         )}
                     </div>
                 )}

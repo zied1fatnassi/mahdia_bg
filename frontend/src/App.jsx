@@ -16,6 +16,9 @@ import Entrepreneurs from './pages/Entrepreneurs';
 import Contact from './pages/Contact';
 import Questionnaire from './pages/Questionnaire';
 import Auth from './pages/Auth';
+import AuthCallback from './pages/AuthCallback';
+import TwoFactorVerify from './pages/TwoFactorVerify';
+import TwoFactorAuth from './pages/TwoFactorAuth';
 import Account from './pages/Account';
 import Admin from './pages/Admin';
 import Legal from './pages/Legal';
@@ -58,7 +61,10 @@ function MainLayout() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/questionnaire" element={<Questionnaire />} />
           <Route path="/auth" element={<Auth />} />
+          <Route path="/auth/callback" element={<AuthCallback />} />
+          <Route path="/auth/2fa" element={<TwoFactorVerify />} />
           <Route path="/compte" element={<Account />} />
+          <Route path="/compte/2fa" element={<TwoFactorAuth />} />
           <Route path="/legal/:page" element={<Legal />} />
 
           {/* 404 */}

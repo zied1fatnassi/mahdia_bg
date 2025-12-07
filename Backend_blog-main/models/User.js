@@ -12,7 +12,6 @@ const userSchema = new mongoose.Schema({
   },
   password: {
     type: String,
-    required: [true, 'Password is required'],
     minlength: [6, 'Password must be at least 6 characters'],
     select: false
   },
@@ -28,6 +27,33 @@ const userSchema = new mongoose.Schema({
     enum: ['user', 'superadmin', 'analyst', 'moderator'],
     default: 'user'
   },
+  // OAuth fields
+  authProvider: {
+    type: String,
+    enum: ['local', 'google', 'microsoft'],
+    default: 'local'
+  },
+  googleId: {
+    type: String,
+    sparse: true
+  },
+  microsoftId: {
+    type: String,
+    sparse: true
+  },
+  // 2FA fields
+  twoFactorEnabled: {
+    type: Boolean,
+    default: false
+  },
+  twoFactorSecret: {
+    type: String,
+    select: false
+  },
+  twoFactorBackupCodes: [{
+    type: String,
+    select: false
+  }],
   personalInfo: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'PersonalInfo'
