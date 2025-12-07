@@ -19,8 +19,7 @@ import fsegLogo from '../assets/images/partners/fseg.jpg';
 import isetLogo from '../assets/images/partners/iset.jpg';
 import isimaLogo from '../assets/images/partners/isima.jpg';
 import issatLogo from '../assets/images/partners/issat.jpg';
-import logoCircle from '../assets/images/partners/logo_circle.png';
-import logoDelfinLogo from '../assets/images/partners/logo_delfin.png';
+
 
 export const categories = [
     { id: 1, key: 'blue', label: 'Économie Bleue', description: 'Exploitation durable des ressources océaniques', color: '#007d90', iconType: 'wave' },
@@ -98,8 +97,6 @@ export const partners = [
     { id: 4, name: 'ISET', logo: isetLogo },
     { id: 5, name: 'ISIMA', logo: isimaLogo },
     { id: 6, name: 'ISSAT', logo: issatLogo },
-    { id: 7, name: 'OIT', logo: logoCircle },
-    { id: 8, name: 'Delfin', logo: logoDelfinLogo }
 ];
 
 export const questionnaires = [
