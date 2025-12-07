@@ -1868,7 +1868,7 @@ img {
   }
 }
 
-/* Team Card - Rectangle with no rounded corners */
+/* Team Card - Rounded glassy cards */
 .team-card {
   position: relative;
   height: 280px;
@@ -1876,7 +1876,7 @@ img {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 0;
+  border-radius: 20px;
   overflow: hidden;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
