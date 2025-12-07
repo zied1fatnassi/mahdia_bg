@@ -116,13 +116,15 @@ export default function Contact() {
                                     key={profile}
                                     className="form-radio"
                                     style={{
-                                        display: 'block',
-                                        padding: '1rem',
-                                        border: `2px solid ${formData.profile === profile ? 'var(--color-primary)' : '#dde3e7'}`,
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        padding: '0.75rem 1rem',
+                                        border: `2px solid ${formData.profile === profile ? 'var(--color-primary)' : 'var(--border-color)'}`,
                                         borderRadius: '8px',
                                         marginBottom: '0.5rem',
                                         cursor: 'pointer',
-                                        background: formData.profile === profile ? 'rgba(0, 125, 144, 0.05)' : 'transparent'
+                                        background: formData.profile === profile ? 'rgba(0, 150, 136, 0.08)' : 'transparent',
+                                        transition: 'all 0.2s ease'
                                     }}
                                 >
                                     <input
@@ -131,6 +133,7 @@ export default function Contact() {
                                         value={profile}
                                         checked={formData.profile === profile}
                                         onChange={handleInputChange}
+                                        style={{ marginRight: '0.75rem' }}
                                     />
                                     {profile}
                                 </label>
@@ -142,22 +145,34 @@ export default function Contact() {
                     {currentStep === 1 && (
                         <div>
                             <h2>Domaines d'intérêt</h2>
-                            {interestOptions.map(interest => (
-                                <label
-                                    key={interest}
-                                    className="form-checkbox"
-                                    style={{ display: 'block', marginBottom: '0.75rem' }}
-                                >
-                                    <input
-                                        type="checkbox"
-                                        name="interests"
-                                        value={interest}
-                                        checked={formData.interests.includes(interest)}
-                                        onChange={handleInputChange}
-                                    />
-                                    {interest}
-                                </label>
-                            ))}
+                            <div style={{ display: 'grid', gap: '0.5rem' }}>
+                                {interestOptions.map(interest => (
+                                    <label
+                                        key={interest}
+                                        className="form-checkbox"
+                                        style={{ 
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            padding: '0.75rem 1rem',
+                                            border: `2px solid ${formData.interests.includes(interest) ? 'var(--color-primary)' : 'var(--border-color)'}`,
+                                            borderRadius: '8px',
+                                            cursor: 'pointer',
+                                            background: formData.interests.includes(interest) ? 'rgba(0, 150, 136, 0.08)' : 'transparent',
+                                            transition: 'all 0.2s ease'
+                                        }}
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            name="interests"
+                                            value={interest}
+                                            checked={formData.interests.includes(interest)}
+                                            onChange={handleInputChange}
+                                            style={{ marginRight: '0.75rem' }}
+                                        />
+                                        {interest}
+                                    </label>
+                                ))}
+                            </div>
                         </div>
                     )}
 
