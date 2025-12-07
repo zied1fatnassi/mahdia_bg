@@ -38,13 +38,18 @@ export default function Economy() {
             <section className="hero" style={heroStyle}>
                 <div className="container text-center" style={{ padding: '6rem 0' }}>
                     <span style={{ fontSize: '4rem' }}>{cat?.icon}</span>
-                    <h1 style={{ color: key === 'blue' ? '#fff' : 'var(--color-slate)', marginTop: '1.5rem' }}>
+                    <h1 style={{ 
+                        color: key === 'blue' ? '#fff' : '#1a3a1a', 
+                        marginTop: '1.5rem',
+                        textShadow: key === 'blue' ? 'none' : '0 1px 2px rgba(255,255,255,0.3)'
+                    }}>
                         {cat?.label}
                     </h1>
                     <p style={{
-                        color: key === 'blue' ? 'rgba(255,255,255,0.9)' : 'var(--text-secondary)',
+                        color: key === 'blue' ? 'rgba(255,255,255,0.9)' : '#2d4a2d',
                         maxWidth: '600px',
-                        margin: '1.5rem auto 0'
+                        margin: '1.5rem auto 0',
+                        fontWeight: key === 'blue' ? 400 : 500
                     }}>
                         {cat?.description}
                     </p>
