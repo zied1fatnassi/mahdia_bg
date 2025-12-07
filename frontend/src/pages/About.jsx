@@ -9,8 +9,8 @@ export default function About() {
             {/* Hero */}
             <section className="hero" style={{ minHeight: '50vh' }}>
                 <div className="container text-center" style={{ padding: '6rem 0' }}>
-                    <h1 style={{ color: '#fff' }}>À propos du projet</h1>
-                    <p style={{ color: 'rgba(255,255,255,0.9)', maxWidth: '600px', margin: '1.5rem auto' }}>
+                    <h1>À propos du projet</h1>
+                    <p style={{ maxWidth: '600px', margin: '1.5rem auto', color: 'var(--text-secondary)' }}>
                         Mahdia Blue & Green est une initiative de l'OIT visant à promouvoir le développement durable dans la région de Mahdia.
                     </p>
                 </div>
