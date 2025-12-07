@@ -9,9 +9,16 @@ import mokhtarImage from '../assets/mokhtar_rourou.jpeg';
 import ranyaImage from '../assets/ranya_hammami.jpeg';
 import IsraImage from '../assets/isra_ayadi.png';
 import molkaImage from '../assets/molka_tlili.png';
-
-
 import lealaImage from '../assets/leala_khelifi.jpeg';
+
+// Partner logos
+import oitLogo from '../assets/images/partners/oit.jpeg';
+import pnudLogo from '../assets/images/partners/pnud.jpeg';
+import gizLogo from '../assets/images/partners/giz.jpeg';
+import ueLogo from '../assets/images/partners/ue.jpeg';
+import tunisieLogo from '../assets/images/partners/tunisie.jpeg';
+import extraLogo from '../assets/images/partners/extra.jpeg';
+
 export const categories = [
     { id: 1, key: 'blue', label: 'Économie Bleue', description: 'Exploitation durable des ressources océaniques', color: '#007d90', iconType: 'wave' },
     { id: 2, key: 'green', label: 'Économie Verte', description: 'Transition vers une économie sobre en carbone', color: '#b9fe1b', iconType: 'leaf' },
@@ -72,11 +79,12 @@ export const testimonials = [
 ];
 
 export const partners = [
-    { id: 1, name: 'OIT', logo: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="50" viewBox="0 0 120 50"><rect fill="#1a5a9c" width="120" height="50" rx="4"/><text x="60" y="32" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="20" font-weight="bold">OIT</text></svg>') },
-    { id: 2, name: 'PNUD', logo: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="50" viewBox="0 0 120 50"><rect fill="#0468b1" width="120" height="50" rx="4"/><text x="60" y="32" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="18" font-weight="bold">PNUD</text></svg>') },
-    { id: 3, name: 'GIZ', logo: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="50" viewBox="0 0 120 50"><rect fill="#e30613" width="120" height="50" rx="4"/><text x="60" y="32" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="20" font-weight="bold">GIZ</text></svg>') },
-    { id: 4, name: 'Union Européenne', logo: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="50" viewBox="0 0 120 50"><rect fill="#003399" width="120" height="50" rx="4"/><text x="60" y="32" text-anchor="middle" fill="#ffcc00" font-family="Arial,sans-serif" font-size="18" font-weight="bold">UE</text></svg>') },
-    { id: 5, name: 'Tunisie', logo: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="50" viewBox="0 0 120 50"><rect fill="#e70013" width="120" height="50" rx="4"/><text x="60" y="32" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="14" font-weight="bold">TUNISIE</text></svg>') }
+    { id: 1, name: 'OIT', logo: oitLogo },
+    { id: 2, name: 'PNUD', logo: pnudLogo },
+    { id: 3, name: 'GIZ', logo: gizLogo },
+    { id: 4, name: 'Union Européenne', logo: ueLogo },
+    { id: 5, name: 'Tunisie', logo: tunisieLogo },
+    { id: 6, name: 'Extra', logo: extraLogo }
 ];
 
 export const questionnaires = [
