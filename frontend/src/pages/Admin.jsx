@@ -64,38 +64,81 @@ export default function Admin() {
 
     // Fetch dashboard data
     useEffect(() => {
-        if (!isAuthenticated) return;
+        if (!isAuthenticated) {
+            console.log('Not authenticated, skipping dashboard fetch');
+            return;
+        }
 
         const fetchDashboardData = async () => {
             try {
                 console.log('Fetching dashboard data...');
+                console.log('LocalStorage user:', localStorage.getItem('mbg_user'));
                 setLoading(true);
                 setError(null);
+                
                 const response = await adminService.getDashboard();
                 console.log('Dashboard response:', response);
                 
-                if (response.success && response.data) {
+                if (response && response.success && response.data) {
+                    console.log('Dashboard data loaded successfully');
                     setDashboardData(response.data);
+                    setLoading(false);
                 } else {
+                    console.error('Invalid response format:', response);
                     throw new Error('Invalid response format');
                 }
             } catch (err) {
                 console.error('Error fetching dashboard:', err);
                 const errorMessage = err.message || 'Failed to load dashboard data';
                 setError(errorMessage);
+                setLoading(false);
                 
-                if (err.status === 401 || err.status === 403) {
+                if (err.message && (err.message.includes('401') || err.message.includes('403') || err.message.includes('Unauthorized'))) {
                     console.log('Unauthorized, redirecting to login');
                     localStorage.removeItem('mbg_user');
-                    navigate('/auth', { replace: true });
+                    setTimeout(() => {
+                        navigate('/auth', { replace: true });
+                    }, 2000);
                 }
-            } finally {
-                setLoading(false);
             }
         };
 
         fetchDashboardData();
     }, [isAuthenticated, navigate]);
+
+    // Fetch users when users section is active
+    useEffect(() => {
+        if (activeSection === 'users' && isAuthenticated) {
+            const fetchUsers = async () => {
+                try {
+                    const response = await adminService.getAllUsers();
+                    if (response.success) {
+                        setUsers(response);
+                    }
+                } catch (err) {
+                    console.error('Error fetching users:', err);
+                }
+            };
+            fetchUsers();
+        }
+    }, [activeSection, isAuthenticated]);
+
+    // Fetch posts when articles section is active
+    useEffect(() => {
+        if (activeSection === 'articles' && isAuthenticated) {
+            const fetchPosts = async () => {
+                try {
+                    const response = await adminService.getAllPosts();
+                    if (response.success) {
+                        setPosts(response);
+                    }
+                } catch (err) {
+                    console.error('Error fetching posts:', err);
+                }
+            };
+            fetchPosts();
+        }
+    }, [activeSection, isAuthenticated]);
 
     // Show loading while checking authentication
     if (checkingAuth) {
@@ -130,40 +173,6 @@ export default function Admin() {
         );
     }
 
-    // Fetch users when users section is active
-    useEffect(() => {
-        if (activeSection === 'users' && isAuthenticated) {
-            const fetchUsers = async () => {
-                try {
-                    const response = await adminService.getAllUsers();
-                    if (response.success) {
-                        setUsers(response);
-                    }
-                } catch (err) {
-                    console.error('Error fetching users:', err);
-                }
-            };
-            fetchUsers();
-        }
-    }, [activeSection, isAuthenticated]);
-
-    // Fetch posts when articles section is active
-    useEffect(() => {
-        if (activeSection === 'articles' && isAuthenticated) {
-            const fetchPosts = async () => {
-                try {
-                    const response = await adminService.getAllPosts();
-                    if (response.success) {
-                        setPosts(response);
-                    }
-                } catch (err) {
-                    console.error('Error fetching posts:', err);
-                }
-            };
-            fetchPosts();
-        }
-    }, [activeSection]);
-
     const navItems = [
         { key: 'dashboard', label: 'Dashboard', icon: <DashboardIcon size={18} /> },
         { key: 'articles', label: 'Articles', icon: <ArticlesIcon size={18} /> },
@@ -186,7 +195,32 @@ export default function Admin() {
                             <button
                                 className={`admin-nav__link ${activeSection === item.key ? 'admin-nav__link--active' : ''}`}
                                 onClick={() => setActiveSection(item.key)}
-                                style={{ width: '100%', textAlign: 'left' }}
+                                onMouseEnter={(e) => {
+                                    if (activeSection !== item.key) {
+                                        e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)';
+                                        e.currentTarget.style.backdropFilter = 'blur(10px)';
+                                        e.currentTarget.style.border = '1px solid rgba(255, 255, 255, 0.2)';
+                                        e.currentTarget.style.transform = 'translateX(5px)';
+                                    }
+                                }}
+                                onMouseLeave={(e) => {
+                                    if (activeSection !== item.key) {
+                                        e.currentTarget.style.background = 'transparent';
+                                        e.currentTarget.style.backdropFilter = 'none';
+                                        e.currentTarget.style.border = '1px solid transparent';
+                                        e.currentTarget.style.transform = 'translateX(0)';
+                                    }
+                                }}
+                                style={{ 
+                                    width: '100%', 
+                                    textAlign: 'left',
+                                    border: activeSection === item.key ? '1px solid rgba(185, 254, 27, 0.3)' : '1px solid transparent',
+                                    background: activeSection === item.key ? 'linear-gradient(135deg, var(--color-primary), var(--color-primary-light))' : 'transparent',
+                                    color: '#ffffff',
+                                    cursor: 'pointer',
+                                    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                                    boxShadow: activeSection === item.key ? '0 4px 12px rgba(0, 125, 144, 0.3)' : 'none'
+                                }}
                             >
                                 {item.icon}
                                 <span>{item.label}</span>
@@ -211,14 +245,23 @@ export default function Admin() {
                         </div>
 
                         {loading && (
-                            <div style={{ textAlign: 'center', padding: '2rem' }}>
-                                <p>Chargement des données...</p>
+                            <div style={{ textAlign: 'center', padding: '3rem' }}>
+                                <div className="spinner" style={{ margin: '0 auto 1rem', width: '40px', height: '40px', border: '4px solid #f3f3f3', borderTop: '4px solid #3498db', borderRadius: '50%', animation: 'spin 1s linear infinite' }}></div>
+                                <p>Chargement des données du tableau de bord...</p>
+                                <p style={{ fontSize: '0.875rem', color: '#666', marginTop: '0.5rem' }}>Si cela prend trop de temps, vérifiez la console du navigateur (F12)</p>
                             </div>
                         )}
 
-                        {error && (
-                            <div style={{ padding: '1rem', background: '#fee', borderRadius: '8px', marginBottom: '1rem' }}>
-                                <p style={{ color: '#c00' }}>⚠️ {error}</p>
+                        {error && !loading && (
+                            <div style={{ padding: '1.5rem', background: '#fee', borderRadius: '8px', marginBottom: '1rem', border: '1px solid #fcc' }}>
+                                <p style={{ color: '#c00', fontWeight: 'bold', marginBottom: '0.5rem' }}>⚠️ Erreur</p>
+                                <p style={{ color: '#c00' }}>{error}</p>
+                                <button 
+                                    onClick={() => window.location.reload()} 
+                                    style={{ marginTop: '1rem', padding: '0.5rem 1rem', background: '#c00', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
+                                >
+                                    Réessayer
+                                </button>
                             </div>
                         )}
 
@@ -252,9 +295,9 @@ export default function Admin() {
                                 </div>
 
                                 {/* Recent Posts */}
-                                <div className="table-container" style={{ marginBottom: '2rem' }}>
-                                    <div className="table-header">
-                                        <h2>Posts récents</h2>
+                                <div className="table-container" style={{ marginBottom: '2rem', background: 'var(--bg-elevated)', border: '1px solid var(--glass-border)' }}>
+                                    <div className="table-header" style={{ background: 'var(--bg-surface)' }}>
+                                        <h2 style={{ color: 'var(--text-primary)', fontWeight: '600', fontSize: '1.25rem' }}>Posts récents</h2>
                                     </div>
                                     <table className="table">
                                         <thead>
@@ -279,7 +322,7 @@ export default function Admin() {
                                                 ))
                                             ) : (
                                                 <tr>
-                                                    <td colSpan="5" style={{ textAlign: 'center', padding: '2rem' }}>
+                                                    <td colSpan="5" style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-secondary)', fontSize: '1rem' }}>
                                                         Aucun post récent
                                                     </td>
                                                 </tr>
@@ -289,9 +332,9 @@ export default function Admin() {
                                 </div>
 
                                 {/* Recent Users */}
-                                <div className="table-container">
-                                    <div className="table-header">
-                                        <h2>Utilisateurs récents</h2>
+                                <div className="table-container" style={{ background: 'var(--bg-elevated)', border: '1px solid var(--glass-border)' }}>
+                                    <div className="table-header" style={{ background: 'var(--bg-surface)' }}>
+                                        <h2 style={{ color: 'var(--text-primary)', fontWeight: '600', fontSize: '1.25rem' }}>Utilisateurs récents</h2>
                                     </div>
                                     <table className="table">
                                         <thead>
@@ -331,9 +374,9 @@ export default function Admin() {
                 {activeSection === 'articles' && (
                     <>
                         <div className="admin-header">
-                            <h1>Articles & Posts</h1>
+                            <h1 style={{ color: 'var(--text-primary)', fontSize: '1.75rem' }}>Articles & Posts</h1>
                         </div>
-                        <div className="table-container">
+                        <div className="table-container" style={{ background: 'var(--bg-elevated)', border: '1px solid var(--glass-border)' }}>
                             <table className="table">
                                 <thead>
                                     <tr>
@@ -371,7 +414,7 @@ export default function Admin() {
                                         ))
                                     ) : (
                                         <tr>
-                                            <td colSpan="6" style={{ textAlign: 'center', padding: '2rem' }}>
+                                            <td colSpan="6" style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-secondary)', fontSize: '1rem' }}>
                                                 {loading ? 'Chargement...' : 'Aucun post trouvé'}
                                             </td>
                                         </tr>
@@ -386,10 +429,10 @@ export default function Admin() {
                 {activeSection === 'events' && (
                     <>
                         <div className="admin-header">
-                            <h1>Événements</h1>
+                            <h1 style={{ color: 'var(--text-primary)', fontSize: '1.75rem' }}>Événements</h1>
                             <button className="btn btn--primary">+ Nouvel événement</button>
                         </div>
-                        <div className="table-container">
+                        <div className="table-container" style={{ background: 'var(--bg-elevated)', border: '1px solid var(--glass-border)' }}>
                             <table className="table">
                                 <thead>
                                     <tr>
@@ -424,10 +467,10 @@ export default function Admin() {
                 {activeSection === 'resources' && (
                     <>
                         <div className="admin-header">
-                            <h1>Ressources</h1>
+                            <h1 style={{ color: 'var(--text-primary)', fontSize: '1.75rem' }}>Ressources</h1>
                             <button className="btn btn--primary">+ Nouvelle ressource</button>
                         </div>
-                        <div className="table-container">
+                        <div className="table-container" style={{ background: 'var(--bg-elevated)', border: '1px solid var(--glass-border)' }}>
                             <table className="table">
                                 <thead>
                                     <tr>
@@ -461,9 +504,9 @@ export default function Admin() {
                 {activeSection === 'users' && (
                     <>
                         <div className="admin-header">
-                            <h1>Utilisateurs</h1>
+                            <h1 style={{ color: 'var(--text-primary)', fontSize: '1.75rem' }}>Utilisateurs</h1>
                         </div>
-                        <div className="table-container">
+                        <div className="table-container" style={{ background: 'var(--bg-elevated)', border: '1px solid var(--glass-border)' }}>
                             <table className="table">
                                 <thead>
                                     <tr>

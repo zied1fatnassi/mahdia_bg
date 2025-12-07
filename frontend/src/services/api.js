@@ -6,9 +6,19 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 const getToken = () => {
   const user = localStorage.getItem('mbg_user');
   if (user) {
-    const parsed = JSON.parse(user);
-    return parsed.token;
+    try {
+      const parsed = JSON.parse(user);
+      console.log('Getting token from localStorage:', parsed);
+      // Token could be at different paths depending on response structure
+      const token = parsed.token || parsed.data?.token;
+      console.log('Extracted token:', token ? 'Token found' : 'No token found');
+      return token;
+    } catch (err) {
+      console.error('Error parsing user data:', err);
+      return null;
+    }
   }
+  console.log('No user data in localStorage');
   return null;
 };
 

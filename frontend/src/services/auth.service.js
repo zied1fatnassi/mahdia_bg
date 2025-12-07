@@ -26,7 +26,12 @@ export const authService = {
       if (response.data.tempToken) {
         localStorage.setItem(TEMP_STORAGE_KEY, JSON.stringify(response.data));
       } else {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(response.data));
+        // Store the complete response including token
+        const userData = {
+          ...response.data,
+          token: response.token
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
       }
     }
     return response;
@@ -79,13 +84,15 @@ export const authService = {
   // Check if user is admin
   isAdmin: () => {
     const user = authService.getCurrentUser();
-    return user?.user?.role === 'admin' || user?.user?.role === 'superadmin';
+    const userRole = user?.user?.role || user?.data?.role || user?.role;
+    return userRole === 'admin' || userRole === 'superadmin' || userRole === 'analyst' || userRole === 'moderator';
   },
 
   // Check user role
   hasRole: (role) => {
     const user = authService.getCurrentUser();
-    return user?.user?.role === role;
+    const userRole = user?.user?.role || user?.data?.role || user?.role;
+    return userRole === role;
   },
 
   // Get user profile (current authenticated user)

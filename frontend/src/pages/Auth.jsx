@@ -51,9 +51,17 @@ export default function Auth() {
                         navigate('/questionnaire');
                     }, 1000);
                 } else {
+                    // Check if user is admin/superadmin
+                    const userRole = response.data?.role || response.data?.user?.role;
+                    const isAdmin = userRole === 'superadmin' || userRole === 'admin' || userRole === 'analyst' || userRole === 'moderator';
+                    
                     setToast({ show: true, message: 'Connexion réussie !', type: 'success' });
                     setTimeout(() => {
-                        navigate('/compte');
+                        if (isAdmin) {
+                            navigate('/admin');
+                        } else {
+                            navigate('/compte');
+                        }
                         window.location.reload();
                     }, 1000);
                 }
