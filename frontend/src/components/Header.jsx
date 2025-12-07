@@ -188,6 +188,37 @@ export default function Header() {
                                 )}
                             </li>
 
+                            {/* Admin Dashboard Button - Only for superadmin and analyst */}
+                            {user && (user.role === 'superadmin' || user.role === 'analyst') && (
+                                <li>
+                                    <Link 
+                                        to="/admin" 
+                                        className="btn btn--sm"
+                                        style={{
+                                            background: 'linear-gradient(135deg, var(--color-primary), var(--color-primary-light))',
+                                            color: '#ffffff',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '0.5rem',
+                                            padding: '0.5rem 1rem',
+                                            fontSize: '0.875rem',
+                                            fontWeight: '500',
+                                            border: '1px solid rgba(185, 254, 27, 0.2)',
+                                            boxShadow: '0 2px 8px rgba(0, 125, 144, 0.2)'
+                                        }}
+                                        title="Tableau de bord administrateur"
+                                    >
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <rect x="3" y="3" width="7" height="7"/>
+                                            <rect x="14" y="3" width="7" height="7"/>
+                                            <rect x="14" y="14" width="7" height="7"/>
+                                            <rect x="3" y="14" width="7" height="7"/>
+                                        </svg>
+                                        <span>Admin</span>
+                                    </Link>
+                                </li>
+                            )}
+
                             <li>
                                 {user ? (
                                     <Link to="/compte" className="btn btn--sm btn--primary">Mon compte</Link>

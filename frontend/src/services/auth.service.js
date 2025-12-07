@@ -9,10 +9,15 @@ export const authService = {
     const response = await api.post('/auth/register', userData);
     if (response.success) {
       // Store temp token for questionnaire completion
-      if (response.data.tempToken) {
-        localStorage.setItem(TEMP_STORAGE_KEY, JSON.stringify(response.data));
+      if (response.tempToken) {
+        localStorage.setItem(TEMP_STORAGE_KEY, JSON.stringify(response));
       } else {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(response.data));
+        // Store the complete user data with token at root level
+        const userDataToStore = {
+          token: response.token,
+          ...response.data
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userDataToStore));
       }
     }
     return response;
@@ -23,13 +28,13 @@ export const authService = {
     const response = await api.post('/auth/login', credentials);
     if (response.success) {
       // Check if questionnaire needs to be completed
-      if (response.data.tempToken) {
-        localStorage.setItem(TEMP_STORAGE_KEY, JSON.stringify(response.data));
+      if (response.tempToken) {
+        localStorage.setItem(TEMP_STORAGE_KEY, JSON.stringify(response));
       } else {
-        // Store the complete response including token
+        // Store the complete user data with token at root level
         const userData = {
-          ...response.data,
-          token: response.token
+          token: response.token,
+          ...response.data
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
       }
@@ -41,9 +46,13 @@ export const authService = {
   completeQuestionnaire: async (answers) => {
     const response = await api.post('/auth/complete-questionnaire', { answers }, { useTempToken: true });
     if (response.success) {
-      // Clear temp storage and save full user
+      // Clear temp storage and save full user with token at root level
       localStorage.removeItem(TEMP_STORAGE_KEY);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(response.data));
+      const userData = {
+        token: response.token,
+        ...response.data
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
     }
     return response;
   },
