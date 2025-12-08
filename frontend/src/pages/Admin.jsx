@@ -41,6 +41,7 @@ export default function Admin() {
         title: '', body: '', startDate: '', endDate: '', location: '', capacity: '', eventImage: ''
     });
     const [toast, setToast] = useState({ show: false, message: '', type: 'success' });
+    const [quickDelete, setQuickDelete] = useState(false);
     const navigate = useNavigate();
 
     // Toast helper function
@@ -741,6 +742,38 @@ export default function Admin() {
                             </div>
                         )}
 
+                        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '1rem', alignItems: 'center', gap: '0.75rem' }}>
+                            <label style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer', fontSize: '0.875rem', color: quickDelete ? '#ef4444' : 'var(--text-secondary)', padding: '0.5rem 1rem', borderRadius: '8px', background: quickDelete ? 'rgba(239, 68, 68, 0.1)' : 'var(--bg-surface)', border: `1px solid ${quickDelete ? 'rgba(239, 68, 68, 0.3)' : 'var(--border-color)'}`, transition: 'all 0.2s ease' }}>
+                                <div
+                                    onClick={() => setQuickDelete(!quickDelete)}
+                                    style={{
+                                        width: '40px',
+                                        height: '22px',
+                                        borderRadius: '11px',
+                                        background: quickDelete ? 'linear-gradient(135deg, #ef4444, #dc2626)' : 'var(--bg-elevated)',
+                                        border: `2px solid ${quickDelete ? '#ef4444' : 'var(--border-color)'}`,
+                                        position: 'relative',
+                                        cursor: 'pointer',
+                                        transition: 'all 0.2s ease'
+                                    }}
+                                >
+                                    <div style={{
+                                        width: '16px',
+                                        height: '16px',
+                                        borderRadius: '50%',
+                                        background: quickDelete ? '#fff' : 'var(--text-secondary)',
+                                        position: 'absolute',
+                                        top: '1px',
+                                        left: quickDelete ? '20px' : '1px',
+                                        transition: 'all 0.2s ease',
+                                        boxShadow: '0 2px 4px rgba(0,0,0,0.2)'
+                                    }} />
+                                </div>
+                                <span style={{ fontWeight: quickDelete ? '600' : '400' }}>
+                                    {quickDelete ? '⚡ Mode rapide activé' : '⚡ Suppression rapide'}
+                                </span>
+                            </label>
+                        </div>
                         <div className="table-container" style={{ background: 'var(--bg-elevated)', border: '1px solid var(--glass-border)' }}>
                             <table className="table">
                                 <thead>
@@ -766,8 +799,9 @@ export default function Admin() {
                                                     <button
                                                         className="btn btn--sm btn--ghost"
                                                         title="Supprimer"
+                                                        style={{ color: quickDelete ? '#ef4444' : 'inherit' }}
                                                         onClick={async () => {
-                                                            if (window.confirm('Êtes-vous sûr de vouloir supprimer cet événement?')) {
+                                                            if (quickDelete || window.confirm('Êtes-vous sûr de vouloir supprimer cet événement?')) {
                                                                 try {
                                                                     const { eventsService } = await import('../services');
                                                                     await eventsService.delete(event._id);

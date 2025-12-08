@@ -298,10 +298,11 @@ export function EventCard({ event }) {
     const d = event.eventData;
     const startDate = new Date(d.startDate);
     const isPastEvent = startDate < new Date();
+    const imageUrl = d?.eventImage || event.featuredImage || '/images/placeholder-event.jpg';
 
     return (
         <article className="card">
-            <img src={event.featuredImage} alt="" className="card__image" loading="lazy" />
+            <img src={imageUrl} alt={event.title} className="card__image" loading="lazy" style={{ background: 'linear-gradient(135deg, #1a3a4a 0%, #0d1f29 100%)' }} />
             <div className="card__content">
                 <span className={`badge badge--${event.category}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
                     {d.isOnline ? <><MonitorIcon size={14} /> En ligne</> : <><LocationIcon size={14} /> {d.location.split(',')[0]}</>}
