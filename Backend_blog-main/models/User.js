@@ -41,6 +41,18 @@ const userSchema = new mongoose.Schema({
     type: String,
     sparse: true
   },
+  // Profile fields (populated from OAuth or manually)
+  firstName: {
+    type: String,
+    trim: true
+  },
+  lastName: {
+    type: String,
+    trim: true
+  },
+  profilePicture: {
+    type: String // URL to profile picture
+  },
   // 2FA fields
   twoFactorEnabled: {
     type: Boolean,
@@ -79,7 +91,7 @@ const userSchema = new mongoose.Schema({
 });
 
 // Hash password before saving
-userSchema.pre('save', async function() {
+userSchema.pre('save', async function () {
   if (!this.isModified('password')) {
     return;
   }
@@ -88,7 +100,7 @@ userSchema.pre('save', async function() {
 });
 
 // Compare password method
-userSchema.methods.comparePassword = async function(candidatePassword) {
+userSchema.methods.comparePassword = async function (candidatePassword) {
   return await bcrypt.compare(candidatePassword, this.password);
 };
 

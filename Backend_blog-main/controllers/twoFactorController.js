@@ -75,7 +75,7 @@ exports.verifySetup = async (req, res) => {
 
     // Enable 2FA
     user.twoFactorEnabled = true;
-    user.twoFactorBackupCodes = backupCodes.map(code => 
+    user.twoFactorBackupCodes = backupCodes.map(code =>
       crypto.createHash('sha256').update(code).digest('hex')
     );
     await user.save();
@@ -113,8 +113,8 @@ exports.disable2FA = async (req, res) => {
 
     // For OAuth users without password
     if (!user.password) {
-      return res.status(400).json({ 
-        message: 'Compte OAuth - utilisez votre fournisseur pour gérer la sécurité' 
+      return res.status(400).json({
+        message: 'Compte OAuth - utilisez votre fournisseur pour gérer la sécurité'
       });
     }
 
@@ -186,7 +186,7 @@ exports.verify2FA = async (req, res) => {
     // Generate JWT token
     const jwt = require('jsonwebtoken');
     const jwtToken = jwt.sign(
-      { userId: user._id, email: user.email, role: user.role },
+      { id: user._id, email: user.email, role: user.role },
       process.env.JWT_SECRET,
       { expiresIn: '7d' }
     );
@@ -230,8 +230,8 @@ exports.generateBackupCodes = async (req, res) => {
 
     // For OAuth users without password
     if (!user.password) {
-      return res.status(400).json({ 
-        message: 'Compte OAuth - utilisez votre fournisseur pour gérer la sécurité' 
+      return res.status(400).json({
+        message: 'Compte OAuth - utilisez votre fournisseur pour gérer la sécurité'
       });
     }
 
@@ -243,7 +243,7 @@ exports.generateBackupCodes = async (req, res) => {
 
     // Generate new backup codes
     const backupCodes = generateBackupCodes(5);
-    user.twoFactorBackupCodes = backupCodes.map(code => 
+    user.twoFactorBackupCodes = backupCodes.map(code =>
       crypto.createHash('sha256').update(code).digest('hex')
     );
     await user.save();
@@ -294,7 +294,7 @@ exports.useBackupCode = async (req, res) => {
     // Generate JWT token
     const jwt = require('jsonwebtoken');
     const jwtToken = jwt.sign(
-      { userId: user._id, email: user.email, role: user.role },
+      { id: user._id, email: user.email, role: user.role },
       process.env.JWT_SECRET,
       { expiresIn: '7d' }
     );
