@@ -38,9 +38,16 @@ export default function Admin() {
     const [showEventForm, setShowEventForm] = useState(false);
     const [events, setEvents] = useState([]);
     const [eventFormData, setEventFormData] = useState({
-        title: '', body: '', startDate: '', endDate: '', location: '', capacity: ''
+        title: '', body: '', startDate: '', endDate: '', location: '', capacity: '', eventImage: ''
     });
+    const [toast, setToast] = useState({ show: false, message: '', type: 'success' });
     const navigate = useNavigate();
+
+    // Toast helper function
+    const showToast = (message, type = 'success') => {
+        setToast({ show: true, message, type });
+        setTimeout(() => setToast({ show: false, message: '', type: 'success' }), 4000);
+    };
 
     // Check authentication on mount
     useEffect(() => {
@@ -188,26 +195,28 @@ export default function Admin() {
         }
     };
 
+    // Reusable function to fetch events
+    const fetchEvents = async () => {
+        try {
+            const { eventsService } = await import('../services');
+            const response = await eventsService.getAll();
+            console.log('Events response:', response);
+            if (response?.data?.data) {
+                setEvents(response.data.data);
+            } else if (response?.data) {
+                setEvents(Array.isArray(response.data) ? response.data : []);
+            }
+        } catch (err) {
+            console.error('Error fetching events:', err);
+        }
+    };
+
     // Fetch events when events section is active
     useEffect(() => {
         if (activeSection === 'events' && isAuthenticated) {
-            const fetchEvents = async () => {
-                try {
-                    const { eventsService } = await import('../services');
-                    const response = await eventsService.getAll();
-                    console.log('Events response:', response);
-                    if (response?.data?.data) {
-                        setEvents(response.data.data);
-                    } else if (response?.data) {
-                        setEvents(Array.isArray(response.data) ? response.data : []);
-                    }
-                } catch (err) {
-                    console.error('Error fetching events:', err);
-                }
-            };
             fetchEvents();
         }
-    }, [activeSection, isAuthenticated, showEventForm]);
+    }, [activeSection, isAuthenticated]);
 
     // Fetch posts when articles section is active
     useEffect(() => {
@@ -270,6 +279,36 @@ export default function Admin() {
 
     return (
         <div className="admin-layout">
+            {/* Toast Notification */}
+            {toast.show && (
+                <div style={{
+                    position: 'fixed',
+                    top: '20px',
+                    right: '20px',
+                    zIndex: 9999,
+                    padding: '1rem 1.5rem',
+                    borderRadius: '12px',
+                    background: toast.type === 'success'
+                        ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
+                        : 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
+                    color: 'white',
+                    fontWeight: '500',
+                    fontSize: '0.95rem',
+                    boxShadow: '0 10px 40px rgba(0,0,0,0.3)',
+                    animation: 'slideIn 0.3s ease-out',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.5rem'
+                }}>
+                    {toast.message}
+                </div>
+            )}
+            <style>{`
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `}</style>
             {/* Sidebar */}
             <aside className="admin-sidebar">
                 <div className="admin-sidebar__logo">
@@ -528,12 +567,24 @@ export default function Admin() {
                     <>
                         <div className="admin-header">
                             <h1 style={{ color: 'var(--text-primary)', fontSize: '1.75rem' }}>Événements</h1>
-                            <button
-                                className="btn btn--primary"
-                                onClick={() => setShowEventForm(true)}
-                            >
-                                + Nouvel événement
-                            </button>
+                            <div style={{ display: 'flex', gap: '0.5rem' }}>
+                                <button
+                                    className="btn btn--ghost"
+                                    onClick={() => {
+                                        fetchEvents();
+                                        showToast('🔄 Liste actualisée', 'success');
+                                    }}
+                                    title="Actualiser"
+                                >
+                                    🔄 Actualiser
+                                </button>
+                                <button
+                                    className="btn btn--primary"
+                                    onClick={() => setShowEventForm(true)}
+                                >
+                                    + Nouvel événement
+                                </button>
+                            </div>
                         </div>
 
                         {/* Event Creation Modal */}
@@ -564,30 +615,49 @@ export default function Admin() {
                                         e.preventDefault();
                                         try {
                                             const { eventsService } = await import('../services');
+
+                                            // Convert datetime-local to ISO format
+                                            const startDateISO = new Date(eventFormData.startDate).toISOString();
+                                            const endDateISO = eventFormData.endDate
+                                                ? new Date(eventFormData.endDate).toISOString()
+                                                : startDateISO;
+
+                                            console.log('Creating event with:', {
+                                                title: eventFormData.title,
+                                                startDate: startDateISO,
+                                                location: eventFormData.location
+                                            });
+
                                             const response = await eventsService.create({
                                                 title: eventFormData.title,
                                                 body: eventFormData.body || 'Description de l\'événement',
-                                                startDate: eventFormData.startDate,
-                                                endDate: eventFormData.endDate || eventFormData.startDate,
+                                                startDate: startDateISO,
+                                                endDate: endDateISO,
                                                 location: eventFormData.location,
                                                 capacity: parseInt(eventFormData.capacity) || 50,
+                                                eventImage: eventFormData.eventImage || '',
                                                 status: 'published'
                                             });
                                             console.log('Event creation response:', response);
                                             // Check for success in response.data (axios wraps response)
                                             if (response?.data?.success || response?.success) {
-                                                alert('Événement créé avec succès!');
+                                                showToast('✅ Événement créé avec succès!', 'success');
                                                 setShowEventForm(false);
-                                                setEventFormData({ title: '', body: '', startDate: '', endDate: '', location: '', capacity: '' });
+                                                setEventFormData({ title: '', body: '', startDate: '', endDate: '', location: '', capacity: '', eventImage: '' });
+                                                // Refresh events list
+                                                await fetchEvents();
                                             } else {
-                                                alert('Événement créé! Vérifiez la liste des événements.');
+                                                showToast('✅ Événement créé!', 'success');
                                                 setShowEventForm(false);
                                                 setEventFormData({ title: '', body: '', startDate: '', endDate: '', location: '', capacity: '' });
+                                                // Refresh events list
+                                                await fetchEvents();
                                             }
                                         } catch (err) {
                                             console.error('Error creating event:', err);
+                                            console.error('Error response:', err.response?.data);
                                             const errorMsg = err.response?.data?.message || err.message || 'Erreur inconnue';
-                                            alert('Erreur: ' + errorMsg);
+                                            showToast('❌ ' + errorMsg, 'error');
                                         }
                                     }}>
                                         <div style={{ marginBottom: '1rem' }}>
@@ -652,6 +722,16 @@ export default function Admin() {
                                                 />
                                             </div>
                                         </div>
+                                        <div style={{ marginBottom: '1.5rem' }}>
+                                            <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>Image (URL)</label>
+                                            <input
+                                                type="url"
+                                                value={eventFormData.eventImage}
+                                                onChange={(e) => setEventFormData({ ...eventFormData, eventImage: e.target.value })}
+                                                placeholder="https://exemple.com/image.jpg"
+                                                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+                                            />
+                                        </div>
                                         <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
                                             <button type="button" onClick={() => setShowEventForm(false)} className="btn btn--ghost">Annuler</button>
                                             <button type="submit" className="btn btn--primary">Créer l'événement</button>
@@ -683,7 +763,25 @@ export default function Admin() {
                                                 <td className="table__actions">
                                                     <button className="btn btn--sm btn--ghost" title="Modifier"><EditIcon size={16} /></button>
                                                     <button className="btn btn--sm btn--ghost" title="Participants"><UsersIcon size={16} /></button>
-                                                    <button className="btn btn--sm btn--ghost" title="Supprimer"><TrashIcon size={16} /></button>
+                                                    <button
+                                                        className="btn btn--sm btn--ghost"
+                                                        title="Supprimer"
+                                                        onClick={async () => {
+                                                            if (window.confirm('Êtes-vous sûr de vouloir supprimer cet événement?')) {
+                                                                try {
+                                                                    const { eventsService } = await import('../services');
+                                                                    await eventsService.delete(event._id);
+                                                                    showToast('🗑️ Événement supprimé', 'success');
+                                                                    await fetchEvents();
+                                                                } catch (err) {
+                                                                    console.error('Delete error:', err);
+                                                                    showToast('❌ Erreur lors de la suppression', 'error');
+                                                                }
+                                                            }
+                                                        }}
+                                                    >
+                                                        <TrashIcon size={16} />
+                                                    </button>
                                                 </td>
                                             </tr>
                                         ))

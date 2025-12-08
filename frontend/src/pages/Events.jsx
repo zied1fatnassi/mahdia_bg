@@ -1,11 +1,36 @@
-import { useState } from 'react';
-import { events } from '../data/mockData';
+import { useState, useEffect } from 'react';
+import { eventsService } from '../services';
 import { EventCard } from '../components/UI';
 
 export default function Events() {
     const [currentMonth, setCurrentMonth] = useState(new Date());
+    const [events, setEvents] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-    const eventDates = events.map(e => new Date(e.eventData.startDate).toDateString());
+    // Fetch events from API
+    useEffect(() => {
+        const fetchEvents = async () => {
+            try {
+                const response = await eventsService.getAll();
+                console.log('Public events response:', response);
+                if (response?.data?.data) {
+                    setEvents(response.data.data);
+                } else if (response?.data) {
+                    setEvents(Array.isArray(response.data) ? response.data : []);
+                }
+            } catch (err) {
+                console.error('Error fetching events:', err);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchEvents();
+    }, []);
+
+    const eventDates = events.map(e => {
+        const date = e.eventData?.startDate;
+        return date ? new Date(date).toDateString() : null;
+    }).filter(Boolean);
 
     const getCalendarDays = () => {
         const year = currentMonth.getFullYear();
@@ -32,8 +57,25 @@ export default function Events() {
         return days;
     };
 
-    const upcomingEvents = events.filter(e => new Date(e.eventData.startDate) > new Date());
-    const pastEvents = events.filter(e => new Date(e.eventData.startDate) <= new Date());
+    const upcomingEvents = events.filter(e => {
+        const startDate = e.eventData?.startDate;
+        return startDate && new Date(startDate) > new Date();
+    });
+
+    const pastEvents = events.filter(e => {
+        const startDate = e.eventData?.startDate;
+        return startDate && new Date(startDate) <= new Date();
+    });
+
+    if (loading) {
+        return (
+            <section className="section">
+                <div className="container" style={{ textAlign: 'center', padding: '3rem' }}>
+                    <p>Chargement des événements...</p>
+                </div>
+            </section>
+        );
+    }
 
     return (
         <section className="section">
@@ -85,7 +127,7 @@ export default function Events() {
                         {upcomingEvents.length > 0 ? (
                             <div className="events-grid" style={{ marginBottom: '3rem', marginTop: '1rem' }}>
                                 {upcomingEvents.map(event => (
-                                    <EventCard key={event.id} event={event} />
+                                    <EventCard key={event._id} event={event} />
                                 ))}
                             </div>
                         ) : (
@@ -99,7 +141,7 @@ export default function Events() {
                                 <h2>Archives</h2>
                                 <div className="events-grid" style={{ marginTop: '1rem' }}>
                                     {pastEvents.map(event => (
-                                        <EventCard key={event.id} event={event} />
+                                        <EventCard key={event._id} event={event} />
                                     ))}
                                 </div>
                             </>
