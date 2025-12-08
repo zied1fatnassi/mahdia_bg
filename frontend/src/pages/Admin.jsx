@@ -2,12 +2,12 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { posts as mockPosts, events as mockEvents, resources, users as mockUsers } from '../data/mockData';
 import logo from '../assets/logo.png';
-import { 
-    ArticlesIcon, 
-    EventsIcon, 
-    ResourcesIcon, 
-    UsersIcon, 
-    EditIcon, 
+import {
+    ArticlesIcon,
+    EventsIcon,
+    ResourcesIcon,
+    UsersIcon,
+    EditIcon,
     TrashIcon,
     EyeIcon
 } from '../components/Icons';
@@ -16,10 +16,10 @@ import { adminService } from '../services';
 // Dashboard icon
 const DashboardIcon = ({ size = 20 }) => (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="7" height="7"/>
-        <rect x="14" y="3" width="7" height="7"/>
-        <rect x="14" y="14" width="7" height="7"/>
-        <rect x="3" y="14" width="7" height="7"/>
+        <rect x="3" y="3" width="7" height="7" />
+        <rect x="14" y="3" width="7" height="7" />
+        <rect x="14" y="14" width="7" height="7" />
+        <rect x="3" y="14" width="7" height="7" />
     </svg>
 );
 
@@ -27,11 +27,13 @@ export default function Admin() {
     const [activeSection, setActiveSection] = useState('dashboard');
     const [dashboardData, setDashboardData] = useState(null);
     const [users, setUsers] = useState([]);
+    const [staffUsers, setStaffUsers] = useState([]);
     const [posts, setPosts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [checkingAuth, setCheckingAuth] = useState(true);
+    const [updatingRole, setUpdatingRole] = useState(null);
     const navigate = useNavigate();
 
     // Check authentication on mount
@@ -39,7 +41,7 @@ export default function Admin() {
         const checkAuth = () => {
             const user = localStorage.getItem('mbg_user');
             console.log('Checking auth, user:', user ? 'found' : 'not found');
-            
+
             if (!user) {
                 console.log('No user found, redirecting to login');
                 setTimeout(() => {
@@ -58,7 +60,7 @@ export default function Admin() {
             }
             setCheckingAuth(false);
         };
-        
+
         checkAuth();
     }, [navigate]);
 
@@ -75,10 +77,10 @@ export default function Admin() {
                 console.log('LocalStorage user:', localStorage.getItem('mbg_user'));
                 setLoading(true);
                 setError(null);
-                
+
                 const response = await adminService.getDashboard();
                 console.log('Dashboard response:', response);
-                
+
                 if (response && response.success && response.data) {
                     console.log('Dashboard data loaded successfully');
                     setDashboardData(response.data);
@@ -92,7 +94,7 @@ export default function Admin() {
                 const errorMessage = err.message || 'Failed to load dashboard data';
                 setError(errorMessage);
                 setLoading(false);
-                
+
                 if (err.message && (err.message.includes('401') || err.message.includes('403') || err.message.includes('Unauthorized'))) {
                     console.log('Unauthorized, redirecting to login');
                     localStorage.removeItem('mbg_user');
@@ -123,6 +125,46 @@ export default function Admin() {
         }
     }, [activeSection, isAuthenticated]);
 
+    // Fetch staff users when staff section is active
+    useEffect(() => {
+        if (activeSection === 'staff' && isAuthenticated) {
+            const fetchStaffUsers = async () => {
+                try {
+                    const response = await adminService.getAllUsers();
+                    if (response.success) {
+                        // Filter to only show non-user roles
+                        const staff = response.data.filter(u =>
+                            ['superadmin', 'analyst', 'moderator'].includes(u.role)
+                        );
+                        setStaffUsers(staff);
+                    }
+                } catch (err) {
+                    console.error('Error fetching staff:', err);
+                }
+            };
+            fetchStaffUsers();
+        }
+    }, [activeSection, isAuthenticated]);
+
+    // Handle role change
+    const handleRoleChange = async (userId, newRole) => {
+        setUpdatingRole(userId);
+        try {
+            const response = await adminService.updateUserRole(userId, newRole);
+            if (response.success) {
+                // Update local state
+                setStaffUsers(prev => prev.map(u =>
+                    u._id === userId ? { ...u, role: newRole } : u
+                ));
+            }
+        } catch (err) {
+            console.error('Error updating role:', err);
+            alert('Erreur lors de la mise à jour du rôle');
+        } finally {
+            setUpdatingRole(null);
+        }
+    };
+
     // Fetch posts when articles section is active
     useEffect(() => {
         if (activeSection === 'articles' && isAuthenticated) {
@@ -143,11 +185,11 @@ export default function Admin() {
     // Show loading while checking authentication
     if (checkingAuth) {
         return (
-            <div style={{ 
-                display: 'flex', 
+            <div style={{
+                display: 'flex',
                 flexDirection: 'column',
-                justifyContent: 'center', 
-                alignItems: 'center', 
+                justifyContent: 'center',
+                alignItems: 'center',
                 height: '100vh',
                 gap: '1rem'
             }}>
@@ -160,11 +202,11 @@ export default function Admin() {
     // Don't render if not authenticated (will redirect)
     if (!isAuthenticated) {
         return (
-            <div style={{ 
-                display: 'flex', 
+            <div style={{
+                display: 'flex',
                 flexDirection: 'column',
-                justifyContent: 'center', 
-                alignItems: 'center', 
+                justifyContent: 'center',
+                alignItems: 'center',
                 height: '100vh',
                 gap: '1rem'
             }}>
@@ -178,7 +220,8 @@ export default function Admin() {
         { key: 'articles', label: 'Articles', icon: <ArticlesIcon size={18} /> },
         { key: 'events', label: 'Événements', icon: <EventsIcon size={18} /> },
         { key: 'resources', label: 'Ressources', icon: <ResourcesIcon size={18} /> },
-        { key: 'users', label: 'Utilisateurs', icon: <UsersIcon size={18} /> }
+        { key: 'users', label: 'Utilisateurs', icon: <UsersIcon size={18} /> },
+        { key: 'staff', label: 'Équipe Admin', icon: <UsersIcon size={18} /> }
     ];
 
     return (
@@ -211,8 +254,8 @@ export default function Admin() {
                                         e.currentTarget.style.transform = 'translateX(0)';
                                     }
                                 }}
-                                style={{ 
-                                    width: '100%', 
+                                style={{
+                                    width: '100%',
                                     textAlign: 'left',
                                     border: activeSection === item.key ? '1px solid rgba(185, 254, 27, 0.3)' : '1px solid transparent',
                                     background: activeSection === item.key ? 'linear-gradient(135deg, var(--color-primary), var(--color-primary-light))' : 'transparent',
@@ -256,8 +299,8 @@ export default function Admin() {
                             <div style={{ padding: '1.5rem', background: '#fee', borderRadius: '8px', marginBottom: '1rem', border: '1px solid #fcc' }}>
                                 <p style={{ color: '#c00', fontWeight: 'bold', marginBottom: '0.5rem' }}>⚠️ Erreur</p>
                                 <p style={{ color: '#c00' }}>{error}</p>
-                                <button 
-                                    onClick={() => window.location.reload()} 
+                                <button
+                                    onClick={() => window.location.reload()}
                                     style={{ marginTop: '1rem', padding: '0.5rem 1rem', background: '#c00', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
                                 >
                                     Réessayer
@@ -395,11 +438,10 @@ export default function Admin() {
                                                 <td>{post.title}</td>
                                                 <td><span className={`badge badge--${post.type}`}>{post.type}</span></td>
                                                 <td>
-                                                    <span className={`badge badge--${
-                                                        post.status === 'published' ? 'green' : 
-                                                        post.status === 'draft' ? 'yellow' : 
-                                                        'gray'
-                                                    }`}>
+                                                    <span className={`badge badge--${post.status === 'published' ? 'green' :
+                                                        post.status === 'draft' ? 'yellow' :
+                                                            'gray'
+                                                        }`}>
                                                         {post.status}
                                                     </span>
                                                 </td>
@@ -526,12 +568,11 @@ export default function Admin() {
                                                 <td>{user.username}</td>
                                                 <td>{user.email}</td>
                                                 <td>
-                                                    <span className={`badge badge--${
-                                                        user.role === 'superadmin' ? 'red' : 
+                                                    <span className={`badge badge--${user.role === 'superadmin' ? 'red' :
                                                         user.role === 'analyst' ? 'blue' :
-                                                        user.role === 'moderator' ? 'purple' : 
-                                                        'gray'
-                                                    }`}>
+                                                            user.role === 'moderator' ? 'purple' :
+                                                                'gray'
+                                                        }`}>
                                                         {user.role}
                                                     </span>
                                                 </td>
@@ -568,6 +609,84 @@ export default function Admin() {
                                     </p>
                                 </div>
                             )}
+                        </div>
+                    </>
+                )}
+
+                {/* Staff Management */}
+                {activeSection === 'staff' && (
+                    <>
+                        <div className="admin-header">
+                            <h1 style={{ color: 'var(--text-primary)', fontSize: '1.75rem' }}>Équipe Administrative</h1>
+                            <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
+                                Gérer les rôles des administrateurs, analystes et modérateurs
+                            </p>
+                        </div>
+                        <div className="table-container" style={{ background: 'var(--bg-elevated)', border: '1px solid var(--glass-border)' }}>
+                            <table className="table">
+                                <thead>
+                                    <tr>
+                                        <th>Nom d'utilisateur</th>
+                                        <th>Email</th>
+                                        <th>Rôle actuel</th>
+                                        <th>Changer le rôle</th>
+                                        <th>Date d'inscription</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {staffUsers.length > 0 ? (
+                                        staffUsers.map(user => (
+                                            <tr key={user._id}>
+                                                <td style={{ fontWeight: '500' }}>{user.username}</td>
+                                                <td>{user.email}</td>
+                                                <td>
+                                                    <span className={`badge badge--${user.role === 'superadmin' ? 'red' :
+                                                            user.role === 'analyst' ? 'blue' :
+                                                                user.role === 'moderator' ? 'purple' :
+                                                                    'gray'
+                                                        }`}>
+                                                        {user.role === 'superadmin' ? '👑 Super Admin' :
+                                                            user.role === 'analyst' ? '📊 Analyste' :
+                                                                user.role === 'moderator' ? '🛡️ Modérateur' :
+                                                                    user.role}
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <select
+                                                        value={user.role}
+                                                        onChange={(e) => handleRoleChange(user._id, e.target.value)}
+                                                        disabled={updatingRole === user._id}
+                                                        style={{
+                                                            padding: '0.5rem',
+                                                            borderRadius: '6px',
+                                                            border: '1px solid var(--border-color)',
+                                                            background: 'var(--bg-surface)',
+                                                            color: 'var(--text-primary)',
+                                                            cursor: updatingRole === user._id ? 'wait' : 'pointer',
+                                                            minWidth: '140px'
+                                                        }}
+                                                    >
+                                                        <option value="user">Utilisateur</option>
+                                                        <option value="moderator">Modérateur</option>
+                                                        <option value="analyst">Analyste</option>
+                                                        <option value="superadmin">Super Admin</option>
+                                                    </select>
+                                                    {updatingRole === user._id && (
+                                                        <span style={{ marginLeft: '0.5rem', color: 'var(--text-secondary)' }}>⏳</span>
+                                                    )}
+                                                </td>
+                                                <td>{new Date(user.createdAt).toLocaleDateString('fr-FR')}</td>
+                                            </tr>
+                                        ))
+                                    ) : (
+                                        <tr>
+                                            <td colSpan="5" style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-secondary)' }}>
+                                                {loading ? 'Chargement...' : 'Aucun membre de l\'équipe administrative'}
+                                            </td>
+                                        </tr>
+                                    )}
+                                </tbody>
+                            </table>
                         </div>
                     </>
                 )}
