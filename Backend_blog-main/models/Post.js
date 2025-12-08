@@ -98,7 +98,18 @@ const postSchema = new mongoose.Schema({
   },
   publishedAt: {
     type: Date
-  }
+  },
+  reactions: [{
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User'
+    },
+    type: {
+      type: String,
+      enum: ['like', 'celebrate', 'support', 'love', 'insightful'],
+      required: true
+    }
+  }]
 }, {
   timestamps: true,
   toJSON: { virtuals: true },
@@ -113,26 +124,26 @@ postSchema.virtual('comments', {
 });
 
 // Virtual for event: isFull
-postSchema.virtual('isFull').get(function() {
+postSchema.virtual('isFull').get(function () {
   if (this.type !== 'event' || !this.eventData) return false;
   if (!this.eventData.capacity) return false;
   return this.eventData.registeredUsers?.length >= this.eventData.capacity;
 });
 
 // Virtual for event: Google Calendar URL
-postSchema.virtual('googleCalendarUrl').get(function() {
+postSchema.virtual('googleCalendarUrl').get(function () {
   if (this.type !== 'event' || !this.eventData) return null;
-  
+
   const formatDate = (date) => {
     return date.toISOString().replace(/-|:|\.\d{3}/g, '');
   };
-  
+
   const startDate = this.eventData.startDate ? formatDate(this.eventData.startDate) : '';
   const endDate = this.eventData.endDate ? formatDate(this.eventData.endDate) : startDate;
-  const location = this.eventData.isOnline 
-    ? (this.eventData.meetingLink || 'Online') 
+  const location = this.eventData.isOnline
+    ? (this.eventData.meetingLink || 'Online')
     : `${this.eventData.venue || ''}, ${this.eventData.location || ''}`.trim();
-  
+
   const params = new URLSearchParams({
     action: 'TEMPLATE',
     text: this.title,
@@ -141,18 +152,18 @@ postSchema.virtual('googleCalendarUrl').get(function() {
     location: location,
     ctz: this.eventData.timezone || 'Africa/Tunis'
   });
-  
+
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 });
 
 // Virtual for event: iCal URL (to be served by API)
-postSchema.virtual('iCalUrl').get(function() {
+postSchema.virtual('iCalUrl').get(function () {
   if (this.type !== 'event' || !this.eventData) return null;
   return `/api/events/${this._id}/ical`;
 });
 
 // Virtual for event: isPast
-postSchema.virtual('isPast').get(function() {
+postSchema.virtual('isPast').get(function () {
   if (this.type !== 'event' || !this.eventData) return false;
   return this.eventData.endDate < new Date();
 });
@@ -166,22 +177,22 @@ postSchema.index({ 'articleData.tags': 1 });
 postSchema.index({ 'eventData.startDate': 1 });
 
 // Generate slug from title
-postSchema.pre('save', function() {
+postSchema.pre('save', function () {
   if (this.isModified('title') && !this.slug) {
     this.slug = this.title
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
-      .replace(/(^-|-$)/g, '') + 
+      .replace(/(^-|-$)/g, '') +
       '-' + Date.now().toString(36);
   }
-  
+
   if (this.isModified('status') && this.status === 'published' && !this.publishedAt) {
     this.publishedAt = new Date();
   }
 });
 
 // Static method to get published posts
-postSchema.statics.getPublishedPosts = function(type = null) {
+postSchema.statics.getPublishedPosts = function (type = null) {
   const query = { status: 'published', isDeleted: false };
   if (type) query.type = type;
   return this.find(query)
@@ -192,7 +203,7 @@ postSchema.statics.getPublishedPosts = function(type = null) {
 };
 
 // Static method to get user's posts
-postSchema.statics.getUserPosts = function(userId) {
+postSchema.statics.getUserPosts = function (userId) {
   return this.find({ author: userId, isDeleted: false })
     .populate('category', 'title')
     .populate('level', 'name level')
@@ -200,7 +211,7 @@ postSchema.statics.getUserPosts = function(userId) {
 };
 
 // Static method for event registration
-postSchema.statics.registerForEvent = async function(postId, userId) {
+postSchema.statics.registerForEvent = async function (postId, userId) {
   const post = await this.findById(postId);
   if (!post || post.type !== 'event') {
     throw new Error('Event not found');
@@ -214,7 +225,7 @@ postSchema.statics.registerForEvent = async function(postId, userId) {
   if (post.eventData.registeredUsers.includes(userId)) {
     throw new Error('Already registered for this event');
   }
-  
+
   post.eventData.registeredUsers.push(userId);
   return post.save();
 };

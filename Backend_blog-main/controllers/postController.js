@@ -7,9 +7,9 @@ const Comment = require('../models/Comment');
 exports.getAllPosts = async (req, res) => {
   try {
     const { type, category, level, page = 1, limit = 10, search } = req.query;
-    
+
     const query = { status: 'published', isDeleted: false };
-    
+
     if (type) query.type = type;
     if (category) query.category = category;
     if (level) query.level = level;
@@ -54,7 +54,7 @@ exports.getAllPosts = async (req, res) => {
 exports.getPostById = async (req, res) => {
   try {
     const { idOrSlug } = req.params;
-    
+
     let query = { isDeleted: false };
     if (idOrSlug.match(/^[0-9a-fA-F]{24}$/)) {
       query._id = idOrSlug;
@@ -102,9 +102,9 @@ exports.getPostById = async (req, res) => {
 exports.getMyPosts = async (req, res) => {
   try {
     const { type, status, page = 1, limit = 10 } = req.query;
-    
+
     const query = { author: req.user.id, isDeleted: false };
-    
+
     if (type) query.type = type;
     if (status) query.status = status;
 
@@ -355,10 +355,10 @@ exports.deletePost = async (req, res) => {
 // @access  Private (User)
 exports.addComment = async (req, res) => {
   try {
-    const post = await Post.findOne({ 
-      _id: req.params.id, 
+    const post = await Post.findOne({
+      _id: req.params.id,
       status: 'published',
-      isDeleted: false 
+      isDeleted: false
     });
 
     if (!post) {
@@ -397,9 +397,9 @@ exports.addComment = async (req, res) => {
 // @access  Public (Visitor + User)
 exports.getPostComments = async (req, res) => {
   try {
-    const comments = await Comment.find({ 
-      post: req.params.id, 
-      isApproved: true 
+    const comments = await Comment.find({
+      post: req.params.id,
+      isApproved: true
     })
       .populate('author', 'username')
       .sort({ createdAt: -1 });
@@ -423,11 +423,11 @@ exports.getPostComments = async (req, res) => {
 // @access  Private (User)
 exports.registerForEvent = async (req, res) => {
   try {
-    const post = await Post.findOne({ 
-      _id: req.params.id, 
+    const post = await Post.findOne({
+      _id: req.params.id,
       type: 'event',
       status: 'published',
-      isDeleted: false 
+      isDeleted: false
     });
 
     if (!post) {
@@ -488,10 +488,10 @@ exports.registerForEvent = async (req, res) => {
 // @access  Private (User)
 exports.unregisterFromEvent = async (req, res) => {
   try {
-    const post = await Post.findOne({ 
-      _id: req.params.id, 
+    const post = await Post.findOne({
+      _id: req.params.id,
       type: 'event',
-      isDeleted: false 
+      isDeleted: false
     });
 
     if (!post) {
@@ -520,6 +520,86 @@ exports.unregisterFromEvent = async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Error unregistering from event',
+      error: error.message
+    });
+  }
+};
+
+// @desc    Toggle reaction on a post
+// @route   POST /api/posts/:id/react
+// @access  Private (User)
+exports.toggleReaction = async (req, res) => {
+  try {
+    const { type } = req.body;
+
+    // Validate reaction type
+    const validTypes = ['like', 'celebrate', 'support', 'love', 'insightful'];
+    if (!validTypes.includes(type)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid reaction type'
+      });
+    }
+
+    const post = await Post.findOne({
+      _id: req.params.id,
+      status: 'published',
+      isDeleted: false
+    });
+
+    if (!post) {
+      return res.status(404).json({
+        success: false,
+        message: 'Post not found'
+      });
+    }
+
+    // Initialize reactions array if needed
+    if (!post.reactions) {
+      post.reactions = [];
+    }
+
+    // Check if user already reacted
+    const existingReactionIndex = post.reactions.findIndex(
+      r => r.user.toString() === req.user.id
+    );
+
+    if (existingReactionIndex > -1) {
+      if (post.reactions[existingReactionIndex].type === type) {
+        // Same reaction: toggle off (remove)
+        post.reactions.splice(existingReactionIndex, 1);
+      } else {
+        // Different reaction: update
+        post.reactions[existingReactionIndex].type = type;
+      }
+    } else {
+      // New reaction: add
+      post.reactions.push({
+        user: req.user.id,
+        type
+      });
+    }
+
+    await post.save();
+
+    // Calculate reaction counts
+    const reactions = post.reactions.reduce((acc, curr) => {
+      acc[curr.type] = (acc[curr.type] || 0) + 1;
+      return acc;
+    }, {});
+
+    res.status(200).json({
+      success: true,
+      data: {
+        reactions,
+        userReaction: post.reactions.find(r => r.user.toString() === req.user.id)?.type || null,
+        totalReactions: post.reactions.length
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error toggling reaction',
       error: error.message
     });
   }

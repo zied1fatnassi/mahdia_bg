@@ -11,7 +11,8 @@ const {
   addComment,
   getPostComments,
   registerForEvent,
-  unregisterFromEvent
+  unregisterFromEvent,
+  toggleReaction
 } = require('../controllers/postController');
 const { protect } = require('../middleware/auth');
 
@@ -42,5 +43,8 @@ router.post('/:id/comments', protect, addComment);     // User: ADD comment to p
 // Event registration (User only)
 router.post('/:id/register', protect, registerForEvent);    // User: Register for event
 router.delete('/:id/register', protect, unregisterFromEvent); // User: Unregister from event
+
+// Reactions (User only)
+router.post('/:id/react', protect, toggleReaction);    // User: Toggle reaction
 
 module.exports = router;
