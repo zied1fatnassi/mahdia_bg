@@ -10,14 +10,16 @@ import ranyaImage from '../assets/ranya_hammami.jpeg';
 import IsraImage from '../assets/isra_ayadi.png';
 import molkaImage from '../assets/molka_tlili.png';
 import lealaImage from '../assets/leala_khelifi.jpeg';
+import profileAvatar from '../assets/profile_avatar.png';
 
 // Partner logos
-import isimaLogo from '../assets/images/partners/isima.jpg';
-import issatLogo from '../assets/images/partners/issat.jpg';
 import apiLogo from '../assets/images/partners/api.jpg';
-import enseignaLogo from '../assets/images/partners/ensp.jpg';
+import enspLogo from '../assets/images/partners/ensp.jpg';
 import fsegLogo from '../assets/images/partners/fseg.jpg';
 import isetLogo from '../assets/images/partners/iset.jpg';
+import isimaLogo from '../assets/images/partners/isima.jpg';
+import issatLogo from '../assets/images/partners/issat.jpg';
+
 
 export const categories = [
     { id: 1, key: 'blue', label: 'Économie Bleue', description: 'Exploitation durable des ressources océaniques', color: '#007d90', iconType: 'wave' },
@@ -27,7 +29,7 @@ export const categories = [
 
 export const users = [
     { id: 1, name: 'Ala Amara', role: 'admin', email: 'alaamara@gmail.com', avatar: alaImage, bio: 'Directrice du projet Mahdia Blue & Green.', fullBio: 'Docteur en économie du développement durable avec 15 ans d\'expérience dans les organisations internationales. Elle dirige la stratégie globale du programme.', organization: 'OIT Mahdia', expertise: ['Stratégie', 'Développement durable', 'Gestion de projet'], linkedin: 'https://www.linkedin.com/in/ala-amara-143a39281/' },
-    { id: 2, name: 'Aziz Jlasi', role: 'author', email: 'mohamed@mahdia-bg.tn', avatar: azizImage, bio: 'Consultant en économie bleue.', fullBio: 'Expert international en économie maritime avec une spécialisation en aquaculture durable et gestion des ressources côtières.', organization: 'Consultant Indépendant', expertise: ['Économie bleue', 'Aquaculture', 'Pêche durable'], linkedin: 'https://www.linkedin.com/in/aziz-jlassi111/' },
+    { id: 2, name: 'Aziz Jlassi', role: 'author', email: 'mohamed@mahdia-bg.tn', avatar: azizImage, bio: 'Consultant en économie bleue.', fullBio: 'Expert international en économie maritime avec une spécialisation en aquaculture durable et gestion des ressources côtières.', organization: 'Consultant Indépendant', expertise: ['Économie bleue', 'Aquaculture', 'Pêche durable'], linkedin: 'https://www.linkedin.com/in/aziz-jlassi111/' },
     { id: 3, name: 'Zeid Fatnassi', role: 'editor', email: 'fatma@mahdia-bg.tn', avatar: ziedImage, bio: 'Spécialiste en communication.', fullBio: 'Responsable de la communication et des relations publiques. 10 ans d\'expérience en communication institutionnelle et digitale.', organization: 'OIT Mahdia', expertise: ['Communication', 'Médias sociaux', 'Relations presse'], linkedin: 'https://www.linkedin.com/in/zied-fatnassi-com/' },
     { id: 4, name: 'Aidh Amri', role: 'author', email: 'karim@mahdia-bg.tn', avatar: 'https://i.pravatar.cc/150?img=8', bio: 'Entrepreneur vert.', fullBio: 'Fondateur de Green Solutions, une startup spécialisée dans les technologies vertes pour l\'agriculture. Mentor pour jeunes entrepreneurs.', organization: 'Green Solutions', expertise: ['Entrepreneuriat', 'AgriTech', 'Innovation verte'], linkedin: 'https://www.linkedin.com/in/amri-aidh-a3149424b/' },
     { id: 5, name: 'Mokhtar Rourou', role: 'author', email: 'sonia@mahdia-bg.tn', avatar: mokhtarImage, bio: 'Experte en économie circulaire.', fullBio: 'Ingénieure environnement spécialisée dans la gestion des déchets et l\'économie circulaire. Consultante pour plusieurs municipalités.', organization: 'EcoCircular TN', expertise: ['Économie circulaire', 'Gestion déchets', 'Recyclage'], linkedin: 'https://www.linkedin.com/in/mokhtar-rourou-b26a001b1/' },
@@ -37,9 +39,9 @@ export const users = [
     { id: 9, name: 'Ranya Hammami', role: 'author', email: 'nabil@mahdia-bg.tn', avatar: ranyaImage, bio: 'Ingénieur énergies renouvelables.', fullBio: 'Ingénieur spécialisé en énergie solaire et éolienne. Accompagne les entreprises dans leur transition énergétique.', organization: 'SolarTech Tunisia', expertise: ['Énergie solaire', 'Éolien', 'Transition énergétique'], linkedin: 'https://www.linkedin.com/in/ranya-hammami-7b94472a8/' },
     { id: 10, name: 'Isra Ayadi', role: 'editor', email: 'ines@mahdia-bg.tn', avatar: IsraImage, bio: 'Coordinatrice projets.', fullBio: 'Coordinatrice des projets terrain avec 8 ans d\'expérience en gestion de projets de développement local et accompagnement des bénéficiaires.', organization: 'OIT Mahdia', expertise: ['Gestion de projet', 'Coordination', 'Suivi-évaluation'], linkedin: 'https://www.linkedin.com/in/ayadi-israa-822794299/' },
     { id: 11, name: 'Molka Tlili', role: 'author', email: 'hatem@mahdia-bg.tn', avatar: molkaImage, bio: 'Expert pêche durable.', fullBio: 'Ancien pêcheur reconverti en consultant, il accompagne les coopératives de pêche vers des pratiques plus durables et rentables.', organization: 'Coop Pêche Mahdia', expertise: ['Pêche artisanale', 'Coopératives', 'Durabilité'], linkedin: 'https://www.linkedin.com/in/molka-tlili-553195298/' },
-    
- { id: 12, name: 'Ehsen Ben Brahim', role: 'author', email: 'hatem@mahdia-bg.tn', avatar: molkaImage, bio: 'Expert pêche durable.', fullBio: 'Ancien pêcheur reconverti en consultant, il accompagne les coopératives de pêche vers des pratiques plus durables et rentables.', organization: 'Coop Pêche Mahdia', expertise: ['Pêche artisanale', 'Coopératives', 'Durabilité'], linkedin: '#' },
-    
+
+    { id: 12, name: 'Ehsen Ben Brahim', role: 'author', email: 'hatem@mahdia-bg.tn', avatar: molkaImage, bio: 'Expert pêche durable.', fullBio: 'Ancien pêcheur reconverti en consultant, il accompagne les coopératives de pêche vers des pratiques plus durables et rentables.', organization: 'Coop Pêche Mahdia', expertise: ['Pêche artisanale', 'Coopératives', 'Durabilité'], linkedin: '#' },
+
 ];
 
 export const posts = [
@@ -54,10 +56,18 @@ export const posts = [
 ];
 
 export const events = [
-    { id: 101, title: "Atelier : Introduction à l'économie bleue", slug: 'atelier-economie-bleue', type: 'event', category: 'blue', level: 'beginner', excerpt: 'Découvrez les fondamentaux de l\'économie bleue.', content: '<p>Cet atelier vous permettra de comprendre les enjeux...</p>', featuredImage: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800', authorId: 1, createdAt: '2024-11-01', tags: ['atelier', 'formation'], readTimeMinutes: 3, isFeatured: true, eventData: { startDate: '2024-12-15T09:00:00', endDate: '2024-12-15T13:00:00', location: 'Centre Culturel de Mahdia', isOnline: false, capacity: 30, registeredCount: 18, registrationOpen: true, price: 'Gratuit' } },
-    { id: 102, title: 'Webinaire : Financement projets verts', slug: 'webinaire-financement', type: 'event', category: 'green', level: 'intermediate', excerpt: 'Sources de financement pour projets verts.', content: '<p>Ce webinaire présentera les financements disponibles...</p>', featuredImage: 'https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=800', authorId: 4, createdAt: '2024-11-10', tags: ['webinaire', 'financement'], readTimeMinutes: 2, isFeatured: true, eventData: { startDate: '2024-12-20T14:00:00', endDate: '2024-12-20T16:00:00', location: 'En ligne (Zoom)', isOnline: true, capacity: 100, registeredCount: 45, registrationOpen: true, price: 'Gratuit' } },
-    { id: 103, title: 'Journée nettoyage des plages', slug: 'nettoyage-plages', type: 'event', category: 'blue', level: 'beginner', excerpt: 'Action collective de nettoyage.', content: '<p>Participez à cette journée de sensibilisation...</p>', featuredImage: 'https://images.unsplash.com/photo-1618477247222-acbdb0e159b3?w=800', authorId: 3, createdAt: '2024-11-05', tags: ['environnement', 'plage'], readTimeMinutes: 2, isFeatured: false, eventData: { startDate: '2025-01-10T08:00:00', endDate: '2025-01-10T12:00:00', location: 'Plage de Corniche, Mahdia', isOnline: false, capacity: 50, registeredCount: 23, registrationOpen: true, price: 'Gratuit' } },
-    { id: 104, title: "Forum de l'économie circulaire", slug: 'forum-circulaire', type: 'event', category: 'circular', level: 'advanced', excerpt: 'Rendez-vous annuel des acteurs circulaires.', content: '<p>Ce forum réunira les principaux acteurs...</p>', featuredImage: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800', authorId: 1, createdAt: '2024-10-20', tags: ['forum', 'networking'], readTimeMinutes: 3, isFeatured: true, eventData: { startDate: '2025-02-05T09:00:00', endDate: '2025-02-05T18:00:00', location: 'Hôtel El Mouradi, Mahdia', isOnline: false, capacity: 150, registeredCount: 87, registrationOpen: true, price: '50 TND' } }
+    // Upcoming Events
+    { id: 101, title: "Atelier : Introduction à l'économie bleue", slug: 'atelier-economie-bleue', type: 'event', category: 'blue', level: 'beginner', excerpt: 'Découvrez les fondamentaux de l\'économie bleue.', content: '<p>Cet atelier vous permettra de comprendre les enjeux...</p>', featuredImage: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800', authorId: 1, createdAt: '2024-11-01', tags: ['atelier', 'formation'], readTimeMinutes: 3, isFeatured: true, eventData: { startDate: '2025-12-15T09:00:00', endDate: '2025-12-15T13:00:00', location: 'Centre Culturel de Mahdia', isOnline: false, capacity: 30, registeredCount: 18, registrationOpen: true, price: 'Gratuit' } },
+    { id: 102, title: 'Webinaire : Financement projets verts', slug: 'webinaire-financement', type: 'event', category: 'green', level: 'intermediate', excerpt: 'Sources de financement pour projets verts.', content: '<p>Ce webinaire présentera les financements disponibles...</p>', featuredImage: 'https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=800', authorId: 4, createdAt: '2024-11-10', tags: ['webinaire', 'financement'], readTimeMinutes: 2, isFeatured: true, eventData: { startDate: '2025-12-20T14:00:00', endDate: '2025-12-20T16:00:00', location: 'En ligne (Zoom)', isOnline: true, capacity: 100, registeredCount: 45, registrationOpen: true, price: 'Gratuit' } },
+    { id: 103, title: 'Journée nettoyage des plages', slug: 'nettoyage-plages', type: 'event', category: 'blue', level: 'beginner', excerpt: 'Action collective de nettoyage.', content: '<p>Participez à cette journée de sensibilisation...</p>', featuredImage: 'https://images.unsplash.com/photo-1618477247222-acbdb0e159b3?w=800', authorId: 3, createdAt: '2024-11-05', tags: ['environnement', 'plage'], readTimeMinutes: 2, isFeatured: false, eventData: { startDate: '2026-01-10T08:00:00', endDate: '2026-01-10T12:00:00', location: 'Plage de Corniche, Mahdia', isOnline: false, capacity: 50, registeredCount: 23, registrationOpen: true, price: 'Gratuit' } },
+    { id: 104, title: "Forum de l'économie circulaire", slug: 'forum-circulaire', type: 'event', category: 'circular', level: 'advanced', excerpt: 'Rendez-vous annuel des acteurs circulaires.', content: '<p>Ce forum réunira les principaux acteurs...</p>', featuredImage: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800', authorId: 1, createdAt: '2024-10-20', tags: ['forum', 'networking'], readTimeMinutes: 3, isFeatured: true, eventData: { startDate: '2026-02-05T09:00:00', endDate: '2026-02-05T18:00:00', location: 'Hôtel El Mouradi, Mahdia', isOnline: false, capacity: 150, registeredCount: 87, registrationOpen: true, price: '50 TND' } },
+
+    // Archived Events (Past)
+    { id: 105, title: 'Conférence : Aquaculture durable', slug: 'conference-aquaculture', type: 'event', category: 'blue', level: 'intermediate', excerpt: 'Les innovations en aquaculture méditerranéenne.', content: '<p>Cette conférence a exploré les dernières innovations en aquaculture durable dans la région méditerranéenne.</p>', featuredImage: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800', authorId: 2, createdAt: '2024-09-15', tags: ['conférence', 'aquaculture'], readTimeMinutes: 4, isFeatured: false, eventData: { startDate: '2024-10-15T14:00:00', endDate: '2024-10-15T18:00:00', location: 'Port de Mahdia', isOnline: false, capacity: 80, registeredCount: 80, registrationOpen: false, price: 'Gratuit' } },
+    { id: 106, title: 'Atelier : Compostage urbain', slug: 'atelier-compostage', type: 'event', category: 'circular', level: 'beginner', excerpt: 'Apprenez à composter en milieu urbain.', content: '<p>Atelier pratique sur les techniques de compostage adaptées aux espaces urbains.</p>', featuredImage: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800', authorId: 3, createdAt: '2024-08-20', tags: ['atelier', 'recyclage'], readTimeMinutes: 3, isFeatured: false, eventData: { startDate: '2024-09-20T09:00:00', endDate: '2024-09-20T12:00:00', location: 'Jardin Public de Mahdia', isOnline: false, capacity: 25, registeredCount: 25, registrationOpen: false, price: 'Gratuit' } },
+    { id: 107, title: 'Webinaire : Énergies renouvelables', slug: 'webinaire-energies', type: 'event', category: 'green', level: 'intermediate', excerpt: 'Panorama des solutions solaires pour PME.', content: '<p>Ce webinaire a présenté les différentes solutions d\'énergie solaire accessibles aux petites et moyennes entreprises.</p>', featuredImage: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800', authorId: 4, createdAt: '2024-07-10', tags: ['webinaire', 'énergie'], readTimeMinutes: 2, isFeatured: false, eventData: { startDate: '2024-08-10T15:00:00', endDate: '2024-08-10T17:00:00', location: 'En ligne (Zoom)', isOnline: true, capacity: 120, registeredCount: 95, registrationOpen: false, price: 'Gratuit' } },
+    { id: 108, title: 'Salon de l\'entrepreneuriat vert', slug: 'salon-entrepreneuriat', type: 'event', category: 'green', level: 'beginner', excerpt: 'Rencontre avec les entrepreneurs verts de la région.', content: '<p>Salon qui a réuni plus de 50 entrepreneurs verts et start-ups de Mahdia et ses environs.</p>', featuredImage: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800', authorId: 1, createdAt: '2024-06-01', tags: ['salon', 'networking'], readTimeMinutes: 5, isFeatured: false, eventData: { startDate: '2024-07-05T09:00:00', endDate: '2024-07-05T18:00:00', location: 'Salle des Fêtes, Mahdia', isOnline: false, capacity: 200, registeredCount: 185, registrationOpen: false, price: '20 TND' } },
+    { id: 109, title: 'Formation : Gestion des déchets plastiques', slug: 'formation-plastiques', type: 'event', category: 'circular', level: 'advanced', excerpt: 'Techniques avancées de recyclage des plastiques.', content: '<p>Formation intensive sur les méthodes modernes de traitement et recyclage des déchets plastiques.</p>', featuredImage: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=800', authorId: 2, createdAt: '2024-05-15', tags: ['formation', 'recyclage'], readTimeMinutes: 6, isFeatured: false, eventData: { startDate: '2024-06-18T09:00:00', endDate: '2024-06-20T17:00:00', location: 'Centre de Formation Mahdia', isOnline: false, capacity: 20, registeredCount: 20, registrationOpen: false, price: '150 TND' } }
 ];
 
 export const resources = [
@@ -72,19 +82,21 @@ export const resources = [
 ];
 
 export const testimonials = [
-    { id: 1, name: 'Hedi Mansour', role: 'Fondateur', organization: 'Pêche Durable Mahdia', quote: "Grâce au programme Mahdia Blue & Green, j'ai pu transformer mon activité de pêche en entreprise durable.", avatar: 'https://i.pravatar.cc/150?img=12' },
-    { id: 2, name: 'Leila Khelifi', role: 'Directrice', organization: 'EcoRecycle TN', quote: "Le réseau d'entrepreneurs nous a permis de trouver des partenaires précieux.", avatar: lealaImage },
-    { id: 3, name: 'Ahmed Jerbi', role: 'Agriculteur', organization: 'Ferme Bio Sahel', quote: "Les formations en agriculture régénérative m'ont ouvert les yeux. Production +30%!", avatar: 'https://i.pravatar.cc/150?img=15' },
-    { id: 4, name: 'Nadia Ben Amor', role: 'Consultante', organization: 'Green Consult', quote: "Je recommande vivement les ressources et événements proposés.", avatar: 'https://i.pravatar.cc/150?img=20' }
+    { id: 1, name: 'Habib Ataoui', role: 'Entrepreneur', organization: 'Mahdia Blue & Green', quote: "Un programme qui a transformé ma vision de l'entrepreneuriat durable.", avatar: profileAvatar },
+    { id: 2, name: 'Imed Alaya', role: 'Entrepreneur', organization: 'Mahdia Blue & Green', quote: "Grâce à ce programme, j'ai pu développer mon projet avec un accompagnement de qualité.", avatar: profileAvatar },
+    { id: 3, name: 'Rahma Essid', role: 'Entrepreneure', organization: 'Mahdia Blue & Green', quote: "Une expérience enrichissante qui m'a ouvert de nouvelles perspectives.", avatar: profileAvatar },
+    { id: 4, name: 'Ramy Yahya', role: 'Entrepreneur', organization: 'Mahdia Blue & Green', quote: "Le réseau d'entrepreneurs m'a permis de trouver des partenaires précieux.", avatar: profileAvatar },
+    { id: 5, name: 'Samahni Hafsa', role: 'Entrepreneure', organization: 'Mahdia Blue & Green', quote: "Les formations proposées sont d'une grande qualité et très pratiques.", avatar: profileAvatar },
+    { id: 6, name: 'Hafedh Boukthir', role: 'Entrepreneur', organization: 'Mahdia Blue & Green', quote: "Je recommande vivement ce programme à tous les entrepreneurs de la région.", avatar: profileAvatar }
 ];
 
 export const partners = [
-    { id: 1, name: 'ISIMA', logo: isimaLogo },
-    { id: 2, name: 'ISSAT', logo: issatLogo },
-    { id: 3, name: 'API', logo: apiLogo },
-    { id: 4, name: 'ENSEIGNA PRO', logo: enseignaLogo },
-    { id: 5, name: 'FSEG Mahdia', logo: fsegLogo },
-    { id: 6, name: 'ISET Mahdia', logo: isetLogo }
+    { id: 1, name: 'API', logo: apiLogo },
+    { id: 2, name: 'ENSP', logo: enspLogo },
+    { id: 3, name: 'FSEG', logo: fsegLogo },
+    { id: 4, name: 'ISET', logo: isetLogo },
+    { id: 5, name: 'ISIMA', logo: isimaLogo },
+    { id: 6, name: 'ISSAT', logo: issatLogo },
 ];
 
 export const questionnaires = [

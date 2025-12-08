@@ -80,7 +80,7 @@ export default function Footer() {
                 </div>
 
                 <div className="footer__bottom">
-                    <p className="footer__copyright">© 2024 Mahdia Blue & Green. Tous droits réservés.</p>
+                    <p className="footer__copyright">© 2025 Mahdia Blue & Green. Tous droits réservés.</p>
                     <ul className="footer__legal">
                         <li><Link to="/legal/confidentialite">Confidentialité</Link></li>
                         <li><Link to="/legal/mentions-legales">Mentions légales</Link></li>

@@ -1,7 +1,9 @@
+import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import LoadingPage from './components/LoadingPage';
 
 // Pages
 import Home from './pages/Home';
@@ -16,6 +18,9 @@ import Entrepreneurs from './pages/Entrepreneurs';
 import Contact from './pages/Contact';
 import Questionnaire from './pages/Questionnaire';
 import Auth from './pages/Auth';
+import AuthCallback from './pages/AuthCallback';
+import TwoFactorVerify from './pages/TwoFactorVerify';
+import TwoFactorAuth from './pages/TwoFactorAuth';
 import Account from './pages/Account';
 import Admin from './pages/Admin';
 import Legal from './pages/Legal';
@@ -24,18 +29,29 @@ import Legal from './pages/Legal';
 import './styles/index.css';
 
 function App() {
-  return (
-    <ThemeProvider>
-      <Router>
-        <Routes>
-          {/* Admin has its own layout */}
-          <Route path="/admin" element={<Admin />} />
+  const [isLoading, setIsLoading] = useState(true);
 
-          {/* All other routes with header/footer */}
-          <Route path="*" element={<MainLayout />} />
-        </Routes>
-      </Router>
-    </ThemeProvider>
+  const handleLoadingComplete = () => {
+    setIsLoading(false);
+  };
+
+  return (
+    <>
+      {isLoading && <LoadingPage onLoadingComplete={handleLoadingComplete} />}
+      {!isLoading && (
+        <ThemeProvider>
+          <Router>
+            <Routes>
+              {/* Admin has its own layout */}
+              <Route path="/admin" element={<Admin />} />
+
+              {/* All other routes with header/footer */}
+              <Route path="*" element={<MainLayout />} />
+            </Routes>
+          </Router>
+        </ThemeProvider>
+      )}
+    </>
   );
 }
 
@@ -58,7 +74,10 @@ function MainLayout() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/questionnaire" element={<Questionnaire />} />
           <Route path="/auth" element={<Auth />} />
+          <Route path="/auth/callback" element={<AuthCallback />} />
+          <Route path="/auth/2fa" element={<TwoFactorVerify />} />
           <Route path="/compte" element={<Account />} />
+          <Route path="/compte/2fa" element={<TwoFactorAuth />} />
           <Route path="/legal/:page" element={<Legal />} />
 
           {/* 404 */}

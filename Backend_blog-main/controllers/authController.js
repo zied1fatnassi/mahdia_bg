@@ -128,13 +128,31 @@ exports.login = async (req, res) => {
       });
     }
 
-    // Check if password matches
-    const isMatch = await user.comparePassword(password);
+    // Check if password matches (only for local auth users)
+    if (user.password) {
+      const isMatch = await user.comparePassword(password);
 
-    if (!isMatch) {
-      return res.status(401).json({
+      if (!isMatch) {
+        return res.status(401).json({
+          success: false,
+          message: 'Invalid credentials'
+        });
+      }
+    } else {
+      // OAuth user trying to login with password
+      return res.status(400).json({
         success: false,
-        message: 'Invalid credentials'
+        message: `Ce compte utilise ${user.authProvider}. Veuillez vous connecter avec ${user.authProvider}.`
+      });
+    }
+
+    // Check if user has 2FA enabled
+    if (user.twoFactorEnabled) {
+      return res.status(200).json({
+        success: true,
+        message: 'Code 2FA requis',
+        requires2FA: true,
+        email: user.email
       });
     }
 

@@ -27,30 +27,41 @@ export function PostCard({ post }) {
     const cat = categories.find(c => c.key === post.category);
 
     return (
-        <article className="card">
-            <img src={post.featuredImage} alt="" className="card__image" loading="lazy" />
-            <div className="card__content">
-                <span className={`badge badge--${post.category}`}>{cat?.label || post.category}</span>
-                <h3 className="card__title">
-                    <Link to={`/article/${post.slug}`}>{post.title}</Link>
-                </h3>
-                <p className="card__excerpt">{post.excerpt.slice(0, 100)}...</p>
-                <div className="card__meta">
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                        <BookOpenIcon size={14} /> {post.readTimeMinutes} min
-                    </span>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                        <CalendarIcon size={14} /> {new Date(post.createdAt).toLocaleDateString('fr-FR')}
-                    </span>
+        <Link to={`/article/${post.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+            <article className="card" style={{ cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s' }} 
+                onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-4px)';
+                    e.currentTarget.style.boxShadow = '0 8px 16px rgba(0,0,0,0.1)';
+                }}
+                onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = '';
+                }}>
+                <img src={post.featuredImage} alt="" className="card__image" loading="lazy" />
+                <div className="card__content">
+                    <span className={`badge badge--${post.category}`}>{cat?.label || post.category}</span>
+                    <h3 className="card__title">
+                        {post.title}
+                    </h3>
+                    <p className="card__excerpt">{post.excerpt.slice(0, 100)}...</p>
+                    <div className="card__meta">
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+                            <BookOpenIcon size={14} /> {post.readTimeMinutes} min
+                        </span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+                            <CalendarIcon size={14} /> {new Date(post.createdAt).toLocaleDateString('fr-FR')}
+                        </span>
+                    </div>
                 </div>
-            </div>
-        </article>
+            </article>
+        </Link>
     );
 }
 
 export function EventCard({ event }) {
     const d = event.eventData;
     const startDate = new Date(d.startDate);
+    const isPastEvent = startDate < new Date();
 
     return (
         <article className="card">
@@ -71,9 +82,15 @@ export function EventCard({ event }) {
                         <ClockIcon size={14} /> {startDate.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
                     </span>
                 </div>
-                <Link to={`/evenement/${event.slug}`} className="btn btn--primary btn--sm btn--block" style={{ marginTop: '1rem' }}>
-                    S'inscrire
-                </Link>
+                {isPastEvent ? (
+                    <Link to={`/evenement/${event.slug}`} className="btn btn--outline btn--sm btn--block" style={{ marginTop: '1rem' }}>
+                        Voir détails
+                    </Link>
+                ) : (
+                    <Link to={`/evenement/${event.slug}`} className="btn btn--primary btn--sm btn--block" style={{ marginTop: '1rem' }}>
+                        S'inscrire
+                    </Link>
+                )}
             </div>
         </article>
     );

@@ -22,6 +22,7 @@ export default function Event() {
     const remaining = d.capacity - d.registeredCount;
     const startDate = new Date(d.startDate);
     const endDate = new Date(d.endDate);
+    const isPastEvent = startDate < new Date();
 
     const handleRegistration = (e) => {
         e.preventDefault();
@@ -90,7 +91,17 @@ export default function Event() {
                                     <strong>Prix:</strong> {d.price}
                                 </p>
 
-                                {d.registrationOpen ? (
+                                {isPastEvent ? (
+                                    <div style={{ 
+                                        padding: '1rem', 
+                                        background: 'rgba(158, 158, 158, 0.1)', 
+                                        borderRadius: '8px',
+                                        textAlign: 'center',
+                                        color: 'var(--text-secondary)'
+                                    }}>
+                                        <p style={{ fontWeight: 600 }}>Événement terminé</p>
+                                    </div>
+                                ) : d.registrationOpen ? (
                                     <button
                                         className="btn btn--primary btn--lg btn--block"
                                         onClick={() => setShowModal(true)}

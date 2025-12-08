@@ -1,15 +1,21 @@
+require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
-require('dotenv').config();
+const passport = require('./config/passport');
 
 const app = express();
 
 // Security Middleware
 app.use(helmet());
-app.use(cors());
+app.use(cors({
+  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
 
 // Rate limiting
 const limiter = rateLimit({
@@ -22,12 +28,16 @@ app.use(limiter);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
+// Initialize Passport
+app.use(passport.initialize());
+
 // Database connection
 const connectDB = require('./config/database');
 connectDB();
 
 // Routes
 const authRoutes = require('./routes/auth');
+const oauthRoutes = require('./routes/oauth');
 const userRoutes = require('./routes/users');
 const postRoutes = require('./routes/posts');
 const articleRoutes = require('./routes/articles');
@@ -38,6 +48,7 @@ const seoRoutes = require('./routes/seo');
 
 // Mount routes
 app.use('/api/auth', authRoutes);
+app.use('/api/auth', oauthRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/posts', postRoutes);
 app.use('/api/articles', articleRoutes);
@@ -50,8 +61,8 @@ app.use('/', seoRoutes);
 
 // Health check route
 app.get('/', (req, res) => {
-  res.json({ 
-    success: true, 
+  res.json({
+    success: true,
     message: 'Blog API is running',
     version: '1.0.0'
   });

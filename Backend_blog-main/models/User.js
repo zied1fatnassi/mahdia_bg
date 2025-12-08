@@ -12,7 +12,6 @@ const userSchema = new mongoose.Schema({
   },
   password: {
     type: String,
-    required: [true, 'Password is required'],
     minlength: [6, 'Password must be at least 6 characters'],
     select: false
   },
@@ -28,6 +27,45 @@ const userSchema = new mongoose.Schema({
     enum: ['user', 'superadmin', 'analyst', 'moderator'],
     default: 'user'
   },
+  // OAuth fields
+  authProvider: {
+    type: String,
+    enum: ['local', 'google', 'microsoft'],
+    default: 'local'
+  },
+  googleId: {
+    type: String,
+    sparse: true
+  },
+  microsoftId: {
+    type: String,
+    sparse: true
+  },
+  // Profile fields (populated from OAuth or manually)
+  firstName: {
+    type: String,
+    trim: true
+  },
+  lastName: {
+    type: String,
+    trim: true
+  },
+  profilePicture: {
+    type: String // URL to profile picture
+  },
+  // 2FA fields
+  twoFactorEnabled: {
+    type: Boolean,
+    default: false
+  },
+  twoFactorSecret: {
+    type: String,
+    select: false
+  },
+  twoFactorBackupCodes: [{
+    type: String,
+    select: false
+  }],
   personalInfo: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'PersonalInfo'
@@ -53,7 +91,7 @@ const userSchema = new mongoose.Schema({
 });
 
 // Hash password before saving
-userSchema.pre('save', async function() {
+userSchema.pre('save', async function () {
   if (!this.isModified('password')) {
     return;
   }
@@ -62,7 +100,7 @@ userSchema.pre('save', async function() {
 });
 
 // Compare password method
-userSchema.methods.comparePassword = async function(candidatePassword) {
+userSchema.methods.comparePassword = async function (candidatePassword) {
   return await bcrypt.compare(candidatePassword, this.password);
 };
 
