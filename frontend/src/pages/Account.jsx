@@ -254,7 +254,10 @@ export default function Account() {
                                                         type="email"
                                                         className="form-input"
                                                         name="email"
-                                                        defaultValue={user.email}
+                                                        {...(user.authProvider !== 'local'
+                                                            ? { value: user.email || '', readOnly: true }
+                                                            : { defaultValue: user.email }
+                                                        )}
                                                         style={{ paddingLeft: '2.5rem' }}
                                                         disabled={user.authProvider !== 'local'} // Prevent email change for OAuth users
                                                     />
