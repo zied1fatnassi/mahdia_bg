@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Upload, X, ArrowLeft } from 'lucide-react';
 import { categories } from '../data/mockData';
+import { authService } from '../services';
 import { Toast } from '../components/UI';
 
 export default function CreatePost() {
@@ -18,9 +19,11 @@ export default function CreatePost() {
 
     // Check auth on mount
     useEffect(() => {
-        const stored = localStorage.getItem('mbg_user');
-        if (!stored) {
-            navigate('/auth');
+        if (!authService.isAuthenticated()) {
+            setToast({ show: true, message: 'Veuillez vous connecter pour rédiger un article', type: 'info' });
+            setTimeout(() => {
+                navigate('/auth');
+            }, 1500);
         }
     }, [navigate]);
 
