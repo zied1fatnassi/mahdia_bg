@@ -28,20 +28,127 @@ export const categories = [
 ];
 
 export const users = [
-    { id: 1, name: 'Ala Amara', role: 'admin', email: 'alaamara@gmail.com', avatar: alaImage, bio: 'Directrice du projet Mahdia Blue & Green.', fullBio: 'Docteur en économie du développement durable avec 15 ans d\'expérience dans les organisations internationales. Elle dirige la stratégie globale du programme.', organization: 'OIT Mahdia', expertise: ['Stratégie', 'Développement durable', 'Gestion de projet'], linkedin: 'https://www.linkedin.com/in/ala-amara-143a39281/' },
-    { id: 2, name: 'Aziz Jlassi', role: 'author', email: 'mohamed@mahdia-bg.tn', avatar: azizImage, bio: 'Consultant en économie bleue.', fullBio: 'Expert international en économie maritime avec une spécialisation en aquaculture durable et gestion des ressources côtières.', organization: 'Consultant Indépendant', expertise: ['Économie bleue', 'Aquaculture', 'Pêche durable'], linkedin: 'https://www.linkedin.com/in/aziz-jlassi111/' },
-    { id: 3, name: 'Zeid Fatnassi', role: 'editor', email: 'fatma@mahdia-bg.tn', avatar: ziedImage, bio: 'Spécialiste en communication.', fullBio: 'Responsable de la communication et des relations publiques. 10 ans d\'expérience en communication institutionnelle et digitale.', organization: 'OIT Mahdia', expertise: ['Communication', 'Médias sociaux', 'Relations presse'], linkedin: 'https://www.linkedin.com/in/zied-fatnassi-com/' },
-    { id: 4, name: 'Aidh Amri', role: 'author', email: 'karim@mahdia-bg.tn', avatar: 'https://i.pravatar.cc/150?img=8', bio: 'Entrepreneur vert.', fullBio: 'Fondateur de Green Solutions, une startup spécialisée dans les technologies vertes pour l\'agriculture. Mentor pour jeunes entrepreneurs.', organization: 'Green Solutions', expertise: ['Entrepreneuriat', 'AgriTech', 'Innovation verte'], linkedin: 'https://www.linkedin.com/in/amri-aidh-a3149424b/' },
-    { id: 5, name: 'Mokhtar Rourou', role: 'author', email: 'sonia@mahdia-bg.tn', avatar: mokhtarImage, bio: 'Experte en économie circulaire.', fullBio: 'Ingénieure environnement spécialisée dans la gestion des déchets et l\'économie circulaire. Consultante pour plusieurs municipalités.', organization: 'EcoCircular TN', expertise: ['Économie circulaire', 'Gestion déchets', 'Recyclage'], linkedin: 'https://www.linkedin.com/in/mokhtar-rourou-b26a001b1/' },
-    { id: 6, name: 'Mohamed  Harbi', role: 'editor', email: 'youssef@mahdia-bg.tn', avatar: 'https://i.pravatar.cc/150?img=11', bio: 'Chargé de formation.', fullBio: 'Responsable du développement des programmes de formation. Formateur certifié en entrepreneuriat vert et économie sociale.', organization: 'OIT Mahdia', expertise: ['Formation', 'Entrepreneuriat', 'Coaching'], linkedin: '#' },
-    { id: 7, name: 'Oussama Chandoul', role: 'author', email: 'rim@mahdia-bg.tn', avatar: 'https://i.pravatar.cc/150?img=10', bio: 'Spécialiste tourisme durable.', fullBio: 'Experte en écotourisme et développement touristique responsable. Collabore avec les acteurs locaux pour un tourisme bleu.', organization: 'Visit Mahdia', expertise: ['Tourisme durable', 'Écotourisme', 'Patrimoine'], linkedin: '#' },
-    { id: 8, name: 'Mohamed Ali Hani  ', role: 'editor', email: 'youssef@mahdia-bg.tn', avatar: 'https://i.pravatar.cc/150?img=11', bio: 'Chargé de formation.', fullBio: 'Responsable du développement des programmes de formation. Formateur certifié en entrepreneuriat vert et économie sociale.', organization: 'OIT Mahdia', expertise: ['Formation', 'Entrepreneuriat', 'Coaching'], linkedin: '#' },
-    { id: 9, name: 'Ranya Hammami', role: 'author', email: 'nabil@mahdia-bg.tn', avatar: ranyaImage, bio: 'Ingénieur énergies renouvelables.', fullBio: 'Ingénieur spécialisé en énergie solaire et éolienne. Accompagne les entreprises dans leur transition énergétique.', organization: 'SolarTech Tunisia', expertise: ['Énergie solaire', 'Éolien', 'Transition énergétique'], linkedin: 'https://www.linkedin.com/in/ranya-hammami-7b94472a8/' },
-    { id: 10, name: 'Isra Ayadi', role: 'editor', email: 'ines@mahdia-bg.tn', avatar: IsraImage, bio: 'Coordinatrice projets.', fullBio: 'Coordinatrice des projets terrain avec 8 ans d\'expérience en gestion de projets de développement local et accompagnement des bénéficiaires.', organization: 'OIT Mahdia', expertise: ['Gestion de projet', 'Coordination', 'Suivi-évaluation'], linkedin: 'https://www.linkedin.com/in/ayadi-israa-822794299/' },
-    { id: 11, name: 'Molka Tlili', role: 'author', email: 'hatem@mahdia-bg.tn', avatar: molkaImage, bio: 'Expert pêche durable.', fullBio: 'Ancien pêcheur reconverti en consultant, il accompagne les coopératives de pêche vers des pratiques plus durables et rentables.', organization: 'Coop Pêche Mahdia', expertise: ['Pêche artisanale', 'Coopératives', 'Durabilité'], linkedin: 'https://www.linkedin.com/in/molka-tlili-553195298/' },
-
-    { id: 12, name: 'Ehsen Ben Brahim', role: 'author', email: 'hatem@mahdia-bg.tn', avatar: molkaImage, bio: 'Expert pêche durable.', fullBio: 'Ancien pêcheur reconverti en consultant, il accompagne les coopératives de pêche vers des pratiques plus durables et rentables.', organization: 'Coop Pêche Mahdia', expertise: ['Pêche artisanale', 'Coopératives', 'Durabilité'], linkedin: '#' },
-
+    {
+        id: 10,
+        name: 'Israa Ayadi',
+        role: 'Frontend Team',
+        email: 'israaayadi06@gmail.com',
+        avatar: 'https://drive.google.com/uc?export=view&id=1B_M_iW5BYKyf67cM7H9vVyadCOPt-Oe7',
+        bio: 'Membre de l\'équipe Frontend',
+        linkedin: 'https://www.linkedin.com/in/ayadi-israa-822794299/',
+        github: 'https://github.com/israa642004',
+        facebook: 'https://www.facebook.com/israa.ayedi'
+    },
+    {
+        id: 4,
+        name: 'Amri Aidh',
+        role: 'Frontend Team',
+        email: 'amriaidh715@gmail.com',
+        avatar: 'https://drive.google.com/uc?export=view&id=1xHh7xqKzLAmU6VIBq4xHhjeu95l2Vpk3',
+        bio: 'Membre de l\'équipe Frontend',
+        linkedin: 'https://www.linkedin.com/in/amri-aidh-a3149424b/',
+        github: 'https://github.com/aidh04',
+        facebook: 'https://www.facebook.com/aidh.amri.92'
+    },
+    {
+        id: 2,
+        name: 'Mohamed Aziz Jlassi',
+        role: 'Backend Team',
+        email: 'azizzizoujlassi@gmail.com',
+        avatar: 'https://drive.google.com/uc?export=view&id=1rvZrC6_NctKIdEt0gh2bjZcWr4uCFDdc',
+        bio: 'Membre de l\'équipe Backend',
+        linkedin: 'https://www.linkedin.com/in/aziz-jlassi111/',
+        github: 'https://github.com/REFLX0',
+        facebook: 'https://www.facebook.com/aziz.jl.0'
+    },
+    {
+        id: 1,
+        name: 'Ala Amara',
+        role: 'Backend Team',
+        email: 'amara.ala404@gmail.com',
+        avatar: 'https://drive.google.com/uc?export=view&id=1N7AlquWCKPsKIlKCxXuWSabyremp8Y8K',
+        bio: 'Membre de l\'équipe Backend',
+        linkedin: 'https://www.linkedin.com/in/ala-amara-143a39281/',
+        github: 'https://github.com/Alap06',
+        facebook: 'https://www.facebook.com/ala.boxer.169'
+    },
+    {
+        id: 3,
+        name: 'Zied Fatnassi',
+        role: 'Frontend Team',
+        email: 'ziedfatnassi42@gmail.com',
+        avatar: 'https://drive.google.com/uc?export=view&id=1P8-Qa5yBn2VSUitJuzJMQfT1qWP385Z1',
+        bio: 'Membre de l\'équipe Frontend',
+        linkedin: 'https://www.linkedin.com/in/zied-fatnassi-com',
+        github: 'https://github.com/zied1fatnassi',
+        facebook: 'https://www.facebook.com/share/1A3KCm9hta/?mibextid=wwXIfr'
+    },
+    {
+        id: 8,
+        name: 'Mohamed Ali Heni',
+        role: 'Backend Team',
+        email: 'mohamedalielheni.04@gmail.com',
+        avatar: 'https://drive.google.com/uc?export=view&id=1WokFAKWqCuYQTgP-5S1WOb0jpis0u0X-',
+        bio: 'Membre de l\'équipe Backend',
+        linkedin: 'https://www.linkedin.com/in/mohamed-ali-heni-4738b5299',
+        github: 'https://github.com/monjila3wer01',
+        facebook: 'https://www.facebook.com/mohamedali.heni12345'
+    },
+    {
+        id: 9,
+        name: 'Ranya Hammami',
+        role: 'Backend Team',
+        email: 'ranyahammami57@gmail.com',
+        avatar: 'https://drive.google.com/uc?export=view&id=1-g-EH_m_qFHrq9X0s3D9XkdctA1MhoLX',
+        bio: 'Membre de l\'équipe Backend',
+        linkedin: '#',
+        github: 'https://github.com/ranya3',
+        facebook: '#'
+    },
+    {
+        id: 12,
+        name: 'Ihsen Ben Brahim',
+        role: 'Frontend Team',
+        email: 'ihsenbenbrahim509@gmail.com',
+        avatar: 'https://drive.google.com/uc?export=view&id=1U7-pE7C4be9JGXAAM84yS1mwMOksJK-y',
+        bio: 'Membre de l\'équipe Frontend',
+        linkedin: 'https://www.linkedin.com/in/ihsen-ben-brahim-3a09b429a',
+        github: 'https://github.com/ihsen504',
+        facebook: 'https://www.facebook.com/ihsen.benbrahim.5/'
+    },
+    {
+        id: 7,
+        name: 'Oussema Chandoul',
+        role: 'Backend Team',
+        email: 'ochandoul76@gmail.com',
+        avatar: 'https://drive.google.com/uc?export=view&id=1OlzoJBU158XCMBlzoGSLdyla3Rgj1fQC',
+        bio: 'Membre de l\'équipe Backend',
+        linkedin: 'https://www.linkedin.com/in/oussema-chandoul-b92297399/',
+        github: 'https://github.com/OSsch',
+        facebook: 'https://www.facebook.com/oussama.chandoul.35'
+    },
+    {
+        id: 5,
+        name: 'Rourou Mokhtar',
+        role: 'Frontend Team',
+        email: 'rmokhtarrourou@gmail.com',
+        avatar: 'https://drive.google.com/uc?export=view&id=1r4XCwoKLjxak9NS8SCbY1xljzs7rkBVI',
+        bio: 'Membre de l\'équipe Frontend',
+        linkedin: 'https://www.linkedin.com/in/mokhtar-rourou-b26a001b1/',
+        github: 'https://github.com/RourouMokhtar',
+        facebook: '#'
+    },
+    {
+        id: 6,
+        name: 'Mohamed Harbi',
+        role: 'Backend Team',
+        email: 'hrbim756@gmail.com',
+        avatar: 'https://drive.google.com/uc?export=view&id=1PzrGMkJIttUwVS8VXF9ZHPzBwH3RTqLB',
+        bio: 'Membre de l\'équipe Backend',
+        linkedin: 'https://www.linkedin.com/in/mohamed-harbi-4385471ab/',
+        github: 'https://github.com/Mharbi187',
+        facebook: 'https://www.facebook.com/mohamed.harbi.371662'
+    }
 ];
 
 export const posts = [
