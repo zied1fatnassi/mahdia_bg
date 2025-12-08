@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { posts, users, categories } from '../data/mockData';
 import { PostCard, Badge, Toast } from '../components/UI';
 import { CalendarIcon, ClockIcon } from '../components/Icons';
@@ -17,8 +17,18 @@ export default function Article() {
     const cat = categories.find(c => c.key === post.category);
     const related = posts.filter(p => p.category === post.category && p.id !== post.id).slice(0, 3);
 
+    const navigate = useNavigate();
+
     const handleCommentSubmit = (e) => {
         e.preventDefault();
+        
+        // Check authentication
+        const user = localStorage.getItem('mbg_user');
+        if (!user) {
+            navigate('/auth');
+            return;
+        }
+
         const formData = new FormData(e.target);
         const newComment = {
             id: Date.now(),
