@@ -46,11 +46,10 @@ export default function TwoFactorVerify() {
 
       setTimeout(() => {
         if (isAdmin) {
-          navigate('/admin');
+          window.location.href = '/admin';
         } else {
-          navigate('/compte');
+          window.location.href = '/compte';
         }
-        window.location.reload();
       }, 500);
 
     } catch (err) {
@@ -91,11 +90,10 @@ export default function TwoFactorVerify() {
 
       setTimeout(() => {
         if (isAdmin) {
-          navigate('/admin');
+          window.location.href = '/admin';
         } else {
-          navigate('/compte');
+          window.location.href = '/compte';
         }
-        window.location.reload();
       }, 500);
 
     } catch (err) {
