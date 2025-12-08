@@ -29,15 +29,48 @@ export const categories = [
 
 export const users = [
     {
-        id: 10,
-        name: 'Israa Ayadi',
+        id: 1,
+        name: 'Ala Amara',
+        role: 'Backend Team',
+        email: 'amara.ala404@gmail.com',
+        avatar: alaImage,
+        bio: 'Membre de l\'équipe Backend',
+        linkedin: 'https://www.linkedin.com/in/ala-amara-143a39281/',
+        github: 'https://github.com/Alap06',
+        facebook: 'https://www.facebook.com/ala.boxer.169'
+    },
+    {
+        id: 2,
+        name: 'Mohamed Aziz Jlassi',
+        role: 'Backend Team',
+        email: 'azizzizoujlassi@gmail.com',
+        avatar: azizImage,
+        bio: 'Membre de l\'équipe Backend',
+        linkedin: 'https://www.linkedin.com/in/aziz-jlassi111/',
+        github: 'https://github.com/REFLX0',
+        facebook: 'https://www.facebook.com/aziz.jl.0'
+    },
+    {
+        id: 3,
+        name: 'Zied Fatnassi',
         role: 'Frontend Team',
-        email: 'israaayadi06@gmail.com',
-        avatar: 'https://drive.google.com/uc?export=view&id=1B_M_iW5BYKyf67cM7H9vVyadCOPt-Oe7',
+        email: 'ziedfatnassi42@gmail.com',
+        avatar: ziedImage,
         bio: 'Membre de l\'équipe Frontend',
-        linkedin: 'https://www.linkedin.com/in/ayadi-israa-822794299/',
-        github: 'https://github.com/israa642004',
-        facebook: 'https://www.facebook.com/israa.ayedi'
+        linkedin: 'https://www.linkedin.com/in/zied-fatnassi-com',
+        github: 'https://github.com/zied1fatnassi',
+        facebook: 'https://www.facebook.com/share/1A3KCm9hta/?mibextid=wwXIfr'
+    },
+    {
+        id: 5,
+        name: 'Rourou Mokhtar',
+        role: 'Frontend Team',
+        email: 'rmokhtarrourou@gmail.com',
+        avatar: mokhtarImage,
+        bio: 'Membre de l\'équipe Frontend',
+        linkedin: 'https://www.linkedin.com/in/mokhtar-rourou-b26a001b1/',
+        github: 'https://github.com/RourouMokhtar',
+        facebook: '#'
     },
     {
         id: 4,
@@ -51,37 +84,47 @@ export const users = [
         facebook: 'https://www.facebook.com/aidh.amri.92'
     },
     {
-        id: 2,
-        name: 'Mohamed Aziz Jlassi',
+        id: 7,
+        name: 'Oussema Chandoul',
         role: 'Backend Team',
-        email: 'azizzizoujlassi@gmail.com',
-        avatar: 'https://drive.google.com/uc?export=view&id=1rvZrC6_NctKIdEt0gh2bjZcWr4uCFDdc',
+        email: 'ochandoul76@gmail.com',
+        avatar: 'https://drive.google.com/uc?export=view&id=1OlzoJBU158XCMBlzoGSLdyla3Rgj1fQC',
         bio: 'Membre de l\'équipe Backend',
-        linkedin: 'https://www.linkedin.com/in/aziz-jlassi111/',
-        github: 'https://github.com/REFLX0',
-        facebook: 'https://www.facebook.com/aziz.jl.0'
+        linkedin: 'https://www.linkedin.com/in/oussema-chandoul-b92297399/',
+        github: 'https://github.com/OSsch',
+        facebook: 'https://www.facebook.com/oussama.chandoul.35'
     },
     {
-        id: 1,
-        name: 'Ala Amara',
+        id: 6,
+        name: 'Mohamed Harbi',
         role: 'Backend Team',
-        email: 'amara.ala404@gmail.com',
-        avatar: 'https://drive.google.com/uc?export=view&id=1N7AlquWCKPsKIlKCxXuWSabyremp8Y8K',
+        email: 'hrbim756@gmail.com',
+        avatar: 'https://drive.google.com/uc?export=view&id=1PzrGMkJIttUwVS8VXF9ZHPzBwH3RTqLB',
         bio: 'Membre de l\'équipe Backend',
-        linkedin: 'https://www.linkedin.com/in/ala-amara-143a39281/',
-        github: 'https://github.com/Alap06',
-        facebook: 'https://www.facebook.com/ala.boxer.169'
+        linkedin: 'https://www.linkedin.com/in/mohamed-harbi-4385471ab/',
+        github: 'https://github.com/Mharbi187',
+        facebook: 'https://www.facebook.com/mohamed.harbi.371662'
+    }, {
+        id: 9,
+        name: 'Ranya Hammami',
+        role: 'Backend Team',
+        email: 'ranyahammami57@gmail.com',
+        avatar: ranyaImage,
+        bio: 'Membre de l\'équipe Backend',
+        linkedin: '#',
+        github: 'https://github.com/ranya3',
+        facebook: '#'
     },
     {
-        id: 3,
-        name: 'Zied Fatnassi',
+        id: 10,
+        name: 'Israa Ayadi',
         role: 'Frontend Team',
-        email: 'ziedfatnassi42@gmail.com',
-        avatar: 'https://drive.google.com/uc?export=view&id=1P8-Qa5yBn2VSUitJuzJMQfT1qWP385Z1',
+        email: 'israaayadi06@gmail.com',
+        avatar: IsraImage,
         bio: 'Membre de l\'équipe Frontend',
-        linkedin: 'https://www.linkedin.com/in/zied-fatnassi-com',
-        github: 'https://github.com/zied1fatnassi',
-        facebook: 'https://www.facebook.com/share/1A3KCm9hta/?mibextid=wwXIfr'
+        linkedin: 'https://www.linkedin.com/in/ayadi-israa-822794299/',
+        github: 'https://github.com/israa642004',
+        facebook: 'https://www.facebook.com/israa.ayedi'
     },
     {
         id: 8,
@@ -94,17 +137,7 @@ export const users = [
         github: 'https://github.com/monjila3wer01',
         facebook: 'https://www.facebook.com/mohamedali.heni12345'
     },
-    {
-        id: 9,
-        name: 'Ranya Hammami',
-        role: 'Backend Team',
-        email: 'ranyahammami57@gmail.com',
-        avatar: 'https://drive.google.com/uc?export=view&id=1-g-EH_m_qFHrq9X0s3D9XkdctA1MhoLX',
-        bio: 'Membre de l\'équipe Backend',
-        linkedin: '#',
-        github: 'https://github.com/ranya3',
-        facebook: '#'
-    },
+   
     {
         id: 12,
         name: 'Ihsen Ben Brahim',
@@ -115,39 +148,6 @@ export const users = [
         linkedin: 'https://www.linkedin.com/in/ihsen-ben-brahim-3a09b429a',
         github: 'https://github.com/ihsen504',
         facebook: 'https://www.facebook.com/ihsen.benbrahim.5/'
-    },
-    {
-        id: 7,
-        name: 'Oussema Chandoul',
-        role: 'Backend Team',
-        email: 'ochandoul76@gmail.com',
-        avatar: 'https://drive.google.com/uc?export=view&id=1OlzoJBU158XCMBlzoGSLdyla3Rgj1fQC',
-        bio: 'Membre de l\'équipe Backend',
-        linkedin: 'https://www.linkedin.com/in/oussema-chandoul-b92297399/',
-        github: 'https://github.com/OSsch',
-        facebook: 'https://www.facebook.com/oussama.chandoul.35'
-    },
-    {
-        id: 5,
-        name: 'Rourou Mokhtar',
-        role: 'Frontend Team',
-        email: 'rmokhtarrourou@gmail.com',
-        avatar: 'https://drive.google.com/uc?export=view&id=1r4XCwoKLjxak9NS8SCbY1xljzs7rkBVI',
-        bio: 'Membre de l\'équipe Frontend',
-        linkedin: 'https://www.linkedin.com/in/mokhtar-rourou-b26a001b1/',
-        github: 'https://github.com/RourouMokhtar',
-        facebook: '#'
-    },
-    {
-        id: 6,
-        name: 'Mohamed Harbi',
-        role: 'Backend Team',
-        email: 'hrbim756@gmail.com',
-        avatar: 'https://drive.google.com/uc?export=view&id=1PzrGMkJIttUwVS8VXF9ZHPzBwH3RTqLB',
-        bio: 'Membre de l\'équipe Backend',
-        linkedin: 'https://www.linkedin.com/in/mohamed-harbi-4385471ab/',
-        github: 'https://github.com/Mharbi187',
-        facebook: 'https://www.facebook.com/mohamed.harbi.371662'
     }
 ];
 
