@@ -106,23 +106,16 @@ export default function Auth() {
             if (response.success) {
                 setRegistrationData(response);
 
-                // If questionnaire is required and available, show step 2
-                if ((response.requiresQuestionnaire || response.data?.tempToken) && response.questionnaire) {
-                    setQuestionnaire(response.questionnaire);
-                    setRegistrationStep(2);
-                    setToast({ show: true, message: 'Compte créé ! Veuillez compléter le formulaire', type: 'success' });
-                } else if (questionnaire) {
-                    // Use pre-fetched questionnaire
-                    setRegistrationStep(2);
-                    setToast({ show: true, message: 'Compte créé ! Veuillez compléter le formulaire', type: 'success' });
-                } else {
-                    // No questionnaire, registration complete
-                    setToast({ show: true, message: 'Compte créé avec succès !', type: 'success' });
-                    setTimeout(() => {
-                        navigate('/compte');
-                        window.location.reload();
-                    }, 1000);
-                }
+                // Instead of questionnaire logic, redirect to complete profile
+                setToast({ show: true, message: 'Compte créé ! Veuillez compléter votre profil', type: 'success' });
+                setTimeout(() => {
+                    // Pre-login the user or ensure token is stored so they can access the protected route
+                    // Assuming response.data contains the user/token similar to login
+                    if (response.data) {
+                        localStorage.setItem('mbg_user', JSON.stringify(response.data));
+                    }
+                    navigate('/auth/complete-profile');
+                }, 1000);
             }
         } catch (error) {
             setToast({ show: true, message: error.message || 'Erreur lors de la création du compte', type: 'error' });

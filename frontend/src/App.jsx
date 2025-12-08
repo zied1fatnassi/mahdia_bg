@@ -20,6 +20,7 @@ import Contact from './pages/Contact';
 import Questionnaire from './pages/Questionnaire';
 import Auth from './pages/Auth';
 import AuthCallback from './pages/AuthCallback';
+import CompleteProfile from './pages/CompleteProfile';
 import TwoFactorVerify from './pages/TwoFactorVerify';
 import TwoFactorAuth from './pages/TwoFactorAuth';
 import Account from './pages/Account';
@@ -77,6 +78,7 @@ function MainLayout() {
           <Route path="/questionnaire" element={<Questionnaire />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/auth/callback" element={<AuthCallback />} />
+          <Route path="/auth/complete-profile" element={<CompleteProfile />} />
           <Route path="/auth/2fa" element={<TwoFactorVerify />} />
           <Route path="/compte" element={<Account />} />
           <Route path="/compte/2fa" element={<TwoFactorAuth />} />

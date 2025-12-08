@@ -46,16 +46,20 @@ export default function Blog() {
                             Articles et actualités sur l'économie durable
                         </p>
                     </div>
-                    {user && (
-                        <button 
-                            className="btn btn--primary"
-                            onClick={() => navigate('/blog/creer')}
-                            style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
-                        >
-                            <PlusCircle size={20} />
-                            Créer un article
-                        </button>
-                    )}
+                    <button 
+                        className="btn btn--primary"
+                        onClick={() => {
+                            if (user) {
+                                navigate('/blog/creer');
+                            } else {
+                                navigate('/auth');
+                            }
+                        }}
+                        style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+                    >
+                        <PlusCircle size={20} />
+                        Créer un article
+                    </button>
                 </div>
 
                 {/* Filters */}
