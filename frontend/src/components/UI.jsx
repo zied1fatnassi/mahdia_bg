@@ -131,8 +131,8 @@ export function PostCard({ post }) {
     const totalReactions = Object.values(reactions).reduce((a, b) => a + b, 0);
 
     return (
-        <Link to={`/article/${post.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-            <article className="card" style={{ cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s' }}
+        <Link to={`/article/${post.slug}`} style={{ textDecoration: 'none', color: 'inherit', display: 'block', height: '100%' }}>
+            <article className="card" style={{ cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s', height: '100%', display: 'flex', flexDirection: 'column' }}
                 onMouseEnter={(e) => {
                     e.currentTarget.style.transform = 'translateY(-4px)';
                     e.currentTarget.style.boxShadow = '0 8px 16px rgba(0,0,0,0.1)';
@@ -142,13 +142,13 @@ export function PostCard({ post }) {
                     e.currentTarget.style.boxShadow = '';
                 }}>
                 <img src={post.featuredImage} alt="" className="card__image" loading="lazy" />
-                <div className="card__content">
+                <div className="card__content" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
                     <span className={`badge badge--${post.category}`}>{cat?.label || post.category}</span>
                     <h3 className="card__title">
                         {post.title}
                     </h3>
                     <p className="card__excerpt">{post.excerpt.slice(0, 100)}...</p>
-                    <div className="card__meta">
+                    <div className="card__meta" style={{ marginTop: 'auto' }}>
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
                             <BookOpenIcon size={14} /> {post.readTimeMinutes} min
                         </span>

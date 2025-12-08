@@ -32,7 +32,6 @@ export default function Article() {
     useEffect(() => {
         const fetchComments = async () => {
             try {
-                // For now use mock post ID, in real app use real post._id
                 const response = await postsService.getComments(post.id);
                 if (response?.data?.data) {
                     setComments(response.data.data);
@@ -41,7 +40,6 @@ export default function Article() {
                 }
             } catch (err) {
                 console.log('Using mock comments:', err.message);
-                // Fallback to mock comments
                 setComments([
                     { _id: 1, author: { username: 'Ali Karoui' }, content: 'Excellent article !', createdAt: '2024-11-16' },
                     { _id: 2, author: { username: 'Sana Mejri' }, content: 'Très instructif, merci !', createdAt: '2024-11-17' }
@@ -65,7 +63,6 @@ export default function Article() {
         try {
             const response = await postsService.addComment(post.id, { content: commentText });
             if (response?.data?.success) {
-                // Add new comment to list
                 const newComment = {
                     _id: Date.now(),
                     author: { username: currentUser.username || currentUser.email },
@@ -78,7 +75,6 @@ export default function Article() {
             }
         } catch (err) {
             console.error('Error posting comment:', err);
-            // Add locally anyway for demo
             const newComment = {
                 _id: Date.now(),
                 author: { username: currentUser?.username || 'Vous' },
@@ -98,12 +94,10 @@ export default function Article() {
         <>
             <article className="section">
                 <div className="container container--narrow">
-                    {/* Breadcrumb */}
                     <nav aria-label="Fil d'Ariane" style={{ marginBottom: '1.5rem' }}>
                         <Link to="/">Accueil</Link> / <Link to="/blog">Blog</Link> / <span>{post.title}</span>
                     </nav>
 
-                    {/* Header */}
                     <header>
                         <Badge type={post.category}>{cat?.label}</Badge>
                         <Badge type={post.level} style={{ marginLeft: '0.5rem' }}>{post.level}</Badge>
@@ -120,21 +114,18 @@ export default function Article() {
                         </div>
                     </header>
 
-                    {/* Featured Image */}
                     <img
                         src={post.featuredImage}
                         alt=""
                         style={{ width: '100%', borderRadius: '12px', marginBottom: '2rem' }}
                     />
 
-                    {/* Content */}
                     <div
                         className="article-content"
                         dangerouslySetInnerHTML={{ __html: post.content }}
                         style={{ fontSize: '1.125rem', lineHeight: 1.8 }}
                     />
 
-                    {/* Tags */}
                     <div style={{ marginTop: '3rem', padding: '1.5rem', background: 'var(--bg-section)', borderRadius: '12px' }}>
                         <strong>Tags:</strong>
                         {post.tags.map(tag => (
@@ -149,7 +140,6 @@ export default function Article() {
                 <div className="container container--narrow">
                     <h2 style={{ marginBottom: '1rem' }}>Commentaires ({comments.length})</h2>
 
-                    {/* Scrollable Comments Container */}
                     <div style={{
                         maxHeight: '400px',
                         overflowY: 'auto',
@@ -200,7 +190,7 @@ export default function Article() {
                         )}
                     </div>
 
-                    {/* Comment Input - Like FB/Instagram */}
+                    {/* Comment Input */}
                     <form onSubmit={handleCommentSubmit} style={{
                         marginTop: '1rem',
                         background: 'var(--bg-elevated)',
@@ -221,7 +211,7 @@ export default function Article() {
                                 fontWeight: '600',
                                 flexShrink: 0
                             }}>
-                                👤
+                                {currentUser?.username?.charAt(0)?.toUpperCase() || '👤'}
                             </div>
                             <input
                                 type="text"
@@ -270,23 +260,20 @@ export default function Article() {
                         </div>
                     </form>
                 </div>
-            </section >
+            </section>
 
-            {/* Related Posts */}
-            {
-                related.length > 0 && (
-                    <section className="section">
-                        <div className="container">
-                            <h2>Articles similaires</h2>
-                            <div className="grid grid--3" style={{ marginTop: '2rem' }}>
-                                {related.map(p => (
-                                    <PostCard key={p.id} post={p} />
-                                ))}
-                            </div>
+            {related.length > 0 && (
+                <section className="section">
+                    <div className="container">
+                        <h2>Articles similaires</h2>
+                        <div className="grid grid--3" style={{ marginTop: '2rem' }}>
+                            {related.map(p => (
+                                <PostCard key={p.id} post={p} />
+                            ))}
                         </div>
-                    </section>
-                )
-            }
+                    </div>
+                </section>
+            )}
 
             <Toast message={toast.message} show={toast.show} type="success" />
         </>
