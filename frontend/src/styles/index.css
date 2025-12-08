@@ -3704,3 +3704,118 @@ img {
     display: none !important;
   }
 }
+
+/* ========================================
+   UTILITIES
+   ======================================== */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  display: inline-block;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid rgba(0, 125, 144, 0.1);
+  border-radius: 50%;
+  border-top-color: var(--color-primary);
+  animation: spin 1s linear infinite;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+
+/* ========================================
+   AUTH PAGE STYLES
+   ======================================== */
+.btn--oauth {
+  background: white;
+  color: #333;
+  border: 1px solid var(--border-color);
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+.btn--oauth:hover {
+  background: #f8f9fa;
+  border-color: #ccc;
+  transform: translateY(-1px);
+}
+.dark .btn--oauth {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+.dark .btn--oauth:hover {
+  background: var(--bg-elevated);
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  margin: 1.5rem 0;
+  gap: 1rem;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-color);
+}
+.auth-divider__text {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.steps-indicator {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+.step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+}
+.step-circle--active {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+.step-circle--completed {
+  background: #16a34a;
+  color: white;
+  border-color: #16a34a;
+}
+.step-line {
+  width: 50px;
+  height: 2px;
+  background: var(--border-color);
+  align-self: center;
+}
+.step-line--completed {
+  background: #16a34a;
+}
+
