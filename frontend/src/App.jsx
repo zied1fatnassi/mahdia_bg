@@ -9,6 +9,7 @@ import LoadingPage from './components/LoadingPage';
 import Home from './pages/Home';
 import About from './pages/About';
 import Blog from './pages/Blog';
+import CreatePost from './pages/CreatePost';
 import Article from './pages/Article';
 import Events from './pages/Events';
 import Event from './pages/Event';
@@ -65,6 +66,7 @@ function MainLayout() {
           <Route path="/" element={<Home />} />
           <Route path="/a-propos" element={<About />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/creer" element={<CreatePost />} />
           <Route path="/article/:slug" element={<Article />} />
           <Route path="/evenements" element={<Events />} />
           <Route path="/evenement/:slug" element={<Event />} />
