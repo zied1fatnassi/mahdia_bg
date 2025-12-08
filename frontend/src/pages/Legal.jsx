@@ -6,6 +6,7 @@ export default function Legal() {
     const pages = {
         'confidentialite': {
             title: 'Politique de confidentialité',
+            icon: '🔒',
             content: `
         <h2>1. Collecte des données</h2>
         <p>Nous collectons les informations que vous nous fournissez directement, notamment lorsque vous vous inscrivez à notre newsletter, participez à un événement, ou nous contactez via le formulaire.</p>
@@ -32,7 +33,7 @@ export default function Legal() {
           <li>Droit à la portabilité</li>
           <li>Droit d'opposition</li>
         </ul>
-        <p>Pour exercer ces droits, contactez-nous à : contact@mahdia-bg.tn</p>
+        <p>Pour exercer ces droits, contactez-nous à : <a href="mailto:contact@mahdia-bg.tn">contact@mahdia-bg.tn</a></p>
         
         <h2>5. Durée de conservation</h2>
         <p>Vos données sont conservées pendant la durée nécessaire aux finalités pour lesquelles elles ont été collectées, et au maximum 3 ans après votre dernière interaction avec nous.</p>
@@ -40,13 +41,14 @@ export default function Legal() {
         },
         'mentions-legales': {
             title: 'Mentions légales',
+            icon: '📋',
             content: `
         <h2>Éditeur du site</h2>
         <p><strong>Mahdia Blue & Green</strong></p>
         <p>Initiative de l'Organisation Internationale du Travail (OIT)</p>
         <p>Adresse : Avenue Habib Bourguiba, Mahdia, Tunisie</p>
-        <p>Email : contact@mahdia-bg.tn</p>
-        <p>Téléphone : +216 73 123 456</p>
+        <p>Email : <a href="mailto:contact@mahdia-bg.tn">contact@mahdia-bg.tn</a></p>
+        <p>Téléphone : <a href="tel:+21673123456">+216 73 123 456</a></p>
         
         <h2>Directeur de la publication</h2>
         <p>Dr. Amira Ben Salem</p>
@@ -65,6 +67,7 @@ export default function Legal() {
         },
         'cookies': {
             title: 'Politique de cookies',
+            icon: '🍪',
             content: `
         <h2>Qu'est-ce qu'un cookie ?</h2>
         <p>Un cookie est un petit fichier texte déposé sur votre terminal (ordinateur, tablette, smartphone) lors de la visite d'un site web.</p>
@@ -91,33 +94,187 @@ export default function Legal() {
 
     const currentPage = pages[page] || pages['confidentialite'];
 
+    const legalLinks = [
+        { key: 'confidentialite', title: 'Confidentialité', icon: '🔒' },
+        { key: 'mentions-legales', title: 'Mentions légales', icon: '📋' },
+        { key: 'cookies', title: 'Cookies', icon: '🍪' }
+    ].filter(item => item.key !== page);
+
     return (
         <section className="section">
             <div className="container container--narrow">
-                <nav aria-label="Fil d'Ariane" style={{ marginBottom: '2rem' }}>
-                    <Link to="/">Accueil</Link> / <span>{currentPage.title}</span>
+                {/* Fil d'Ariane moderne */}
+                <nav
+                    aria-label="Fil d'Ariane"
+                    style={{
+                        marginBottom: '2rem',
+                        padding: '0.75rem 1rem',
+                        background: 'var(--glass-bg)',
+                        borderRadius: 'var(--radius-lg)',
+                        backdropFilter: 'blur(10px)',
+                        border: '1px solid var(--glass-border)',
+                        fontSize: '0.875rem'
+                    }}
+                >
+                    <Link to="/" style={{ color: 'var(--color-primary)' }}>Accueil</Link>
+                    <span style={{ margin: '0 0.5rem', color: 'var(--text-muted)' }}>/</span>
+                    <span style={{ color: 'var(--text-secondary)' }}>{currentPage.title}</span>
                 </nav>
 
-                <h1>{currentPage.title}</h1>
-
-                <div
-                    dangerouslySetInnerHTML={{ __html: currentPage.content }}
-                    style={{ marginTop: '2rem' }}
-                />
-
-                <div style={{ marginTop: '4rem', paddingTop: '2rem', borderTop: '1px solid #dde3e7' }}>
-                    <h3>Autres pages légales</h3>
-                    <ul style={{ marginTop: '1rem' }}>
-                        {page !== 'confidentialite' && <li><Link to="/legal/confidentialite">Politique de confidentialité</Link></li>}
-                        {page !== 'mentions-legales' && <li><Link to="/legal/mentions-legales">Mentions légales</Link></li>}
-                        {page !== 'cookies' && <li><Link to="/legal/cookies">Politique de cookies</Link></li>}
-                    </ul>
+                {/* En-tête avec icône */}
+                <div style={{
+                    textAlign: 'center',
+                    marginBottom: '3rem',
+                    padding: '2rem',
+                    background: 'linear-gradient(135deg, rgba(0, 125, 144, 0.1) 0%, rgba(185, 254, 27, 0.05) 100%)',
+                    borderRadius: 'var(--radius-xl)',
+                    border: '1px solid var(--glass-border)'
+                }}>
+                    <span style={{ fontSize: '3rem', display: 'block', marginBottom: '1rem' }}>
+                        {currentPage.icon}
+                    </span>
+                    <h1 style={{
+                        fontSize: 'clamp(1.5rem, 4vw, 2.25rem)',
+                        color: 'var(--text-primary)',
+                        marginBottom: '0.5rem'
+                    }}>
+                        {currentPage.title}
+                    </h1>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>
+                        Dernière mise à jour : Décembre 2025
+                    </p>
                 </div>
 
-                <p style={{ marginTop: '2rem' }}>
-                    <Link to="/">← Retour à l'accueil</Link>
-                </p>
+                {/* Contenu principal */}
+                <div
+                    className="legal-content"
+                    dangerouslySetInnerHTML={{ __html: currentPage.content }}
+                    style={{
+                        background: 'var(--glass-bg)',
+                        padding: 'clamp(1.5rem, 4vw, 2.5rem)',
+                        borderRadius: 'var(--radius-xl)',
+                        border: '1px solid var(--glass-border)',
+                        backdropFilter: 'blur(10px)'
+                    }}
+                />
+
+                {/* Autres pages légales */}
+                <div style={{
+                    marginTop: '3rem',
+                    padding: '1.5rem',
+                    background: 'var(--glass-bg)',
+                    borderRadius: 'var(--radius-xl)',
+                    border: '1px solid var(--glass-border)'
+                }}>
+                    <h3 style={{
+                        fontSize: '1.125rem',
+                        marginBottom: '1rem',
+                        color: 'var(--text-primary)'
+                    }}>
+                        Autres pages légales
+                    </h3>
+                    <div style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                        gap: '1rem'
+                    }}>
+                        {legalLinks.map(item => (
+                            <Link
+                                key={item.key}
+                                to={`/legal/${item.key}`}
+                                style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '0.75rem',
+                                    padding: '1rem',
+                                    background: 'var(--bg-surface)',
+                                    borderRadius: 'var(--radius-lg)',
+                                    border: '1px solid var(--glass-border)',
+                                    textDecoration: 'none',
+                                    color: 'var(--text-primary)',
+                                    transition: 'all 0.2s ease'
+                                }}
+                                onMouseEnter={e => {
+                                    e.currentTarget.style.transform = 'translateY(-2px)';
+                                    e.currentTarget.style.borderColor = 'var(--color-primary)';
+                                }}
+                                onMouseLeave={e => {
+                                    e.currentTarget.style.transform = 'translateY(0)';
+                                    e.currentTarget.style.borderColor = 'var(--glass-border)';
+                                }}
+                            >
+                                <span style={{ fontSize: '1.5rem' }}>{item.icon}</span>
+                                <span style={{ fontWeight: 500 }}>{item.title}</span>
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Bouton retour */}
+                <div style={{ marginTop: '2rem', textAlign: 'center' }}>
+                    <Link
+                        to="/"
+                        className="btn btn--outline"
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                    >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7" />
+                        </svg>
+                        Retour à l'accueil
+                    </Link>
+                </div>
             </div>
+
+            {/* Styles pour le contenu HTML */}
+            <style>{`
+                .legal-content h2 {
+                    font-size: 1.25rem;
+                    color: var(--text-primary);
+                    margin-top: 2rem;
+                    margin-bottom: 1rem;
+                    padding-bottom: 0.5rem;
+                    border-bottom: 2px solid var(--color-primary);
+                    display: inline-block;
+                }
+                .legal-content h2:first-child {
+                    margin-top: 0;
+                }
+                .legal-content h3 {
+                    font-size: 1.1rem;
+                    color: var(--text-primary);
+                    margin-top: 1.5rem;
+                    margin-bottom: 0.75rem;
+                }
+                .legal-content p {
+                    color: var(--text-secondary);
+                    line-height: 1.7;
+                    margin-bottom: 1rem;
+                }
+                .legal-content ul {
+                    margin: 1rem 0;
+                    padding-left: 1.5rem;
+                }
+                .legal-content li {
+                    color: var(--text-secondary);
+                    margin-bottom: 0.5rem;
+                    line-height: 1.6;
+                }
+                .legal-content li::marker {
+                    color: var(--color-primary);
+                }
+                .legal-content a {
+                    color: var(--color-primary);
+                    text-decoration: underline;
+                    text-underline-offset: 2px;
+                }
+                .legal-content a:hover {
+                    color: var(--color-primary-light);
+                }
+                .legal-content strong {
+                    color: var(--text-primary);
+                    font-weight: 600;
+                }
+            `}</style>
         </section>
     );
 }
