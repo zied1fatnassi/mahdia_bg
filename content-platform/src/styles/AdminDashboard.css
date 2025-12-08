@@ -1,0 +1,44 @@
+/* Admin Dashboard specific styles */
+.bg-blue-50 {
+    background-color: #eff6ff;
+}
+
+.text-blue-500 {
+    color: #3b82f6;
+}
+
+.bg-green-50 {
+    background-color: #f0fdf4;
+}
+
+.text-green-500 {
+    color: #22c55e;
+}
+
+.bg-purple-50 {
+    background-color: #faf5ff;
+}
+
+.text-purple-500 {
+    color: #a855f7;
+}
+
+.bg-orange-50 {
+    background-color: #fff7ed;
+}
+
+.text-orange-500 {
+    color: #f97316;
+}
+
+/* Table styles */
+th {
+    font-weight: 600;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+td {
+    color: var(--color-text-main);
+    font-size: var(--font-size-sm);
+}
