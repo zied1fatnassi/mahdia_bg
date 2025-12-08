@@ -1,7 +1,9 @@
+import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import LoadingPage from './components/LoadingPage';
 
 // Pages
 import Home from './pages/Home';
@@ -27,18 +29,29 @@ import Legal from './pages/Legal';
 import './styles/index.css';
 
 function App() {
-  return (
-    <ThemeProvider>
-      <Router>
-        <Routes>
-          {/* Admin has its own layout */}
-          <Route path="/admin" element={<Admin />} />
+  const [isLoading, setIsLoading] = useState(true);
 
-          {/* All other routes with header/footer */}
-          <Route path="*" element={<MainLayout />} />
-        </Routes>
-      </Router>
-    </ThemeProvider>
+  const handleLoadingComplete = () => {
+    setIsLoading(false);
+  };
+
+  return (
+    <>
+      {isLoading && <LoadingPage onLoadingComplete={handleLoadingComplete} />}
+      {!isLoading && (
+        <ThemeProvider>
+          <Router>
+            <Routes>
+              {/* Admin has its own layout */}
+              <Route path="/admin" element={<Admin />} />
+
+              {/* All other routes with header/footer */}
+              <Route path="*" element={<MainLayout />} />
+            </Routes>
+          </Router>
+        </ThemeProvider>
+      )}
+    </>
   );
 }
 
