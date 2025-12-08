@@ -21,7 +21,7 @@ const LoadingPage = ({ onLoadingComplete }) => {
     return (
       <div className="loading-page fade-out">
         <div className="loading-circle">
-          <img src={loadingLogo} alt="Loading" className="loading-logo" />
+          <img height={20} src={loadingLogo} alt="Loading" className="loading-logo" />
         </div>
       </div>
     );
