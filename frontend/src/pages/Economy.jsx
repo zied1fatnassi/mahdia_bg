@@ -23,13 +23,12 @@ export default function Economy() {
     const backgroundImages = {
         blue: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=1920&q=80',
         green: 'https://images.unsplash.com/photo-1448375240586-882707db888b?w=1920&q=80',
-        circular: null
+        circular: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=1920&q=80&v=1'
     };
 
     const heroStyle = {
-        background: backgroundImages[key]
-            ? `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)), url('${backgroundImages[key]}')`
-            : `linear-gradient(135deg, ${colors[key].primary}, ${colors[key].secondary})`,
+        backgroundColor: '#1a3a1a', // Fallback color
+        background: `linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.6)), url('${backgroundImages[key]}')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
@@ -40,69 +39,34 @@ export default function Economy() {
         overflow: 'hidden'
     };
 
-    // Circular economy emoji pattern
-    const circularPattern = key === 'circular' ? (
-        <div style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            overflow: 'hidden',
-            pointerEvents: 'none',
-            opacity: 0.7
-        }}>
-            {[...Array(4)].map((_, row) => (
-                <div key={row} style={{
-                    display: 'flex',
-                    justifyContent: 'space-around',
-                    transform: row % 2 === 0 ? 'translateX(-40px)' : 'translateX(40px)',
-                    marginBottom: '1.5rem'
-                }}>
-                    {[...Array(6)].map((_, col) => (
-                        <span key={col} style={{
-                            fontSize: '4.5rem',
-                            padding: '0.5rem 2rem',
-                            display: 'inline-block',
-                            transform: `rotate(${(row + col) * 25}deg)`,
-                            filter: 'brightness(0) invert(1)',
-                            opacity: 0.6
-                        }}>♻️</span>
-                    ))}
-                </div>
-            ))}
-        </div>
-    ) : null;
-
     const descriptions = {
         blue: "L'économie bleue à Mahdia exploite durablement les ressources marines : pêche responsable, aquaculture durable, tourisme bleu et énergies marines renouvelables.",
         green: "L'économie verte favorise une croissance sobre en carbone : agriculture durable, énergies renouvelables, éco-construction et emplois verts.",
         circular: "L'économie circulaire minimise le gaspillage : recyclage, réemploi, éco-conception et valorisation des déchets en ressources."
     };
 
-    // Check if background image is used (blue or green)
-    const hasBackgroundImage = key === 'blue' || key === 'green';
+    // Check if background image is used
+    const hasBackgroundImage = true;
 
     return (
         <>
             {/* Hero */}
             <section className="hero" style={heroStyle}>
-                {circularPattern}
                 <div className="container text-center" style={{ padding: '6rem 0', position: 'relative', zIndex: 1 }}>
                     <span style={{ fontSize: '4rem' }}>{cat?.icon}</span>
                     <h1 style={{
-                        color: hasBackgroundImage ? '#fff' : '#1a3a1a',
+                        color: '#fff',
                         marginTop: '1.5rem',
-                        textShadow: hasBackgroundImage ? '0 2px 4px rgba(0,0,0,0.3)' : '0 1px 2px rgba(255,255,255,0.3)'
+                        textShadow: '0 2px 4px rgba(0,0,0,0.3)'
                     }}>
                         {cat?.label}
                     </h1>
                     <p style={{
-                        color: hasBackgroundImage ? 'rgba(255,255,255,0.95)' : '#2d4a2d',
+                        color: 'rgba(255,255,255,0.95)',
                         maxWidth: '600px',
                         margin: '1.5rem auto 0',
                         fontWeight: 500,
-                        textShadow: hasBackgroundImage ? '0 1px 3px rgba(0,0,0,0.3)' : 'none'
+                        textShadow: '0 1px 3px rgba(0,0,0,0.3)'
                     }}>
                         {cat?.description}
                     </p>
