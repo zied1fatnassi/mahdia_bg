@@ -11,7 +11,7 @@ import {
     TrashIcon,
     EyeIcon
 } from '../components/Icons';
-import { adminService } from '../services';
+import { adminService, visitService } from '../services';
 
 // Dashboard icon
 const DashboardIcon = ({ size = 20 }) => (
@@ -34,6 +34,12 @@ export default function Admin() {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [checkingAuth, setCheckingAuth] = useState(true);
     const [updatingRole, setUpdatingRole] = useState(null);
+    const [visitStats, setVisitStats] = useState(null);
+    const [showEventForm, setShowEventForm] = useState(false);
+    const [events, setEvents] = useState([]);
+    const [eventFormData, setEventFormData] = useState({
+        title: '', body: '', startDate: '', endDate: '', location: '', capacity: ''
+    });
     const navigate = useNavigate();
 
     // Check authentication on mount
@@ -108,6 +114,23 @@ export default function Admin() {
         fetchDashboardData();
     }, [isAuthenticated, navigate]);
 
+    // Fetch visit stats when dashboard is active
+    useEffect(() => {
+        if (activeSection === 'dashboard' && isAuthenticated) {
+            const fetchVisitStats = async () => {
+                try {
+                    const response = await visitService.getStats();
+                    if (response.success) {
+                        setVisitStats(response.data);
+                    }
+                } catch (err) {
+                    console.error('Error fetching visit stats:', err);
+                }
+            };
+            fetchVisitStats();
+        }
+    }, [activeSection, isAuthenticated]);
+
     // Fetch users when users section is active
     useEffect(() => {
         if (activeSection === 'users' && isAuthenticated) {
@@ -164,6 +187,27 @@ export default function Admin() {
             setUpdatingRole(null);
         }
     };
+
+    // Fetch events when events section is active
+    useEffect(() => {
+        if (activeSection === 'events' && isAuthenticated) {
+            const fetchEvents = async () => {
+                try {
+                    const { eventsService } = await import('../services');
+                    const response = await eventsService.getAll();
+                    console.log('Events response:', response);
+                    if (response?.data?.data) {
+                        setEvents(response.data.data);
+                    } else if (response?.data) {
+                        setEvents(Array.isArray(response.data) ? response.data : []);
+                    }
+                } catch (err) {
+                    console.error('Error fetching events:', err);
+                }
+            };
+            fetchEvents();
+        }
+    }, [activeSection, isAuthenticated, showEventForm]);
 
     // Fetch posts when articles section is active
     useEffect(() => {
@@ -335,6 +379,18 @@ export default function Admin() {
                                         <div className="admin-kpi__value">{dashboardData.stats.totalResponses}</div>
                                         <div className="admin-kpi__label">Réponses questionnaires</div>
                                     </div>
+                                    {visitStats && (
+                                        <>
+                                            <div className="admin-kpi" style={{ background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', color: 'white' }}>
+                                                <div className="admin-kpi__value">{visitStats.uniqueVisitors}</div>
+                                                <div className="admin-kpi__label" style={{ color: 'rgba(255,255,255,0.9)' }}>👁️ Visiteurs uniques</div>
+                                            </div>
+                                            <div className="admin-kpi" style={{ background: 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)', color: 'white' }}>
+                                                <div className="admin-kpi__value">{visitStats.todayVisits}</div>
+                                                <div className="admin-kpi__label" style={{ color: 'rgba(255,255,255,0.9)' }}>📅 Visites aujourd'hui</div>
+                                            </div>
+                                        </>
+                                    )}
                                 </div>
 
                                 {/* Recent Posts */}
@@ -472,8 +528,139 @@ export default function Admin() {
                     <>
                         <div className="admin-header">
                             <h1 style={{ color: 'var(--text-primary)', fontSize: '1.75rem' }}>Événements</h1>
-                            <button className="btn btn--primary">+ Nouvel événement</button>
+                            <button
+                                className="btn btn--primary"
+                                onClick={() => setShowEventForm(true)}
+                            >
+                                + Nouvel événement
+                            </button>
                         </div>
+
+                        {/* Event Creation Modal */}
+                        {showEventForm && (
+                            <div style={{
+                                position: 'fixed',
+                                top: 0,
+                                left: 0,
+                                right: 0,
+                                bottom: 0,
+                                background: 'rgba(0,0,0,0.5)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                zIndex: 1000
+                            }}>
+                                <div style={{
+                                    background: 'var(--bg-elevated)',
+                                    borderRadius: '12px',
+                                    padding: '2rem',
+                                    width: '90%',
+                                    maxWidth: '500px',
+                                    maxHeight: '80vh',
+                                    overflow: 'auto'
+                                }}>
+                                    <h2 style={{ marginBottom: '1.5rem', color: 'var(--text-primary)' }}>Créer un événement</h2>
+                                    <form onSubmit={async (e) => {
+                                        e.preventDefault();
+                                        try {
+                                            const { eventsService } = await import('../services');
+                                            const response = await eventsService.create({
+                                                title: eventFormData.title,
+                                                body: eventFormData.body || 'Description de l\'événement',
+                                                startDate: eventFormData.startDate,
+                                                endDate: eventFormData.endDate || eventFormData.startDate,
+                                                location: eventFormData.location,
+                                                capacity: parseInt(eventFormData.capacity) || 50,
+                                                status: 'published'
+                                            });
+                                            console.log('Event creation response:', response);
+                                            // Check for success in response.data (axios wraps response)
+                                            if (response?.data?.success || response?.success) {
+                                                alert('Événement créé avec succès!');
+                                                setShowEventForm(false);
+                                                setEventFormData({ title: '', body: '', startDate: '', endDate: '', location: '', capacity: '' });
+                                            } else {
+                                                alert('Événement créé! Vérifiez la liste des événements.');
+                                                setShowEventForm(false);
+                                                setEventFormData({ title: '', body: '', startDate: '', endDate: '', location: '', capacity: '' });
+                                            }
+                                        } catch (err) {
+                                            console.error('Error creating event:', err);
+                                            const errorMsg = err.response?.data?.message || err.message || 'Erreur inconnue';
+                                            alert('Erreur: ' + errorMsg);
+                                        }
+                                    }}>
+                                        <div style={{ marginBottom: '1rem' }}>
+                                            <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>Titre *</label>
+                                            <input
+                                                type="text"
+                                                required
+                                                value={eventFormData.title}
+                                                onChange={(e) => setEventFormData({ ...eventFormData, title: e.target.value })}
+                                                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+                                            />
+                                        </div>
+                                        <div style={{ marginBottom: '1rem' }}>
+                                            <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>Description</label>
+                                            <textarea
+                                                value={eventFormData.body}
+                                                onChange={(e) => setEventFormData({ ...eventFormData, body: e.target.value })}
+                                                rows={3}
+                                                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)', resize: 'vertical' }}
+                                            />
+                                        </div>
+                                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+                                            <div>
+                                                <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>Date début *</label>
+                                                <input
+                                                    type="datetime-local"
+                                                    required
+                                                    value={eventFormData.startDate}
+                                                    onChange={(e) => setEventFormData({ ...eventFormData, startDate: e.target.value })}
+                                                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+                                                />
+                                            </div>
+                                            <div>
+                                                <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>Date fin</label>
+                                                <input
+                                                    type="datetime-local"
+                                                    value={eventFormData.endDate}
+                                                    onChange={(e) => setEventFormData({ ...eventFormData, endDate: e.target.value })}
+                                                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+                                                />
+                                            </div>
+                                        </div>
+                                        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1rem', marginBottom: '1.5rem' }}>
+                                            <div>
+                                                <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>Lieu *</label>
+                                                <input
+                                                    type="text"
+                                                    required
+                                                    value={eventFormData.location}
+                                                    onChange={(e) => setEventFormData({ ...eventFormData, location: e.target.value })}
+                                                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+                                                />
+                                            </div>
+                                            <div>
+                                                <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>Capacité</label>
+                                                <input
+                                                    type="number"
+                                                    value={eventFormData.capacity}
+                                                    onChange={(e) => setEventFormData({ ...eventFormData, capacity: e.target.value })}
+                                                    placeholder="50"
+                                                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+                                                />
+                                            </div>
+                                        </div>
+                                        <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
+                                            <button type="button" onClick={() => setShowEventForm(false)} className="btn btn--ghost">Annuler</button>
+                                            <button type="submit" className="btn btn--primary">Créer l'événement</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        )}
+
                         <div className="table-container" style={{ background: 'var(--bg-elevated)', border: '1px solid var(--glass-border)' }}>
                             <table className="table">
                                 <thead>
@@ -486,19 +673,27 @@ export default function Admin() {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {mockEvents.map(event => (
-                                        <tr key={event.id}>
-                                            <td>{event.title}</td>
-                                            <td>{new Date(event.eventData.startDate).toLocaleDateString('fr-FR')}</td>
-                                            <td>{event.eventData.location}</td>
-                                            <td>{event.eventData.registeredCount} / {event.eventData.capacity}</td>
-                                            <td className="table__actions">
-                                                <button className="btn btn--sm btn--ghost" title="Modifier"><EditIcon size={16} /></button>
-                                                <button className="btn btn--sm btn--ghost" title="Participants"><UsersIcon size={16} /></button>
-                                                <button className="btn btn--sm btn--ghost" title="Supprimer"><TrashIcon size={16} /></button>
+                                    {events.length > 0 ? (
+                                        events.map(event => (
+                                            <tr key={event._id}>
+                                                <td>{event.title}</td>
+                                                <td>{event.eventData?.startDate ? new Date(event.eventData.startDate).toLocaleDateString('fr-FR') : 'N/A'}</td>
+                                                <td>{event.eventData?.location || 'N/A'}</td>
+                                                <td>{event.eventData?.registeredUsers?.length || 0} / {event.eventData?.capacity || '∞'}</td>
+                                                <td className="table__actions">
+                                                    <button className="btn btn--sm btn--ghost" title="Modifier"><EditIcon size={16} /></button>
+                                                    <button className="btn btn--sm btn--ghost" title="Participants"><UsersIcon size={16} /></button>
+                                                    <button className="btn btn--sm btn--ghost" title="Supprimer"><TrashIcon size={16} /></button>
+                                                </td>
+                                            </tr>
+                                        ))
+                                    ) : (
+                                        <tr>
+                                            <td colSpan="5" style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-secondary)' }}>
+                                                Aucun événement trouvé. Créez-en un nouveau!
                                             </td>
                                         </tr>
-                                    ))}
+                                    )}
                                 </tbody>
                             </table>
                         </div>
@@ -641,9 +836,9 @@ export default function Admin() {
                                                 <td>{user.email}</td>
                                                 <td>
                                                     <span className={`badge badge--${user.role === 'superadmin' ? 'red' :
-                                                            user.role === 'analyst' ? 'blue' :
-                                                                user.role === 'moderator' ? 'purple' :
-                                                                    'gray'
+                                                        user.role === 'analyst' ? 'blue' :
+                                                            user.role === 'moderator' ? 'purple' :
+                                                                'gray'
                                                         }`}>
                                                         {user.role === 'superadmin' ? '👑 Super Admin' :
                                                             user.role === 'analyst' ? '📊 Analyste' :

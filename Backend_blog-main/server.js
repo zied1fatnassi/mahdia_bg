@@ -45,6 +45,7 @@ const eventRoutes = require('./routes/events');
 const questionnaireRoutes = require('./routes/questionnaire');
 const adminRoutes = require('./routes/admin');
 const seoRoutes = require('./routes/seo');
+const visitRoutes = require('./routes/visits');
 
 // Mount routes
 app.use('/api/auth', authRoutes);
@@ -55,6 +56,7 @@ app.use('/api/articles', articleRoutes);
 app.use('/api/events', eventRoutes);
 app.use('/api/questionnaires', questionnaireRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/visits', visitRoutes);
 
 // SEO routes (at root level for proper sitemap.xml and robots.txt access)
 app.use('/', seoRoutes);

@@ -8,3 +8,4 @@ export { default as questionnaireService } from './questionnaire.service';
 export { default as postsService } from './posts.service';
 export { default as adminService } from './admin.service';
 export { default as usersService } from './users.service';
+export { default as visitService } from './visit.service';
