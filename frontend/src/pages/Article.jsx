@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { posts, users, categories } from '../data/mockData';
 import { PostCard, Badge, Toast } from '../components/UI';
 import { CalendarIcon, ClockIcon } from '../components/Icons';
@@ -7,6 +7,7 @@ import { postsService } from '../services';
 
 export default function Article() {
     const { slug } = useParams();
+    const navigate = useNavigate();
     const [comments, setComments] = useState([]);
     const [toast, setToast] = useState({ show: false, message: '' });
     const [commentText, setCommentText] = useState('');
@@ -54,8 +55,8 @@ export default function Article() {
         if (!commentText.trim()) return;
 
         if (!currentUser) {
-            setToast({ show: true, message: 'Connectez-vous pour commenter' });
-            setTimeout(() => setToast({ show: false, message: '' }), 3000);
+            // Redirect to auth page if not logged in
+            navigate('/auth');
             return;
         }
 
@@ -217,8 +218,8 @@ export default function Article() {
                                 type="text"
                                 value={commentText}
                                 onChange={(e) => setCommentText(e.target.value)}
-                                placeholder={currentUser ? "Écrire un commentaire..." : "Connectez-vous pour commenter"}
-                                disabled={!currentUser || submitting}
+                                placeholder="Écrire un commentaire..."
+                                disabled={submitting}
                                 style={{
                                     flex: 1,
                                     padding: '0.75rem 1rem',
@@ -227,13 +228,12 @@ export default function Article() {
                                     background: 'var(--bg-surface)',
                                     color: 'var(--text-primary)',
                                     fontSize: '0.9rem',
-                                    outline: 'none',
-                                    opacity: currentUser ? 1 : 0.6
+                                    outline: 'none'
                                 }}
                             />
                             <button
                                 type="submit"
-                                disabled={!currentUser || submitting || !commentText.trim()}
+                                disabled={submitting || !commentText.trim()}
                                 style={{
                                     background: '#3b82f6',
                                     color: '#fff',
@@ -248,7 +248,7 @@ export default function Article() {
                                     alignItems: 'center',
                                     justifyContent: 'center',
                                     flexShrink: 0,
-                                    opacity: (!currentUser || !commentText.trim()) ? 0.5 : 1
+                                    opacity: !commentText.trim() ? 0.5 : 1
                                 }}
                                 title="Envoyer"
                             >
