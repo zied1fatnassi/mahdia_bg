@@ -38,6 +38,7 @@ FRONTEND TEAM:
 - Amri Aidh (amriaidh715@gmail.com) - GitHub: aidh04
 - Israa Ayadi (israaayadi06@gmail.com) - GitHub: israa642004
 - Ihsen Ben Brahim (ihsenbenbrahim509@gmail.com) - GitHub: ihsen504
+- Molka Tlili - Frontend Developer
 
 USER ROLES:
 - user (default): Read content, register for events, submit questionnaires

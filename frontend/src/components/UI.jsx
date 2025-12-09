@@ -19,11 +19,10 @@ const MonitorIcon = ({ size = 16 }) => (
         <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
         <line x1="8" y1="21" x2="16" y2="21" />
         <line x1="12" y1="17" x2="12" y2="21" />
-<<<<<<< Updated upstream
     </svg>
 );
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
 // Custom LinkedIn-style reaction icons
 const LinkedInLike = ({ size = 24 }) => (
@@ -69,8 +68,6 @@ const LinkedInInsightful = ({ size = 24 }) => (
         <circle cx="10" cy="10" r="0.8" fill="#F5A623" />
         <circle cx="14" cy="10" r="0.8" fill="#F5A623" />
         <path d="M10.5 12C10.5 12 11 13 12 13C13 13 13.5 12 13.5 12" stroke="#F5A623" strokeWidth="0.8" strokeLinecap="round" />
-=======
->>>>>>> Stashed changes
     </svg>
 );
 
@@ -83,6 +80,40 @@ export function PostCard({ post }) {
     });
     const [userReaction, setUserReaction] = useState(null);
     const [showReactions, setShowReactions] = useState(false);
+    
+    // Long press for mobile
+    const longPressTimer = useRef(null);
+    const isLongPress = useRef(false);
+
+    const handleTouchStart = (e) => {
+        isLongPress.current = false;
+        longPressTimer.current = setTimeout(() => {
+            isLongPress.current = true;
+            setShowReactions(true);
+            // Vibrate on mobile if supported
+            if (navigator.vibrate) navigator.vibrate(50);
+        }, 500); // 500ms long press
+    };
+
+    const handleTouchEnd = (e) => {
+        if (longPressTimer.current) {
+            clearTimeout(longPressTimer.current);
+        }
+        // Don't close immediately to allow selecting a reaction
+        if (!isLongPress.current) {
+            // Short tap - toggle like
+            e.preventDefault();
+            if (!userReaction) handleReaction(e, 'like');
+            else handleReaction(e, userReaction);
+        }
+    };
+
+    const handleTouchMove = () => {
+        // Cancel long press if user moves finger
+        if (longPressTimer.current) {
+            clearTimeout(longPressTimer.current);
+        }
+    };
 
     const reactionIcons = {
         like: { icon: LinkedInLike, color: '#378FE9', fill: '#378FE9', label: 'Like' },
@@ -134,13 +165,8 @@ export function PostCard({ post }) {
     const totalReactions = Object.values(reactions).reduce((a, b) => a + b, 0);
 
     return (
-<<<<<<< Updated upstream
         <Link to={`/article/${post.slug}`} style={{ textDecoration: 'none', color: 'inherit', display: 'block', height: '100%' }}>
             <article className="card" style={{ cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s', height: '100%', display: 'flex', flexDirection: 'column' }}
-=======
-        <Link to={`/article/${post.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-            <article className="card" style={{ cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s' }}
->>>>>>> Stashed changes
                 onMouseEnter={(e) => {
                     e.currentTarget.style.transform = 'translateY(-4px)';
                     e.currentTarget.style.boxShadow = '0 8px 16px rgba(0,0,0,0.1)';
@@ -177,11 +203,27 @@ export function PostCard({ post }) {
                         >
                             {/* Reaction Picker - positioned absolutely above */}
                             {showReactions && (
-                                <div style={{
-                                    position: 'absolute',
-                                    bottom: '100%',
-                                    right: '-10px',
-                                    paddingBottom: '10px', // Invisible bridge to button
+                                <>
+                                    {/* Mobile backdrop to close picker */}
+                                    <div 
+                                        onClick={(e) => { e.preventDefault(); e.stopPropagation(); setShowReactions(false); }}
+                                        onTouchEnd={(e) => { e.preventDefault(); e.stopPropagation(); setShowReactions(false); }}
+                                        style={{
+                                            position: 'fixed',
+                                            top: 0,
+                                            left: 0,
+                                            right: 0,
+                                            bottom: 0,
+                                            zIndex: 19,
+                                            background: 'transparent'
+                                        }}
+                                    />
+                                    <div 
+                                        style={{
+                                            position: 'absolute',
+                                            bottom: '100%',
+                                            right: '-10px',
+                                            paddingBottom: '10px', // Invisible bridge to button
                                     zIndex: 20
                                 }}>
                                     <div style={{
@@ -242,6 +284,7 @@ export function PostCard({ post }) {
                                         }
                                     `}</style>
                                 </div>
+                                </>
                             )}
 
                             {/* Action Button with Count */}
@@ -249,9 +292,15 @@ export function PostCard({ post }) {
                                 className="reaction-btn"
                                 onClick={(e) => {
                                     e.preventDefault();
-                                    if (!userReaction) handleReaction(e, 'like');
-                                    else handleReaction(e, userReaction);
+                                    // On desktop, toggle reaction
+                                    if (!('ontouchstart' in window)) {
+                                        if (!userReaction) handleReaction(e, 'like');
+                                        else handleReaction(e, userReaction);
+                                    }
                                 }}
+                                onTouchStart={handleTouchStart}
+                                onTouchEnd={handleTouchEnd}
+                                onTouchMove={handleTouchMove}
                                 style={{
                                     background: 'none',
                                     border: 'none',
@@ -263,7 +312,10 @@ export function PostCard({ post }) {
                                     fontWeight: '600',
                                     padding: '6px 12px',
                                     borderRadius: '4px',
-                                    transition: 'background 0.1s'
+                                    transition: 'background 0.1s',
+                                    WebkitTouchCallout: 'none',
+                                    WebkitUserSelect: 'none',
+                                    userSelect: 'none'
                                 }}
                                 onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'rgba(0,0,0,0.05)'}
                                 onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}

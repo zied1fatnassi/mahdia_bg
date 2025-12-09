@@ -24,6 +24,9 @@ import fsegLogo from '../assets/images/partners/fseg.jpg';
 import isetLogo from '../assets/images/partners/iset.jpg';
 import isimaLogo from '../assets/images/partners/isima.jpg';
 import issatLogo from '../assets/images/partners/issat.jpg';
+import conectLogo from '../assets/images/partners/conect.jpg';
+import vitailaitLogo from '../assets/images/partners/vitalait.png';
+
 
 
 export const categories = [
@@ -221,6 +224,8 @@ export const partners = [
     { id: 4, name: 'ISET', logo: isetLogo },
     { id: 5, name: 'ISIMA', logo: isimaLogo },
     { id: 6, name: 'ISSAT', logo: issatLogo },
+    { id: 7, name: 'CONECT', logo: conectLogo },
+    { id: 8, name: 'VITALAIT', logo: vitailaitLogo },
 ];
 
 export const questionnaires = [
