@@ -2,15 +2,20 @@
  * Mahdia Blue & Green - Mock Data
  */
 
-import alaImage from '../assets/ala_amara.jpeg';
-import azizImage from '../assets/aziz_jlasi.jpeg';
-import ziedImage from '../assets/zied_fatnassi.jpeg';
-import mokhtarImage from '../assets/mokhtar_rourou.jpeg';
-import ranyaImage from '../assets/ranya_hammami.jpeg';
-import IsraImage from '../assets/isra_ayadi.png';
-import molkaImage from '../assets/molka_tlili.png';
-import lealaImage from '../assets/leala_khelifi.jpeg';
+// Team member photos - using available images
+import alaImage from '../assets/personal photo/Ala Amara.jpg';
+import azizImage from '../assets/personal photo/mohamed aziz jlassi.jpg';
+import ziedImage from '../assets/personal photo/zied fatnassi.jpeg';
+import mokhtarImage from '../assets/personal photo/Mokhtar RouRou.jpeg';
+import ranyaImage from '../assets/personal photo/Ranya Hammami.jpg';
+import IsraImage from '../assets/personal photo/Ayadi Israa.png';
+import daliImage from '../assets/personal photo/Mohamed Ali Elheni.jpg';
 import profileAvatar from '../assets/profile_avatar.png';
+import molkaImage from '../assets/personal photo/molka tlili.png';
+import ihsenImage from '../assets/personal photo/Ihsen Ben Brahim.png';
+import chandoulImage from '../assets/personal photo/Oussema Chandoul.jpeg';
+import harbiImage from '../assets/personal photo/mohamed harbi.jpg';
+import amriImage from '../assets/personal photo/Amri Aidh.png';
 
 // Partner logos
 import apiLogo from '../assets/images/partners/api.jpg';
@@ -77,7 +82,7 @@ export const users = [
         name: 'Amri Aidh',
         role: 'Frontend Team',
         email: 'amriaidh715@gmail.com',
-        avatar: 'https://drive.google.com/uc?export=view&id=1xHh7xqKzLAmU6VIBq4xHhjeu95l2Vpk3',
+        avatar: amriImage,
         bio: 'Membre de l\'équipe Frontend',
         linkedin: 'https://www.linkedin.com/in/amri-aidh-a3149424b/',
         github: 'https://github.com/aidh04',
@@ -88,7 +93,7 @@ export const users = [
         name: 'Oussema Chandoul',
         role: 'Backend Team',
         email: 'ochandoul76@gmail.com',
-        avatar: 'https://drive.google.com/uc?export=view&id=1OlzoJBU158XCMBlzoGSLdyla3Rgj1fQC',
+        avatar: chandoulImage,
         bio: 'Membre de l\'équipe Backend',
         linkedin: 'https://www.linkedin.com/in/oussema-chandoul-b92297399/',
         github: 'https://github.com/OSsch',
@@ -99,7 +104,7 @@ export const users = [
         name: 'Mohamed Harbi',
         role: 'Backend Team',
         email: 'hrbim756@gmail.com',
-        avatar: 'https://drive.google.com/uc?export=view&id=1PzrGMkJIttUwVS8VXF9ZHPzBwH3RTqLB',
+        avatar: harbiImage,
         bio: 'Membre de l\'équipe Backend',
         linkedin: 'https://www.linkedin.com/in/mohamed-harbi-4385471ab/',
         github: 'https://github.com/Mharbi187',
@@ -131,19 +136,31 @@ export const users = [
         name: 'Mohamed Ali Heni',
         role: 'Backend Team',
         email: 'mohamedalielheni.04@gmail.com',
-        avatar: 'https://drive.google.com/uc?export=view&id=1WokFAKWqCuYQTgP-5S1WOb0jpis0u0X-',
+        avatar: daliImage,
         bio: 'Membre de l\'équipe Backend',
         linkedin: 'https://www.linkedin.com/in/mohamed-ali-heni-4738b5299',
         github: 'https://github.com/monjila3wer01',
         facebook: 'https://www.facebook.com/mohamedali.heni12345'
     },
-   
+
     {
         id: 12,
         name: 'Ihsen Ben Brahim',
         role: 'Frontend Team',
         email: 'ihsenbenbrahim509@gmail.com',
-        avatar: 'https://drive.google.com/uc?export=view&id=1U7-pE7C4be9JGXAAM84yS1mwMOksJK-y',
+        avatar: ihsenImage,
+        bio: 'Membre de l\'équipe Frontend',
+        linkedin: 'https://www.linkedin.com/in/ihsen-ben-brahim-3a09b429a',
+        github: 'https://github.com/ihsen504',
+        facebook: 'https://www.facebook.com/ihsen.benbrahim.5/'
+    },
+
+    {
+        id: 12,
+        name: 'Molka Tlili',
+        role: 'Frontend Team',
+        email: 'ihsenbenbrahim509@gmail.com',
+        avatar: molkaImage,
         bio: 'Membre de l\'équipe Frontend',
         linkedin: 'https://www.linkedin.com/in/ihsen-ben-brahim-3a09b429a',
         github: 'https://github.com/ihsen504',

@@ -4,6 +4,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import LoadingPage from './components/LoadingPage';
+import ChatButton from './components/ChatButton';
 
 // Pages
 import Home from './pages/Home';
@@ -26,6 +27,7 @@ import TwoFactorAuth from './pages/TwoFactorAuth';
 import Account from './pages/Account';
 import Admin from './pages/Admin';
 import Legal from './pages/Legal';
+import Chatbot from './pages/Chatbot';
 
 // Styles
 import './styles/index.css';
@@ -47,6 +49,9 @@ function App() {
               {/* Admin has its own layout */}
               <Route path="/admin" element={<Admin />} />
 
+              {/* Chatbot has its own immersive layout */}
+              <Route path="/chatbot" element={<Chatbot />} />
+
               {/* All other routes with header/footer */}
               <Route path="*" element={<MainLayout />} />
             </Routes>
@@ -61,7 +66,8 @@ function MainLayout() {
   return (
     <>
       <Header />
-    
+      <ChatButton />
+
       <main id="main-content">
         <Routes>
           <Route path="/" element={<Home />} />
