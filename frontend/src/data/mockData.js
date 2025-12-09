@@ -2,14 +2,18 @@
  * Mahdia Blue & Green - Mock Data
  */
 
-import alaImage from '../assets/ala_amara.jpeg';
-import azizImage from '../assets/aziz_jlasi.jpeg';
-import ziedImage from '../assets/zied_fatnassi.jpeg';
-import mokhtarImage from '../assets/mokhtar_rourou.jpeg';
-import ranyaImage from '../assets/ranya_hammami.jpeg';
-import IsraImage from '../assets/isra_ayadi.png';
-import molkaImage from '../assets/molka_tlili.png';
-import lealaImage from '../assets/leala_khelifi.jpeg';
+import alaImage from '../assets/personal photo/Ala Amara.jpg';
+import azizImage from '../assets/personal photo/mohamed aziz jlassi.jpg';
+import ziedImage from '../assets/personal photo/zied fatnassi.jpeg';
+import mokhtarImage from '../assets/personal photo/Mokhtar RouRou.jpg';
+import ranyaImage from '../assets/personal photo/Ranya Hammami.jpg';
+import IsraImage from '../assets/personal photo/Ayadi Israa.png';
+import molkaImage from '../assets/personal photo/molka tlili.png';
+import amriImage from '../assets/personal photo/Amri Aidh.jpg';
+import oussemaImage from '../assets/personal photo/Oussema Chandoul.jpeg';
+import heniImage from '../assets/personal photo/Mohamed Ali Elheni.jpg';
+import ihsenImage from '../assets/personal photo/Ihsen Ben Brahim.png';
+
 import profileAvatar from '../assets/profile_avatar.png';
 
 // Partner logos
@@ -77,7 +81,7 @@ export const users = [
         name: 'Amri Aidh',
         role: 'Frontend Team',
         email: 'amriaidh715@gmail.com',
-        avatar: 'https://drive.google.com/uc?export=view&id=1xHh7xqKzLAmU6VIBq4xHhjeu95l2Vpk3',
+        avatar: amriImage,
         bio: 'Membre de l\'équipe Frontend',
         linkedin: 'https://www.linkedin.com/in/amri-aidh-a3149424b/',
         github: 'https://github.com/aidh04',
@@ -88,7 +92,7 @@ export const users = [
         name: 'Oussema Chandoul',
         role: 'Backend Team',
         email: 'ochandoul76@gmail.com',
-        avatar: 'https://drive.google.com/uc?export=view&id=1OlzoJBU158XCMBlzoGSLdyla3Rgj1fQC',
+        avatar: oussemaImage,
         bio: 'Membre de l\'équipe Backend',
         linkedin: 'https://www.linkedin.com/in/oussema-chandoul-b92297399/',
         github: 'https://github.com/OSsch',
@@ -126,12 +130,23 @@ export const users = [
         github: 'https://github.com/israa642004',
         facebook: 'https://www.facebook.com/israa.ayedi'
     },
+        {
+        id: 11,
+        name: 'Molka Tlili',
+        role: 'Frontend Team',
+        email: 'molkatlili@gmail.com',
+        avatar: molkaImage,
+        bio: 'Membre de l\'équipe Frontend',
+        linkedin: 'https://www.linkedin.com/in/molka-tlili-553195298',
+        github: 'https://github.com/molkatlili',
+        facebook: '#'
+    },
     {
         id: 8,
         name: 'Mohamed Ali Heni',
         role: 'Backend Team',
         email: 'mohamedalielheni.04@gmail.com',
-        avatar: 'https://drive.google.com/uc?export=view&id=1WokFAKWqCuYQTgP-5S1WOb0jpis0u0X-',
+        avatar: heniImage,
         bio: 'Membre de l\'équipe Backend',
         linkedin: 'https://www.linkedin.com/in/mohamed-ali-heni-4738b5299',
         github: 'https://github.com/monjila3wer01',
@@ -143,7 +158,7 @@ export const users = [
         name: 'Ihsen Ben Brahim',
         role: 'Frontend Team',
         email: 'ihsenbenbrahim509@gmail.com',
-        avatar: 'https://drive.google.com/uc?export=view&id=1U7-pE7C4be9JGXAAM84yS1mwMOksJK-y',
+        avatar: ihsenImage,
         bio: 'Membre de l\'équipe Frontend',
         linkedin: 'https://www.linkedin.com/in/ihsen-ben-brahim-3a09b429a',
         github: 'https://github.com/ihsen504',
