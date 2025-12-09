@@ -2865,7 +2865,6 @@ img {
 .tabs {
   border-bottom: 2px solid var(--border-color);
   margin-bottom: 1.5rem;
-  overflow-x: auto;
 }
 
 @media (min-width: 768px) {
@@ -2878,7 +2877,7 @@ img {
   display: flex;
   gap: 0.5rem;
   list-style: none;
-  min-width: max-content;
+  flex-wrap: wrap;
 }
 
 @media (min-width: 768px) {
