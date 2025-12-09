@@ -3053,7 +3053,7 @@ img {
   color: #ffffff;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
-  z-index: 3000;
+  z-index: 10000;
   transform: translateY(100px);
   opacity: 0;
   transition: all var(--transition-base);

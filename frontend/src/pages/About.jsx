@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { users } from '../data/mockData';
+import { Toast } from '../components/UI';
 
 export default function About() {
     const team = users; // All 11 team members
     const [selectedMember, setSelectedMember] = useState(null);
+    const [toast, setToast] = useState({ show: false, message: '', type: 'success' });
 
     const openMemberModal = (member) => {
         setSelectedMember(member);
@@ -16,8 +18,21 @@ export default function About() {
         document.body.style.overflow = '';
     };
 
+    const showToast = (message, type = 'success') => {
+        setToast({ show: true, message, type });
+        // Auto-hide after 3 seconds
+        setTimeout(() => setToast({ show: false, message: '', type: 'success' }), 3000);
+    };
+
     return (
         <>
+            <Toast 
+                show={toast.show} 
+                message={toast.message} 
+                type={toast.type} 
+                onClose={() => setToast({ ...toast, show: false })} 
+            />
+
             {/* Modal Overlay */}
             {selectedMember && (
                 <div className="team-modal-overlay" onClick={closeMemberModal}>
@@ -39,9 +54,18 @@ export default function About() {
                             )}
                             <div className="team-modal__socials">
                                 {selectedMember.email && (
-                                    <a href={`mailto:${selectedMember.email}`} className="team-modal__social team-modal__social--email" title="Email">
+                                    <button 
+                                        className="team-modal__social team-modal__social--email" 
+                                        title="Copier l'email"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            navigator.clipboard.writeText(selectedMember.email);
+                                            showToast(`Email copié : ${selectedMember.email}`);
+                                        }}
+                                        style={{ cursor: 'pointer', border: 'none', outline: 'none' }}
+                                    >
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                                    </a>
+                                    </button>
                                 )}
                                 {selectedMember.linkedin && (
                                     <a href={selectedMember.linkedin} className="team-modal__social team-modal__social--linkedin" title="LinkedIn" target="_blank" rel="noopener noreferrer">

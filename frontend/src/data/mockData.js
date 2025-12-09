@@ -134,6 +134,17 @@ export const users = [
         github: 'https://github.com/israa642004',
         facebook: 'https://www.facebook.com/israa.ayedi'
     },
+        {
+        id: 11,
+        name: 'Molka Tlili',
+        role: 'Frontend Team',
+        email: 'molkatlili@gmail.com',
+        avatar: molkaImage,
+        bio: 'Membre de l\'équipe Frontend',
+        linkedin: 'https://www.linkedin.com/in/molka-tlili-553195298',
+        github: 'https://github.com/molkatlili',
+        facebook: '#'
+    },
     {
         id: 8,
         name: 'Mohamed Ali Heni',
