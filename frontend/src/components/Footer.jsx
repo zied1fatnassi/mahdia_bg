@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import logoWhite from '../assets/logo_blanc.png';
-import { 
-    FacebookIcon, 
-    LinkedInIcon, 
-    TwitterIcon, 
+import {
+    FacebookIcon,
+    LinkedInIcon,
+    TwitterIcon,
     InstagramIcon,
     LocationIcon,
     EmailIcon,
@@ -18,7 +18,7 @@ export default function Footer() {
                     <div className="footer__brand">
                         <Link to="/" className="footer__logo">
                             <img src={logoWhite} alt="" width="50" height="50" />
-                            
+
                         </Link>
                         <p className="footer__description">
                             Accompagner la transition vers une économie durable à Mahdia à travers l'économie bleue, verte et circulaire.
@@ -69,7 +69,7 @@ export default function Footer() {
                             </li>
                             <li className="footer__contact-item">
                                 <EmailIcon size={16} />
-                                <span>contact@mahdia-bg.tn</span>
+                                <a href="mailto:contact@mahdia-bg.tn">contact@mahdia-bg.tn</a>
                             </li>
                             <li className="footer__contact-item">
                                 <PhoneIcon size={16} />

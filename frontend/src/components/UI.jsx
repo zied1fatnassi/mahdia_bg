@@ -19,6 +19,7 @@ const MonitorIcon = ({ size = 16 }) => (
         <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
         <line x1="8" y1="21" x2="16" y2="21" />
         <line x1="12" y1="17" x2="12" y2="21" />
+<<<<<<< Updated upstream
     </svg>
 );
 
@@ -68,6 +69,8 @@ const LinkedInInsightful = ({ size = 24 }) => (
         <circle cx="10" cy="10" r="0.8" fill="#F5A623" />
         <circle cx="14" cy="10" r="0.8" fill="#F5A623" />
         <path d="M10.5 12C10.5 12 11 13 12 13C13 13 13.5 12 13.5 12" stroke="#F5A623" strokeWidth="0.8" strokeLinecap="round" />
+=======
+>>>>>>> Stashed changes
     </svg>
 );
 
@@ -131,8 +134,13 @@ export function PostCard({ post }) {
     const totalReactions = Object.values(reactions).reduce((a, b) => a + b, 0);
 
     return (
+<<<<<<< Updated upstream
         <Link to={`/article/${post.slug}`} style={{ textDecoration: 'none', color: 'inherit', display: 'block', height: '100%' }}>
             <article className="card" style={{ cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s', height: '100%', display: 'flex', flexDirection: 'column' }}
+=======
+        <Link to={`/article/${post.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+            <article className="card" style={{ cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s' }}
+>>>>>>> Stashed changes
                 onMouseEnter={(e) => {
                     e.currentTarget.style.transform = 'translateY(-4px)';
                     e.currentTarget.style.boxShadow = '0 8px 16px rgba(0,0,0,0.1)';
