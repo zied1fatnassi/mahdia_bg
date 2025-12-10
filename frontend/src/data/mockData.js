@@ -134,7 +134,7 @@ export const users = [
         github: 'https://github.com/israa642004',
         facebook: 'https://www.facebook.com/israa.ayedi'
     },
-        {
+    {
         id: 11,
         name: 'Molka Tlili',
         role: 'Frontend Team',
