@@ -6,7 +6,7 @@
 import alaImage from '../assets/personal photo/Ala Amara.jpg';
 import azizImage from '../assets/personal photo/mohamed aziz jlassi.jpg';
 import ziedImage from '../assets/personal photo/zied fatnassi.jpeg';
-import mokhtarImage from '../assets/personal photo/Mokhtar RouRou.jpeg';
+import mokhtarImage from '../assets/personal photo/Mokhtar RouRou.jpg';
 import ranyaImage from '../assets/personal photo/Ranya Hammami.jpg';
 import IsraImage from '../assets/personal photo/Ayadi Israa.png';
 import daliImage from '../assets/personal photo/Mohamed Ali Elheni.jpg';
@@ -134,7 +134,7 @@ export const users = [
         github: 'https://github.com/israa642004',
         facebook: 'https://www.facebook.com/israa.ayedi'
     },
-        {
+    {
         id: 11,
         name: 'Molka Tlili',
         role: 'Frontend Team',
