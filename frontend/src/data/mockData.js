@@ -6,7 +6,7 @@
 import alaImage from '../assets/personal photo/Ala Amara.jpg';
 import azizImage from '../assets/personal photo/mohamed aziz jlassi.jpg';
 import ziedImage from '../assets/personal photo/zied fatnassi.jpeg';
-import mokhtarImage from '../assets/personal photo/Mokhtar RouRou.jpeg';
+import mokhtarImage from '../assets/personal photo/Mokhtar RouRou.jpg';
 import ranyaImage from '../assets/personal photo/Ranya Hammami.jpg';
 import IsraImage from '../assets/personal photo/Ayadi Israa.png';
 import daliImage from '../assets/personal photo/Mohamed Ali Elheni.jpg';
@@ -163,18 +163,6 @@ export const users = [
         role: 'Frontend Team',
         email: 'ihsenbenbrahim509@gmail.com',
         avatar: ihsenImage,
-        bio: 'Membre de l\'équipe Frontend',
-        linkedin: 'https://www.linkedin.com/in/ihsen-ben-brahim-3a09b429a',
-        github: 'https://github.com/ihsen504',
-        facebook: 'https://www.facebook.com/ihsen.benbrahim.5/'
-    },
-
-    {
-        id: 12,
-        name: 'Molka Tlili',
-        role: 'Frontend Team',
-        email: 'ihsenbenbrahim509@gmail.com',
-        avatar: molkaImage,
         bio: 'Membre de l\'équipe Frontend',
         linkedin: 'https://www.linkedin.com/in/ihsen-ben-brahim-3a09b429a',
         github: 'https://github.com/ihsen504',
