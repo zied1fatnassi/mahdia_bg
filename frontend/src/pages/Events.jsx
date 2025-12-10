@@ -1,31 +1,10 @@
-import { useState, useEffect } from 'react';
-import { eventsService } from '../services';
+import { useState } from 'react';
+import { events as mockEvents } from '../data/mockData';
 import { EventCard } from '../components/UI';
 
 export default function Events() {
     const [currentMonth, setCurrentMonth] = useState(new Date());
-    const [events, setEvents] = useState([]);
-    const [loading, setLoading] = useState(true);
-
-    // Fetch events from API
-    useEffect(() => {
-        const fetchEvents = async () => {
-            try {
-                const response = await eventsService.getAll();
-                console.log('Public events response:', response);
-                if (response?.data?.data) {
-                    setEvents(response.data.data);
-                } else if (response?.data) {
-                    setEvents(Array.isArray(response.data) ? response.data : []);
-                }
-            } catch (err) {
-                console.error('Error fetching events:', err);
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchEvents();
-    }, []);
+    const events = mockEvents;
 
     const eventDates = events.map(e => {
         const date = e.eventData?.startDate;
@@ -67,15 +46,7 @@ export default function Events() {
         return startDate && new Date(startDate) <= new Date();
     });
 
-    if (loading) {
-        return (
-            <section className="section">
-                <div className="container" style={{ textAlign: 'center', padding: '3rem' }}>
-                    <p>Chargement des événements...</p>
-                </div>
-            </section>
-        );
-    }
+
 
     return (
         <section className="section">
