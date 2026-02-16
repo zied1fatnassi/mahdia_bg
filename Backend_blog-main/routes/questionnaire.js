@@ -17,22 +17,26 @@ const { protect, isAnalyst } = require('../middleware/auth');
 // ============================================
 router.get('/', getQuestionnaires);                           // Visitor: GET all active questionnaires
 router.get('/registration', getRegistrationQuestionnaire);    // Visitor: GET registration questionnaire (preview)
-router.get('/:id', getQuestionnaire);                         // Visitor: GET single questionnaire
-
-// ============================================
-// ANALYST ROUTES - Questionnaire management
-// Requires: Full token + role='analyst' or 'superadmin'
-// ============================================
-router.post('/', protect, isAnalyst, createQuestionnaire);     // Analyst: CREATE questionnaire
-router.put('/:id', protect, isAnalyst, updateQuestionnaire);   // Analyst: UPDATE questionnaire
-router.delete('/:id', protect, isAnalyst, deleteQuestionnaire); // Analyst: DELETE questionnaire
 
 // ============================================
 // USER ROUTES - User (authenticated) access
 // Requires: Full token (questionnaireCompleted = true)
 // NOTE: Registration questionnaire is submitted via POST /api/auth/complete-questionnaire
 // ============================================
-router.post('/:id/submit', protect, submitResponse);          // User: Submit response (non-registration only)
 router.get('/user/responses', protect, getMyResponses);       // User: GET current user's responses
+
+// ============================================
+// ANALYST ROUTES - Questionnaire management
+// Requires: Full token + role='analyst' or 'superadmin'
+// ============================================
+router.post('/', protect, isAnalyst, createQuestionnaire);     // Analyst: CREATE questionnaire
+
+// ============================================
+// PARAMETERIZED ROUTES (must come after static routes)
+// ============================================
+router.get('/:id', getQuestionnaire);                         // Visitor: GET single questionnaire
+router.put('/:id', protect, isAnalyst, updateQuestionnaire);   // Analyst: UPDATE questionnaire
+router.delete('/:id', protect, isAnalyst, deleteQuestionnaire); // Analyst: DELETE questionnaire
+router.post('/:id/submit', protect, submitResponse);          // User: Submit response (non-registration only)
 
 module.exports = router;

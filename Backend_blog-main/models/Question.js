@@ -46,6 +46,7 @@ const questionSchema = new mongoose.Schema({
     enum: [
       null,
       'firstName', 'lastName', 'dateOfBirth', 'gender', 'phone', 'bio', 'avatar',
+      'profession', 'sector', 'educationLevel', 'institution',
       'address.street', 'address.city', 'address.state', 'address.country', 'address.zipCode',
       'socialLinks.website', 'socialLinks.twitter', 'socialLinks.linkedin', 'socialLinks.github',
       'preferences.newsletter', 'preferences.notifications'

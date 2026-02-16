@@ -372,7 +372,7 @@ export default function Account() {
                                     <div style={{ textAlign: 'center', padding: '4rem 0', color: 'var(--text-muted)' }}>
                                         <Calendar style={{ width: '48px', height: '48px', marginBottom: '1rem', opacity: '0.5' }} />
                                         <p>Vous n'êtes inscrit à aucun événement pour le moment.</p>
-                                        <button className="btn btn--outline btn--sm" style={{ marginTop: '1rem' }} onClick={() => navigate('/agenda')}>
+                                        <button className="btn btn--outline btn--sm" style={{ marginTop: '1rem' }} onClick={() => navigate('/evenements')}>
                                             Voir l'agenda
                                         </button>
                                     </div>
@@ -439,11 +439,11 @@ export default function Account() {
                                             <div className="grid grid--2" style={{ gap: '1.5rem' }}>
                                                 <div className="form-group">
                                                     <label className="form-label">Mot de passe actuel</label>
-                                                    <input type="password" class="form-input" required />
+                                                    <input type="password" className="form-input" required />
                                                 </div>
                                                 <div className="form-group">
                                                     <label className="form-label">Nouveau mot de passe</label>
-                                                    <input type="password" class="form-input" required minLength="8" />
+                                                    <input type="password" className="form-input" required minLength="8" />
                                                 </div>
                                             </div>
                                             <div style={{ textAlign: 'right', marginTop: '1rem' }}>

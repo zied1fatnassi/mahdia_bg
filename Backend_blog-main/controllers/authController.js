@@ -1,5 +1,6 @@
 const User = require('../models/User');
 const Questionnaire = require('../models/Questionnaire');
+const Question = require('../models/Question');
 const jwt = require('jsonwebtoken');
 
 // Generate JWT token
@@ -313,9 +314,12 @@ exports.completeQuestionnaire = async (req, res) => {
       });
     }
 
-    // Create response
+    // Create or update response (handles retry if previous attempt partially failed)
     const Response = require('../models/Response');
     const PersonalInfo = require('../models/PersonalInfo');
+
+    // Delete any existing response for this user+questionnaire (retry scenario)
+    await Response.deleteMany({ user: userId, questionnaire: questionnaire._id });
 
     const response = await Response.create({
       user: userId,
@@ -326,7 +330,10 @@ exports.completeQuestionnaire = async (req, res) => {
     // Extract PersonalInfo from answers
     const personalInfoData = extractPersonalInfoFromAnswers(questionnaire.questions, answers);
     
-    // Create PersonalInfo
+    // Create or update PersonalInfo (delete old one if exists from partial retry)
+    if (user.personalInfo) {
+      await PersonalInfo.findByIdAndDelete(user.personalInfo);
+    }
     const personalInfo = await PersonalInfo.create(personalInfoData);
 
     // Update response with personalInfo reference
@@ -355,6 +362,7 @@ exports.completeQuestionnaire = async (req, res) => {
       }
     });
   } catch (error) {
+    console.error('completeQuestionnaire error:', error);
     res.status(500).json({
       success: false,
       message: 'Error completing questionnaire',

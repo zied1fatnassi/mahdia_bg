@@ -14,7 +14,7 @@ const personalInfoSchema = new mongoose.Schema({
   },
   gender: {
     type: String,
-    enum: ['male', 'female', 'other', 'prefer_not_to_say']
+    trim: true
   },
   phone: {
     type: String,
@@ -30,6 +30,22 @@ const personalInfoSchema = new mongoose.Schema({
   bio: {
     type: String,
     maxlength: 500
+  },
+  profession: {
+    type: String,
+    trim: true
+  },
+  sector: {
+    type: String,
+    trim: true
+  },
+  educationLevel: {
+    type: String,
+    trim: true
+  },
+  institution: {
+    type: String,
+    trim: true
   },
   avatar: {
     type: String // URL to avatar image

@@ -278,7 +278,7 @@ exports.updateEvent = async (req, res) => {
     }
 
     // Check ownership
-    if (post.author.toString() !== req.user.id && req.user.role !== 'admin') {
+    if (post.author.toString() !== req.user.id && !['superadmin', 'moderator'].includes(req.user.role)) {
       return res.status(403).json({
         success: false,
         message: 'You are not authorized to update this event'
@@ -359,7 +359,7 @@ exports.deleteEvent = async (req, res) => {
     }
 
     // Check ownership
-    if (post.author.toString() !== req.user.id && req.user.role !== 'admin') {
+    if (post.author.toString() !== req.user.id && !['superadmin', 'moderator'].includes(req.user.role)) {
       return res.status(403).json({
         success: false,
         message: 'You are not authorized to delete this event'
@@ -554,7 +554,7 @@ exports.getEventAttendees = async (req, res) => {
     }
 
     // Check ownership
-    if (post.author.toString() !== req.user.id && req.user.role !== 'admin') {
+    if (post.author.toString() !== req.user.id && !['superadmin', 'moderator'].includes(req.user.role)) {
       return res.status(403).json({
         success: false,
         message: 'You are not authorized to view attendees'

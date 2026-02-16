@@ -20,7 +20,6 @@ router.get('/', getAllArticles);                    // Visitor: GET all publishe
 router.get('/featured', getFeaturedArticles);       // Visitor: GET featured/popular articles
 router.get('/tags', getAllTags);                    // Visitor: GET all tags with count
 router.get('/tag/:tag', getArticlesByTag);          // Visitor: GET articles by tag
-router.get('/:idOrSlug', getArticleById);           // Visitor: GET single article by ID or slug
 
 // ============================================
 // PRIVATE ROUTES - User (authenticated) access
@@ -28,6 +27,11 @@ router.get('/:idOrSlug', getArticleById);           // Visitor: GET single artic
 // ============================================
 router.get('/user/my-articles', protect, getMyArticles);  // User: GET current user's articles
 router.post('/', protect, createArticle);                 // User: CREATE article
+
+// ============================================
+// PARAMETERIZED ROUTES (must come after static routes)
+// ============================================
+router.get('/:idOrSlug', getArticleById);           // Visitor: GET single article by ID or slug
 router.put('/:id', protect, updateArticle);               // User: UPDATE article (owner only)
 router.delete('/:id', protect, deleteArticle);            // User: DELETE article (owner only)
 

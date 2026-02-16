@@ -19,10 +19,10 @@ const { protect, authorize } = require('../middleware/auth');
  */
 
 // Authenticated User routes - Requires full token (questionnaire completed)
-router.get('/', protect, authorize('admin'), getUsers);
+router.get('/', protect, authorize('superadmin', 'moderator'), getUsers);
+router.put('/profile/update', protect, updateProfile);
 router.get('/:id', protect, getUser);
 router.put('/:id', protect, updateUser);
-router.delete('/:id', protect, authorize('admin'), deleteUser);
-router.put('/profile/update', protect, updateProfile);
+router.delete('/:id', protect, authorize('superadmin'), deleteUser);
 
 module.exports = router;

@@ -20,8 +20,6 @@ const { protect } = require('../middleware/auth');
 // PUBLIC ROUTES - Visitor (unauthenticated) access
 // ============================================
 router.get('/', getAllPosts);                          // Visitor: GET all published posts
-router.get('/:idOrSlug', getPostById);                 // Visitor: GET single post by ID or slug
-router.get('/:id/comments', getPostComments);          // Visitor: GET post comments (read only)
 
 // ============================================
 // PRIVATE ROUTES - User (authenticated) access
@@ -32,6 +30,12 @@ router.get('/user/my-posts', protect, getMyPosts);     // User: GET current user
 // Create posts
 router.post('/article', protect, createArticlePost);   // User: CREATE article post
 router.post('/event', protect, createEventPost);       // User: CREATE event post
+
+// ============================================
+// PARAMETERIZED ROUTES (must come after static routes)
+// ============================================
+router.get('/:idOrSlug', getPostById);                 // Visitor: GET single post by ID or slug
+router.get('/:id/comments', getPostComments);          // Visitor: GET post comments (read only)
 
 // Update & Delete
 router.put('/:id', protect, updatePost);               // User: UPDATE post (owner only)

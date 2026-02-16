@@ -1,8 +1,399 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Toast } from '../components/UI';
-import { CheckCircleIcon } from '../components/Icons';
 import { authService, questionnaireService } from '../services';
+
+/* ── LinkedIn-style interactive questionnaire ── */
+
+const CATEGORY_EMOJIS = {
+    personal: '👤', profession: '💼', education: '🎓', location: '📍',
+    contact: '📞', discovery: '🔍', interests: '💡', entrepreneurship: '🚀',
+    preferences: '⚙️', general: '📝',
+};
+
+const Q_STYLES = `
+.q-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);animation:q-fadeIn .3s}
+.q-modal{background:var(--bg-surface,#fff);border-radius:20px;width:95%;max-width:520px;max-height:90vh;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;animation:q-slideUp .4s cubic-bezier(.16,1,.3,1)}
+.q-header{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border-color,#e5e7eb);display:flex;align-items:center;gap:.75rem}
+.q-header-emoji{font-size:1.5rem}
+.q-header-text h3{margin:0;font-size:1rem;font-weight:600}
+.q-header-text p{margin:.15rem 0 0;font-size:.78rem;opacity:.55}
+.q-progress{padding:0 1.5rem;padding-top:1rem}
+.q-progress-bar{height:4px;border-radius:2px;background:var(--border-color,#e5e7eb);overflow:hidden}
+.q-progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,#2563eb,#10b981);transition:width .5s cubic-bezier(.16,1,.3,1)}
+.q-progress-label{display:flex;justify-content:space-between;font-size:.72rem;opacity:.5;margin-top:.35rem}
+.q-body{padding:1.5rem;overflow-y:auto;flex:1}
+.q-question{animation:q-cardIn .35s cubic-bezier(.16,1,.3,1)}
+.q-question-label{font-size:1.05rem;font-weight:600;margin-bottom:1.25rem;line-height:1.4}
+.q-question-label span{color:#ef4444}
+.q-skip{font-size:.75rem;opacity:.45;margin-top:.25rem;font-weight:400}
+.q-opt{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border-radius:12px;border:2px solid var(--border-color,#e5e7eb);cursor:pointer;transition:all .2s;margin-bottom:.5rem;user-select:none}
+.q-opt:hover{border-color:#2563eb;background:rgba(37,99,235,.04)}
+.q-opt.selected{border-color:#2563eb;background:rgba(37,99,235,.08);transform:scale(1.01)}
+.q-opt input{display:none}
+.q-opt-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--border-color,#ccc);transition:all .2s;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.q-opt.selected .q-opt-dot{border-color:#2563eb;background:#2563eb}
+.q-opt.selected .q-opt-dot::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
+.q-opt-check{width:20px;height:20px;border-radius:6px;border:2px solid var(--border-color,#ccc);transition:all .2s;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.7rem}
+.q-opt.selected .q-opt-check{border-color:#2563eb;background:#2563eb;color:#fff}
+.q-opt-label{font-size:.92rem}
+.q-input{width:100%;padding:.85rem 1rem;border:2px solid var(--border-color,#e5e7eb);border-radius:12px;font-size:1rem;outline:none;transition:border-color .2s;background:transparent;color:inherit;font-family:inherit}
+.q-input:focus{border-color:#2563eb}
+.q-bool-row{display:flex;gap:.75rem}
+.q-bool{flex:1;padding:1rem;text-align:center;border-radius:12px;border:2px solid var(--border-color,#e5e7eb);cursor:pointer;transition:all .2s;font-size:1.1rem;user-select:none}
+.q-bool:hover{border-color:#2563eb}
+.q-bool.selected{border-color:#2563eb;background:rgba(37,99,235,.08);transform:scale(1.03)}
+.q-footer{padding:1rem 1.5rem;border-top:1px solid var(--border-color,#e5e7eb);display:flex;gap:.75rem;align-items:center}
+.q-footer .q-dots{display:flex;gap:4px;flex:1}
+.q-dot{width:6px;height:6px;border-radius:3px;background:var(--border-color,#d1d5db);transition:all .3s}
+.q-dot.active{width:18px;background:#2563eb}
+.q-dot.done{background:#10b981}
+.q-btn{padding:.65rem 1.5rem;border-radius:12px;font-size:.88rem;font-weight:600;border:none;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.4rem}
+.q-btn-next{background:#2563eb;color:#fff}
+.q-btn-next:hover{background:#1d4ed8;transform:translateY(-1px)}
+.q-btn-next:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.q-btn-back{background:transparent;color:inherit;opacity:.6}
+.q-btn-back:hover{opacity:1}
+.q-btn-skip{background:transparent;color:inherit;opacity:.4;font-size:.8rem;margin-left:auto}
+.q-btn-skip:hover{opacity:.7}
+.q-done{text-align:center;padding:2rem 1rem;animation:q-cardIn .5s}
+.q-done-emoji{font-size:3rem;margin-bottom:1rem}
+.q-done h3{font-size:1.3rem;margin-bottom:.5rem}
+.q-done p{opacity:.6;font-size:.9rem}
+@keyframes q-fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes q-slideUp{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes q-cardIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+`;
+
+function InteractiveQuestionnaire({ questions, onComplete, onSkipAll, loading, error: externalError }) {
+    const [currentIdx, setCurrentIdx] = useState(0);
+    const [answers, setAnswers] = useState({});
+    const answersRef = useRef({});
+    const [animDir, setAnimDir] = useState('next');
+    const [done, setDone] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
+    const inputRef = useRef(null);
+
+    const allQuestions = questions || [];
+    const total = allQuestions.length;
+    const question = allQuestions[currentIdx];
+    const qId = question?._id || question?.id;
+
+    // Keep ref in sync with state so goNext always has latest answers
+    useEffect(() => {
+        answersRef.current = answers;
+    }, [answers]);
+
+    useEffect(() => {
+        if (question?.type === 'text' || question?.type === 'date') {
+            setTimeout(() => inputRef.current?.focus(), 350);
+        }
+    }, [currentIdx, question?.type]);
+
+    // If parent reports an error, reset done state so user can retry
+    useEffect(() => {
+        if (externalError) {
+            setDone(false);
+            setSubmitting(false);
+        }
+    }, [externalError]);
+
+    const updateAnswer = (questionId, value) => {
+        setAnswers(prev => {
+            const updated = { ...prev, [questionId]: value };
+            answersRef.current = updated;
+            return updated;
+        });
+    };
+
+    const handleAnswer = (value) => {
+        updateAnswer(qId, value);
+        // Auto-advance for single_choice and boolean after a short delay
+        if (question.type === 'single_choice' || question.type === 'boolean') {
+            setTimeout(() => goNext(value), 350);
+        }
+    };
+
+    const toggleMulti = (option) => {
+        const current = answers[qId] || [];
+        const updated = current.includes(option)
+            ? current.filter(v => v !== option)
+            : [...current, option];
+        updateAnswer(qId, updated);
+    };
+
+    const isValid = (overrideVal) => {
+        const val = overrideVal !== undefined ? overrideVal : answersRef.current[qId];
+        if (!question?.isRequired) return true;
+        if (val === undefined || val === null || val === '') return false;
+        if (Array.isArray(val) && val.length === 0) return false;
+        return true;
+    };
+
+    const goNext = (overrideVal) => {
+        if (!isValid(overrideVal)) return;
+        if (currentIdx < total - 1) {
+            setAnimDir('next');
+            setCurrentIdx(prev => prev + 1);
+        } else {
+            setDone(true);
+            setSubmitting(true);
+            // Use ref to always get the LATEST answers (avoids stale closure)
+            const finalAnswers = { ...answersRef.current };
+            if (overrideVal !== undefined) finalAnswers[qId] = overrideVal;
+            const answersArray = Object.entries(finalAnswers)
+                .filter(([, value]) => value !== undefined && value !== null && value !== '')
+                .map(([questionId, value]) => ({
+                    question: questionId, value
+                }));
+            onComplete(answersArray);
+        }
+    };
+
+    const goBack = () => {
+        if (currentIdx > 0) {
+            setAnimDir('back');
+            setCurrentIdx(prev => prev - 1);
+        }
+    };
+
+    const skipQuestion = () => {
+        if (!question.isRequired && currentIdx < total - 1) {
+            setAnimDir('next');
+            setCurrentIdx(prev => prev + 1);
+        }
+    };
+
+    const handleKeyDown = (e) => {
+        if (e.key === 'Enter' && (question.type === 'text' || question.type === 'date')) {
+            e.preventDefault();
+            goNext();
+        }
+    };
+
+    const handleRetry = () => {
+        // Resubmit using current answers
+        setSubmitting(true);
+        const answersArray = Object.entries(answersRef.current)
+            .filter(([, value]) => value !== undefined && value !== null && value !== '')
+            .map(([questionId, value]) => ({
+                question: questionId, value
+            }));
+        onComplete(answersArray);
+    };
+
+    if (done) {
+        return (
+            <div className="q-overlay">
+                <style>{Q_STYLES}</style>
+                <div className="q-modal">
+                    <div className="q-body">
+                        <div className="q-done">
+                            {externalError ? (
+                                <>
+                                    <div className="q-done-emoji">⚠️</div>
+                                    <h3>Erreur</h3>
+                                    <p style={{ marginBottom: '1rem' }}>{externalError}</p>
+                                    <button className="q-btn q-btn-next" onClick={handleRetry} disabled={submitting} style={{ margin: '0 auto' }}>
+                                        {submitting ? 'Envoi...' : '🔄 Réessayer'}
+                                    </button>
+                                </>
+                            ) : (
+                                <>
+                                    <div className="q-done-emoji">🎉</div>
+                                    <h3>{loading || submitting ? 'Envoi en cours...' : 'Merci !'}</h3>
+                                    <p>{loading || submitting ? 'Veuillez patienter...' : 'Votre profil est en cours de traitement'}</p>
+                                </>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    if (!question) return null;
+
+    const progress = ((currentIdx) / total) * 100;
+    const catEmoji = CATEGORY_EMOJIS[question.category] || '📝';
+
+    const renderInput = () => {
+        switch (question.type) {
+            case 'text':
+                return (
+                    <input
+                        ref={inputRef}
+                        type="text"
+                        className="q-input"
+                        value={answers[qId] || ''}
+                        onChange={(e) => updateAnswer(qId, e.target.value)}
+                        onKeyDown={handleKeyDown}
+                        placeholder="Tapez votre réponse..."
+                        autoFocus
+                    />
+                );
+            case 'date':
+                return (
+                    <input
+                        ref={inputRef}
+                        type="date"
+                        className="q-input"
+                        value={answers[qId] || ''}
+                        onChange={(e) => updateAnswer(qId, e.target.value)}
+                        onKeyDown={handleKeyDown}
+                    />
+                );
+            case 'single_choice':
+                return (
+                    <div>
+                        {question.options?.map((option, idx) => (
+                            <div
+                                key={idx}
+                                className={`q-opt ${answers[qId] === option ? 'selected' : ''}`}
+                                onClick={() => handleAnswer(option)}
+                            >
+                                <div className="q-opt-dot" />
+                                <span className="q-opt-label">{option}</span>
+                            </div>
+                        ))}
+                    </div>
+                );
+            case 'multiple_choice':
+                return (
+                    <div>
+                        {question.options?.map((option, idx) => (
+                            <div
+                                key={idx}
+                                className={`q-opt ${(answers[qId] || []).includes(option) ? 'selected' : ''}`}
+                                onClick={() => toggleMulti(option)}
+                            >
+                                <div className="q-opt-check">{(answers[qId] || []).includes(option) ? '✓' : ''}</div>
+                                <span className="q-opt-label">{option}</span>
+                            </div>
+                        ))}
+                        <p style={{ fontSize: '.75rem', opacity: .5, marginTop: '.5rem' }}>Sélectionnez une ou plusieurs options</p>
+                    </div>
+                );
+            case 'boolean':
+                return (
+                    <div className="q-bool-row">
+                        <div
+                            className={`q-bool ${answers[qId] === 'true' ? 'selected' : ''}`}
+                            onClick={() => handleAnswer('true')}
+                        >
+                            ✅ Oui
+                        </div>
+                        <div
+                            className={`q-bool ${answers[qId] === 'false' ? 'selected' : ''}`}
+                            onClick={() => handleAnswer('false')}
+                        >
+                            ❌ Non
+                        </div>
+                    </div>
+                );
+            case 'rating':
+                return (
+                    <div style={{ display: 'flex', gap: '.5rem', justifyContent: 'center' }}>
+                        {[1, 2, 3, 4, 5].map((num) => (
+                            <div
+                                key={num}
+                                className={`q-bool ${answers[qId] === String(num) ? 'selected' : ''}`}
+                                style={{ width: 56, padding: '.75rem 0' }}
+                                onClick={() => handleAnswer(String(num))}
+                            >
+                                {num}
+                            </div>
+                        ))}
+                    </div>
+                );
+            default:
+                return (
+                    <input
+                        ref={inputRef}
+                        type="text"
+                        className="q-input"
+                        value={answers[qId] || ''}
+                        onChange={(e) => updateAnswer(qId, e.target.value)}
+                        onKeyDown={handleKeyDown}
+                        placeholder="Tapez votre réponse..."
+                    />
+                );
+        }
+    };
+
+    return (
+        <div className="q-overlay">
+            <style>{Q_STYLES}</style>
+            <div className="q-modal">
+                {/* Header */}
+                <div className="q-header">
+                    <span className="q-header-emoji">{catEmoji}</span>
+                    <div className="q-header-text">
+                        <h3>Complétez votre profil</h3>
+                        <p>Question {currentIdx + 1} sur {total}</p>
+                    </div>
+                    {onSkipAll && (
+                        <button className="q-btn q-btn-skip" onClick={onSkipAll} style={{ marginLeft: 'auto' }}>
+                            Passer tout ✕
+                        </button>
+                    )}
+                </div>
+
+                {/* Progress */}
+                <div className="q-progress">
+                    <div className="q-progress-bar">
+                        <div className="q-progress-fill" style={{ width: `${progress}%` }} />
+                    </div>
+                    <div className="q-progress-label">
+                        <span>{Math.round(progress)}% complété</span>
+                        <span>{total - currentIdx} restantes</span>
+                    </div>
+                </div>
+
+                {/* Question */}
+                <div className="q-body" key={currentIdx}>
+                    <div className="q-question" style={{ animation: `q-cardIn .35s cubic-bezier(.16,1,.3,1)` }}>
+                        <div className="q-question-label">
+                            {question.text}
+                            {question.isRequired && <span> *</span>}
+                            {!question.isRequired && <div className="q-skip">Optionnel — vous pouvez passer</div>}
+                        </div>
+                        {renderInput()}
+                    </div>
+                </div>
+
+                {/* Footer with dots + navigation */}
+                <div className="q-footer">
+                    {currentIdx > 0 ? (
+                        <button className="q-btn q-btn-back" onClick={goBack}>← Retour</button>
+                    ) : <div />}
+
+                    <div className="q-dots">
+                        {allQuestions.map((_, i) => (
+                            <div key={i} className={`q-dot ${i === currentIdx ? 'active' : ''} ${i < currentIdx || answers[allQuestions[i]?._id || allQuestions[i]?.id] !== undefined ? 'done' : ''}`} />
+                        ))}
+                    </div>
+
+                    {!question.isRequired && question.type !== 'single_choice' && question.type !== 'boolean' && (
+                        <button className="q-btn q-btn-skip" onClick={skipQuestion}>Passer</button>
+                    )}
+
+                    {(question.type === 'text' || question.type === 'date' || question.type === 'multiple_choice' || question.type === 'rating') && (
+                        <button
+                            className="q-btn q-btn-next"
+                            onClick={() => goNext()}
+                            disabled={!isValid()}
+                        >
+                            {currentIdx === total - 1 ? 'Terminer ✓' : 'Suivant →'}
+                        </button>
+                    )}
+                </div>
+            </div>
+        </div>
+    );
+}
+
+/* ── Main Auth page ── */
 
 export default function Auth() {
     const [activeTab, setActiveTab] = useState('login');
@@ -11,9 +402,8 @@ export default function Auth() {
     const navigate = useNavigate();
 
     // Multi-step registration
-    const [registrationStep, setRegistrationStep] = useState(1); // 1 = credentials, 2 = questionnaire
+    const [registrationStep, setRegistrationStep] = useState(1);
     const [questionnaire, setQuestionnaire] = useState(null);
-    const [questionnaireAnswers, setQuestionnaireAnswers] = useState({});
     const [registrationData, setRegistrationData] = useState(null);
 
     // Fetch questionnaire on mount
@@ -46,7 +436,6 @@ export default function Auth() {
 
             if (response.success) {
                 if (response.requires2FA) {
-                    // Redirect to 2FA verification
                     setToast({ show: true, message: 'Code 2FA requis', type: 'info' });
                     setTimeout(() => {
                         navigate(`/auth/2fa?email=${encodeURIComponent(response.email)}`);
@@ -54,20 +443,15 @@ export default function Auth() {
                 } else if (response.requiresQuestionnaire || response.data?.tempToken) {
                     setToast({ show: true, message: 'Veuillez compléter le questionnaire', type: 'info' });
                     setTimeout(() => {
-                        navigate('/questionnaire');
+                        navigate('/auth/complete-profile');
                     }, 1000);
                 } else {
-                    // Check if user is admin/superadmin
                     const userRole = response.data?.role || response.data?.user?.role;
                     const isAdmin = userRole === 'superadmin' || userRole === 'admin' || userRole === 'analyst' || userRole === 'moderator';
 
                     setToast({ show: true, message: 'Connexion réussie !', type: 'success' });
                     setTimeout(() => {
-                        if (isAdmin) {
-                            navigate('/admin');
-                        } else {
-                            navigate('/compte');
-                        }
+                        navigate(isAdmin ? '/admin' : '/compte');
                         window.location.reload();
                     }, 1000);
                 }
@@ -80,13 +464,11 @@ export default function Auth() {
         }
     };
 
-    // Step 1: Handle credentials submission
     const handleCredentialsSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
 
         const formData = new FormData(e.target);
-
         if (formData.get('password') !== formData.get('confirmPassword')) {
             setToast({ show: true, message: 'Les mots de passe ne correspondent pas', type: 'error' });
             setTimeout(() => setToast({ show: false, message: '', type: 'success' }), 3000);
@@ -106,16 +488,18 @@ export default function Auth() {
             if (response.success) {
                 setRegistrationData(response);
 
-                // Instead of questionnaire logic, redirect to complete profile
-                setToast({ show: true, message: 'Compte créé ! Veuillez compléter votre profil', type: 'success' });
-                setTimeout(() => {
-                    // Pre-login the user or ensure token is stored so they can access the protected route
-                    // Assuming response.data contains the user/token similar to login
-                    if (response.data) {
-                        localStorage.setItem('mbg_user', JSON.stringify(response.data));
-                    }
-                    navigate('/auth/complete-profile');
-                }, 1000);
+                if (response.requiresQuestionnaire && response.questionnaire) {
+                    setQuestionnaire(response.questionnaire);
+                    setRegistrationStep(2);
+                    setToast({ show: true, message: 'Compte créé !', type: 'success' });
+                    setTimeout(() => setToast({ show: false, message: '', type: 'success' }), 2000);
+                } else {
+                    setToast({ show: true, message: 'Inscription réussie !', type: 'success' });
+                    setTimeout(() => {
+                        navigate('/compte');
+                        window.location.reload();
+                    }, 1000);
+                }
             }
         } catch (error) {
             setToast({ show: true, message: error.message || 'Erreur lors de la création du compte', type: 'error' });
@@ -125,178 +509,33 @@ export default function Auth() {
         }
     };
 
-    // Step 2: Handle questionnaire submission
-    const handleQuestionnaireSubmit = async (e) => {
-        e.preventDefault();
+    const [questionnaireError, setQuestionnaireError] = useState(null);
+
+    const handleQuestionnaireComplete = async (answersArray) => {
         setLoading(true);
-
-        // Convert answers object to array format expected by backend
-        // Backend expects { question: questionId, answer: value }
-        const answers = Object.entries(questionnaireAnswers).map(([questionId, answer]) => ({
-            question: questionId,
-            answer
-        }));
-
+        setQuestionnaireError(null);
         try {
-            const response = await authService.completeQuestionnaire(answers);
-
+            const response = await authService.completeQuestionnaire(answersArray);
             if (response.success) {
-                setToast({ show: true, message: 'Inscription terminée avec succès !', type: 'success' });
+                setToast({ show: true, message: 'Bienvenue ! 🎉', type: 'success' });
                 setTimeout(() => {
                     navigate('/compte');
                     window.location.reload();
-                }, 1000);
+                }, 1500);
             }
         } catch (error) {
-            setToast({ show: true, message: error.message || 'Erreur lors de la soumission', type: 'error' });
-            setTimeout(() => setToast({ show: false, message: '', type: 'success' }), 3000);
+            const errMsg = error.message || 'Erreur lors de la soumission';
+            setQuestionnaireError(errMsg);
+            setToast({ show: true, message: errMsg, type: 'error' });
+            setTimeout(() => setToast({ show: false, message: '', type: 'success' }), 4000);
         } finally {
             setLoading(false);
         }
     };
 
-    // Handle answer change
-    const handleAnswerChange = (questionId, value) => {
-        setQuestionnaireAnswers(prev => ({
-            ...prev,
-            [questionId]: value
-        }));
-    };
-
-    // Render question based on type
-    const renderQuestion = (question) => {
-        const questionId = question._id || question.id;
-
-        switch (question.type) {
-            case 'text':
-                return (
-                    <input
-                        type="text"
-                        className="form-input"
-                        value={questionnaireAnswers[questionId] || ''}
-                        onChange={(e) => handleAnswerChange(questionId, e.target.value)}
-                        required={question.isRequired}
-                    />
-                );
-
-            case 'single_choice':
-                return (
-                    <div className="form-radio-group">
-                        {question.options?.map((option, idx) => (
-                            <label key={idx} className="form-radio">
-                                <input
-                                    type="radio"
-                                    name={questionId}
-                                    value={option}
-                                    checked={questionnaireAnswers[questionId] === option}
-                                    onChange={(e) => handleAnswerChange(questionId, e.target.value)}
-                                    required={question.isRequired}
-                                />
-                                <span>{option}</span>
-                            </label>
-                        ))}
-                    </div>
-                );
-
-            case 'multiple_choice':
-                return (
-                    <div className="form-checkbox-group">
-                        {question.options?.map((option, idx) => (
-                            <label key={idx} className="form-checkbox">
-                                <input
-                                    type="checkbox"
-                                    value={option}
-                                    checked={(questionnaireAnswers[questionId] || []).includes(option)}
-                                    onChange={(e) => {
-                                        const current = questionnaireAnswers[questionId] || [];
-                                        if (e.target.checked) {
-                                            handleAnswerChange(questionId, [...current, option]);
-                                        } else {
-                                            handleAnswerChange(questionId, current.filter(v => v !== option));
-                                        }
-                                    }}
-                                />
-                                <span>{option}</span>
-                            </label>
-                        ))}
-                    </div>
-                );
-
-            case 'boolean':
-                return (
-                    <div className="form-radio-group">
-                        <label className="form-radio">
-                            <input
-                                type="radio"
-                                name={questionId}
-                                value="true"
-                                checked={questionnaireAnswers[questionId] === 'true'}
-                                onChange={(e) => handleAnswerChange(questionId, e.target.value)}
-                                required={question.isRequired}
-                            />
-                            <span>Oui</span>
-                        </label>
-                        <label className="form-radio">
-                            <input
-                                type="radio"
-                                name={questionId}
-                                value="false"
-                                checked={questionnaireAnswers[questionId] === 'false'}
-                                onChange={(e) => handleAnswerChange(questionId, e.target.value)}
-                            />
-                            <span>Non</span>
-                        </label>
-                    </div>
-                );
-
-            case 'date':
-                return (
-                    <input
-                        type="date"
-                        className="form-input"
-                        value={questionnaireAnswers[questionId] || ''}
-                        onChange={(e) => handleAnswerChange(questionId, e.target.value)}
-                        required={question.isRequired}
-                    />
-                );
-
-            case 'rating':
-                return (
-                    <div className="form-rating">
-                        {[1, 2, 3, 4, 5].map((num) => (
-                            <label key={num} className="form-rating-option">
-                                <input
-                                    type="radio"
-                                    name={questionId}
-                                    value={num}
-                                    checked={questionnaireAnswers[questionId] === String(num)}
-                                    onChange={(e) => handleAnswerChange(questionId, e.target.value)}
-                                    required={question.isRequired}
-                                />
-                                <span>{num}</span>
-                            </label>
-                        ))}
-                    </div>
-                );
-
-            default:
-                return (
-                    <input
-                        type="text"
-                        className="form-input"
-                        value={questionnaireAnswers[questionId] || ''}
-                        onChange={(e) => handleAnswerChange(questionId, e.target.value)}
-                        required={question.isRequired}
-                    />
-                );
-        }
-    };
-
-    // Reset to step 1 when switching tabs
     const handleTabChange = (tab) => {
         setActiveTab(tab);
         setRegistrationStep(1);
-        setQuestionnaireAnswers({});
     };
 
     return (
@@ -329,10 +568,9 @@ export default function Auth() {
                 {activeTab === 'login' && (
                     <div className="card">
                         <div className="card__content">
-                            {/* OAuth Buttons */}
                             <div style={{ marginBottom: '1.5rem' }}>
                                 <a
-                                    href="http://localhost:5000/api/auth/google"
+                                    href={`${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/auth/google`}
                                     className="btn btn--block btn--oauth"
                                 >
                                     <svg width="18" height="18" viewBox="0 0 18 18">
@@ -344,7 +582,7 @@ export default function Auth() {
                                     Continuer avec Google
                                 </a>
                                 <a
-                                    href="http://localhost:5000/api/auth/microsoft"
+                                    href={`${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/auth/microsoft`}
                                     className="btn btn--block btn--oauth"
                                 >
                                     <svg width="18" height="18" viewBox="0 0 23 23">
@@ -357,7 +595,6 @@ export default function Auth() {
                                 </a>
                             </div>
 
-                            {/* Divider */}
                             <div className="auth-divider">
                                 <span className="auth-divider__text">OU</span>
                             </div>
@@ -415,63 +652,17 @@ export default function Auth() {
                         </div>
                     </div>
                 )}
-
-                {/* Register Form - Step 2: Questionnaire */}
-                {activeTab === 'register' && registrationStep === 2 && questionnaire && (
-                    <div className="card">
-                        <div className="card__content">
-                            <form onSubmit={handleQuestionnaireSubmit}>
-                                <div style={{ marginBottom: '1.5rem', textAlign: 'center' }}>
-                                    <h3 className="card__title">{questionnaire.title || 'Complétez votre profil'}</h3>
-                                    {questionnaire.description && (
-                                        <p className="card__excerpt">{questionnaire.description}</p>
-                                    )}
-                                </div>
-
-                                {/* Progress indicator */}
-                                <div className="steps-indicator">
-                                    <div className="step-circle step-circle--completed">
-                                        <CheckCircleIcon size={18} />
-                                    </div>
-                                    <div className="step-line step-line--completed"></div>
-                                    <div className="step-circle step-circle--active">
-                                        2
-                                    </div>
-                                </div>
-
-                                {(questionnaire.questions || []).map((question, index) => (
-                                    <div className="form-group" key={question._id || question.id || index}>
-                                        <label className="form-label">
-                                            {question.text}
-                                            {question.isRequired && <span style={{ color: '#ef4444' }}> *</span>}
-                                        </label>
-                                        {renderQuestion(question)}
-                                    </div>
-                                ))}
-
-                                <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem' }}>
-                                    <button
-                                        type="button"
-                                        className="btn btn--ghost"
-                                        onClick={() => setRegistrationStep(1)}
-                                        style={{ flex: 1 }}
-                                    >
-                                        Retour
-                                    </button>
-                                    <button
-                                        type="submit"
-                                        className="btn btn--primary"
-                                        disabled={loading}
-                                        style={{ flex: 2 }}
-                                    >
-                                        {loading ? 'Envoi...' : 'Terminer l\'inscription'}
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                )}
             </div>
+
+            {/* Interactive questionnaire modal overlay (LinkedIn-style) */}
+            {registrationStep === 2 && questionnaire?.questions?.length > 0 && (
+                <InteractiveQuestionnaire
+                    questions={questionnaire.questions}
+                    onComplete={handleQuestionnaireComplete}
+                    loading={loading}
+                    error={questionnaireError}
+                />
+            )}
 
             <Toast message={toast.message} show={toast.show} type={toast.type} />
         </section>

@@ -106,7 +106,7 @@ const Chatbot = () => {
       const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
         headers: {
-          'Authorization': 'Bearer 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',
+          'Authorization': `Bearer ${import.meta.env.VITE_OPENROUTER_API_KEY || ''}`,
           'Content-Type': 'application/json',
           'HTTP-Referer': window.location.href,
           'X-Title': 'Mahdia Blue Green Chatbot'

@@ -64,6 +64,13 @@ export default function Admin() {
             } else {
                 try {
                     const userData = JSON.parse(user);
+                    const userObj = userData.user || userData;
+                    const allowedRoles = ['superadmin', 'moderator', 'analyst'];
+                    if (!allowedRoles.includes(userObj.role)) {
+                        console.log('User role not authorized for admin:', userObj.role);
+                        navigate('/', { replace: true });
+                        return;
+                    }
                     console.log('User authenticated:', userData);
                     setIsAuthenticated(true);
                 } catch (err) {

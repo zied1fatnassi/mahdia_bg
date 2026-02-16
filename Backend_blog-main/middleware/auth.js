@@ -82,16 +82,19 @@ exports.protectTemp = async (req, res, next) => {
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     
-    // Store temp flag in request
-    req.user = await User.findById(decoded.id);
-    req.user.temp = decoded.temp || false;
+    // Get user from token
+    const user = await User.findById(decoded.id);
 
-    if (!req.user) {
+    if (!user) {
       return res.status(401).json({
         success: false,
         message: 'User not found'
       });
     }
+
+    // Store temp flag in request
+    req.user = user;
+    req.user.temp = decoded.temp || false;
 
     next();
   } catch (error) {

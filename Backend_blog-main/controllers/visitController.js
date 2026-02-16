@@ -20,7 +20,7 @@ exports.trackVisit = async (req, res) => {
         const { page, visitorId, referrer } = req.body;
 
         // Get IP from request (may be behind proxy)
-        const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
+        const ip = req.headers['x-forwarded-for'] || req.socket?.remoteAddress || req.ip;
 
         const visit = await Visit.create({
             visitorId: visitorId || generateVisitorId(),

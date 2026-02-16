@@ -71,7 +71,7 @@ exports.getUser = async (req, res) => {
 exports.updateUser = async (req, res) => {
   try {
     // Users can only update their own profile (unless admin)
-    if (req.params.id !== req.user.id && req.user.role !== 'admin') {
+    if (req.params.id !== req.user.id && !['superadmin', 'moderator'].includes(req.user.role)) {
       return res.status(403).json({
         success: false,
         message: 'Not authorized to update this user'

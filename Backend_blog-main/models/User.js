@@ -53,6 +53,10 @@ const userSchema = new mongoose.Schema({
   profilePicture: {
     type: String // URL to profile picture
   },
+  isVerified: {
+    type: Boolean,
+    default: false
+  },
   // 2FA fields
   twoFactorEnabled: {
     type: Boolean,

@@ -58,9 +58,74 @@ const seedRegistrationQuestionnaire = async () => {
         personalInfoField: 'gender'
       },
       {
+        text: 'Quel est votre statut professionnel ?',
+        type: 'single_choice',
+        options: [
+          'Étudiant(e)',
+          'Enseignant(e) / Professeur',
+          'Chercheur(euse)',
+          'Entrepreneur(euse) / CEO',
+          'Employé(e) / Salarié(e)',
+          'Fonctionnaire',
+          'Freelance / Indépendant',
+          'Sans emploi / En recherche',
+          'Retraité(e)',
+          'Autre'
+        ],
+        order: 5,
+        isRequired: true,
+        category: 'profession',
+        personalInfoField: 'profession'
+      },
+      {
+        text: 'Dans quel secteur travaillez-vous ou étudiez-vous ?',
+        type: 'single_choice',
+        options: [
+          'Environnement / Écologie',
+          'Agriculture / Pêche',
+          'Tourisme / Hôtellerie',
+          'Informatique / Technologie',
+          'Commerce / Marketing',
+          'Santé / Médecine',
+          'Éducation / Formation',
+          'Ingénierie',
+          'Arts / Culture',
+          'Droit / Administration',
+          'Autre'
+        ],
+        order: 6,
+        isRequired: true,
+        category: 'profession',
+        personalInfoField: 'sector'
+      },
+      {
+        text: 'Quel est votre niveau d\'études ?',
+        type: 'single_choice',
+        options: [
+          'Baccalauréat ou moins',
+          'Licence (Bac+3)',
+          'Master (Bac+5)',
+          'Doctorat',
+          'Formation professionnelle',
+          'Autodidacte'
+        ],
+        order: 7,
+        isRequired: true,
+        category: 'education',
+        personalInfoField: 'educationLevel'
+      },
+      {
+        text: 'Si vous êtes étudiant(e), quel est votre établissement ?',
+        type: 'text',
+        order: 8,
+        isRequired: false,
+        category: 'education',
+        personalInfoField: 'institution'
+      },
+      {
         text: 'Dans quelle ville habitez-vous ?',
         type: 'text',
-        order: 5,
+        order: 9,
         isRequired: true,
         category: 'location',
         personalInfoField: 'address.city'
@@ -69,7 +134,7 @@ const seedRegistrationQuestionnaire = async () => {
         text: 'Dans quel pays habitez-vous ?',
         type: 'single_choice',
         options: ['Tunisie', 'France', 'Algérie', 'Maroc', 'Autre'],
-        order: 6,
+        order: 10,
         isRequired: true,
         category: 'location',
         personalInfoField: 'address.country'
@@ -77,7 +142,7 @@ const seedRegistrationQuestionnaire = async () => {
       {
         text: 'Quel est votre numéro de téléphone ?',
         type: 'text',
-        order: 7,
+        order: 11,
         isRequired: false,
         category: 'contact',
         personalInfoField: 'phone'
@@ -85,16 +150,16 @@ const seedRegistrationQuestionnaire = async () => {
       {
         text: 'Comment avez-vous découvert Mahdia Blue & Green ?',
         type: 'single_choice',
-        options: ['Réseaux sociaux', 'Bouche à oreille', 'Recherche Google', 'Événement local', 'Autre'],
-        order: 8,
+        options: ['Réseaux sociaux', 'Bouche à oreille', 'Recherche Google', 'Événement local', 'Université / École', 'Autre'],
+        order: 12,
         isRequired: true,
         category: 'discovery'
       },
       {
         text: 'Quels sujets vous intéressent le plus ?',
         type: 'multiple_choice',
-        options: ['Économie bleue', 'Économie verte', 'Entrepreneuriat', 'Événements locaux', 'Tourisme durable', 'Agriculture durable'],
-        order: 9,
+        options: ['Économie bleue', 'Économie verte', 'Économie circulaire', 'Entrepreneuriat', 'Événements locaux', 'Tourisme durable', 'Agriculture durable', 'Innovation & Technologie'],
+        order: 13,
         isRequired: true,
         category: 'interests'
       },
@@ -102,14 +167,14 @@ const seedRegistrationQuestionnaire = async () => {
         text: 'Êtes-vous entrepreneur ou souhaitez-vous le devenir ?',
         type: 'single_choice',
         options: ['Oui, je suis entrepreneur', 'Oui, je souhaite le devenir', 'Non, pas pour le moment'],
-        order: 10,
+        order: 14,
         isRequired: true,
         category: 'entrepreneurship'
       },
       {
         text: 'Souhaitez-vous recevoir notre newsletter ?',
         type: 'boolean',
-        order: 11,
+        order: 15,
         isRequired: false,
         category: 'preferences',
         personalInfoField: 'preferences.newsletter'
@@ -117,7 +182,7 @@ const seedRegistrationQuestionnaire = async () => {
       {
         text: 'Parlez-nous un peu de vous (bio courte)',
         type: 'text',
-        order: 12,
+        order: 16,
         isRequired: false,
         category: 'personal',
         personalInfoField: 'bio'

@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 
-const API_URL = 'http://localhost:5000/api';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const SITE_CONTEXT = `
 You are Wave AI 🌊, the friendly AI assistant for the Mahdia Blue & Green platform.
@@ -166,7 +166,7 @@ const ChatWidget = () => {
       const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
         headers: {
-          'Authorization': 'Bearer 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',
+          'Authorization': `Bearer ${import.meta.env.VITE_OPENROUTER_API_KEY || ''}`,
           'Content-Type': 'application/json',
           'HTTP-Referer': window.location.href,
           'X-Title': 'Wave AI'
